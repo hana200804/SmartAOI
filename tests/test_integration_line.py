@@ -119,6 +119,43 @@ def test_line_camera_faults_never_pass(project):
     assert len(rows) == runner.units
 
 
+@pytest.mark.timeout(60)
+def test_stop_waits_for_in_flight_unit(project):
+    """Stopping the line mid-inspection must not record units after stop() returns."""
+    from core.inspection_pipeline import InspectionPipeline
+    from core.interfaces import Inspector
+    from core.models import InspectorOutput
+
+    class Slow(Inspector):
+        name = "golden"
+
+        def inspect(self, image, context):
+            time.sleep(0.4)
+            return InspectorOutput("golden", ok=True)
+
+    root, items = project
+    ctx = _ctx(root)
+    try:
+        ctx.load_recipe("itest")
+        ctx.service.set_pipeline(
+            InspectionPipeline(ctx.recipe, [Slow()], ctx.engine, repository=ctx.repository)
+        )
+        runner = LineRunner(ctx, DatasetConveyorSource(items, loop=True, seed=2), cycle_time_s=0.05)
+        runner.start()
+        t0 = time.time()
+        while runner.units < 2 and time.time() - t0 < 20:
+            time.sleep(0.02)
+        time.sleep(0.15)  # stop while the next unit is mid-inspection
+        runner.stop()
+        units_at_stop = runner.units
+        rows_at_stop = ctx.repository.count(HistoryFilter())
+        time.sleep(1.0)
+        assert runner.units == units_at_stop, "a unit finished after stop() returned"
+        assert ctx.repository.count(HistoryFilter()) == rows_at_stop == units_at_stop
+    finally:
+        ctx.close()
+
+
 def test_missing_model_degrades_to_review(project):
     root, _ = project
     rec = root / "configs" / "recipes" / "itest.yaml"

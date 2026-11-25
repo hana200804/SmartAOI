@@ -51,6 +51,11 @@ class LineRunner:
         self.client: PlcClient | None = None
         self.station: StationController | None = None
         self._source_lock = threading.Lock()
+        # In-flight bookkeeping: stop() must not return while a unit is still being inspected,
+        # otherwise a unit is recorded after the line reported "stopped".
+        self._idle = threading.Condition()
+        self._in_flight = 0
+        self._stopping = False
         self.units = 0
         self.end_of_stream = False
 
@@ -93,8 +98,14 @@ class LineRunner:
         self.ctx.log_event("INFO", "plc", "LINE_STARTED", f"{mode} line on {self.cfg.host}:{self.cfg.port}")
 
     def stop(self) -> None:
+        with self._idle:
+            self._stopping = True
         if self.station is not None:
-            self.station.stop()
+            self.station.stop()  # no new triggers are accepted from here on
+        deadline = self.grab_timeout_s + self.inspect_timeout_s + 1.0
+        with self._idle:
+            if not self._idle.wait_for(lambda: self._in_flight == 0, timeout=deadline):
+                log.error("line stop: %d unit(s) still in flight after %.1fs", self._in_flight, deadline)
         if self.simulator is not None:
             self.simulator.stop()
         try:
@@ -118,6 +129,18 @@ class LineRunner:
 
     # ------------------------------------------------------------------ station callback (station thread)
     def _inspect_part(self, part_id: int) -> StationResult:
+        with self._idle:
+            if self._stopping:  # line is stopping: do not start a new unit, PLC routes it to reject
+                raise RuntimeError("line stopping")
+            self._in_flight += 1
+        try:
+            return self._inspect_part_locked(part_id)
+        finally:
+            with self._idle:
+                self._in_flight -= 1
+                self._idle.notify_all()
+
+    def _inspect_part_locked(self, part_id: int) -> StationResult:
         svc = self.ctx.service
         assert svc is not None
         frame = None
