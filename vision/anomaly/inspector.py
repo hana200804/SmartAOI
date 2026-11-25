@@ -14,9 +14,9 @@ import numpy as np
 from core.errors import ErrorCode, ImageInvalidError, InferenceError
 from core.interfaces import Inspector
 from core.models import BBox, Defect, DefectSource, InspectionContext, InspectorOutput
-from vision.anomaly.artifact import AnomalyModel, load_artifact
+from vision.anomaly.artifact import AnomalyModel, read_artifact
 from vision.anomaly.backbone import validate_image
-from vision.anomaly.calibration import normalize
+from vision.anomaly.calibration import NormalScoreCalibration, normalize
 
 logger = logging.getLogger(__name__)
 
@@ -32,20 +32,32 @@ class AnomalyInspector(Inspector):
         *,
         pixel_threshold: float = 0.5,
         min_area: int = 20,
+        calibration: NormalScoreCalibration | None = None,
     ) -> None:
         if not isfinite(threshold) or threshold <= 0 or not 0 <= pixel_threshold <= 1 or min_area < 1:
             raise ValueError("Invalid anomaly inspector threshold or minimum area")
+        if calibration is not None and calibration.review_raw != threshold:
+            raise ValueError("Anomaly threshold must match the normal calibration anchor")
         self.model = model
         self.threshold = threshold
         self._version = version
         self.pixel_threshold = pixel_threshold
         self.min_area = min_area
+        self.calibration = calibration
 
     @classmethod
     def from_artifact(
         cls, path: str | Path, device: str = "auto", *, pixel_threshold: float = 0.5, min_area: int = 20
     ) -> Self:
-        return cls(*load_artifact(path, device), pixel_threshold=pixel_threshold, min_area=min_area)
+        artifact = read_artifact(path, device)
+        return cls(
+            artifact.model,
+            artifact.threshold,
+            artifact.version,
+            pixel_threshold=pixel_threshold,
+            min_area=min_area,
+            calibration=artifact.calibration,
+        )
 
     @property
     def version(self) -> str:
@@ -70,8 +82,12 @@ class AnomalyInspector(Inspector):
                 or not np.isfinite(raw_map).all()
             ):
                 raise InferenceError("Invalid anomaly score or map")
-            score = normalize(raw_score, self.threshold)
-            anomaly_map = normalize(raw_map, self.threshold)
+            if self.calibration is None:
+                score = normalize(raw_score, self.threshold)
+                anomaly_map = normalize(raw_map, self.threshold)
+            else:
+                score = self.calibration.normalize(raw_score)
+                anomaly_map = self.calibration.normalize(raw_map)
             count, labels, stats, _ = cv2.connectedComponentsWithStats(
                 (anomaly_map > self.pixel_threshold).astype(np.uint8), connectivity=8
             )

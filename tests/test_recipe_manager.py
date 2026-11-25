@@ -92,4 +92,5 @@ def test_checked_in_demo_recipes() -> None:
     visa = manager.load("visa_pcb1_demo")
     assert deep.inspectors.golden and not deep.inspectors.detector and deep.rois[0].name == "BOARD"
     assert visa.inspectors.anomaly and not visa.inspectors.golden
-    assert (visa.rules.anomaly_review_threshold, visa.rules.anomaly_fail_threshold) == (0.40, 0.60)
+    assert 0 <= visa.rules.anomaly_review_threshold < visa.rules.anomaly_fail_threshold <= 1
+    assert visa.rules.fail_confidence == visa.rules.anomaly_fail_threshold

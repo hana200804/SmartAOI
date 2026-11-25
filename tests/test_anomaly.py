@@ -13,11 +13,17 @@ import torch
 
 from core.errors import ErrorCode, InferenceError, ModelNotFoundError
 from core.models import DefectSource, InspectionContext
+from core.recipe_manager import RecipeManager
 from evaluation.anomaly_eval_visa import auroc
 from scripts.download_visa import safe_path
-from vision.anomaly.artifact import AnomalyModel, load_artifact, save_artifact
+from vision.anomaly.artifact import AnomalyModel, load_artifact, read_artifact, save_artifact
 from vision.anomaly.backbone import FeatureBackbone
-from vision.anomaly.calibration import labeled_thresholds, normal_threshold, normalize
+from vision.anomaly.calibration import (
+    labeled_thresholds,
+    normal_score_calibration,
+    normal_threshold,
+    normalize,
+)
 from vision.anomaly.inspector import AnomalyInspector
 from vision.anomaly.padim import PaDiM
 from vision.anomaly.patchcore import PatchCore
@@ -71,7 +77,9 @@ def test_synthetic_localization_and_batch(
     assert anomaly_map.dtype == np.float32
     y, x = np.unravel_index(anomaly_map.argmax(), anomaly_map.shape)
     assert 36 <= y < 61 and 40 <= x < 74, (y, x)
-    assert fitted_model.predict(blob)[0] == pytest.approx(blob_score, rel=1e-5)
+    # float32 conv kernels differ with batch size / thread scheduling (~1e-5 relative observed),
+    # so single vs batched scores agree to 1e-4, not bit-exactly.
+    assert fitted_model.predict(blob)[0] == pytest.approx(blob_score, rel=1e-4)
     assert fitted_model.predict_batch([]) == []
 
 
@@ -114,6 +122,57 @@ def test_calibration_and_ties() -> None:
     np.testing.assert_array_equal(normalized, [0, 0.25, 0.5, 0.75, 1, 1])
     with pytest.raises(ValueError):
         labeled_thresholds([0, 1], [1, 1])
+
+
+@pytest.mark.parametrize("scores", [[1.0, 2.0, 3.0, 4.0, 5.0], [0.0, 0.0, 0.0]])
+def test_normal_score_sigmoid(scores: list[float]) -> None:
+    calibration = normal_score_calibration(scores)
+    assert calibration.count == len(scores)
+    assert calibration.normalize(calibration.review_raw) == 0.5
+    assert calibration.normalize(calibration.fail_raw) > 0.5
+    raw = np.linspace(0, calibration.fail_raw + 1, 101, dtype=np.float32)
+    normalized = calibration.normalize(raw)
+    assert normalized.dtype == np.float32
+    assert (np.diff(normalized) >= 0).all()
+    assert 0 <= normalized[0] < normalized[-1] <= 1
+
+
+def test_calibrated_artifact_roundtrip(
+    fitted_model: AnomalyModel, boards: tuple[list[np.ndarray], np.ndarray, np.ndarray], tmp_path: Path
+) -> None:
+    _, normal, defect = boards
+    calibration = normal_score_calibration([fitted_model.predict(image)[0] for image in boards[0][:4]])
+    path = save_artifact(
+        tmp_path / "calibrated.pt",
+        fitted_model,
+        threshold=calibration.review_raw,
+        normalization_stats={"percentile": 90.0},
+        train_info={"calibration_normal": calibration.count},
+        calibration=calibration,
+    )
+    artifact = read_artifact(path, "cpu")
+    assert artifact.calibration == calibration
+    assert artifact.train_info == {"calibration_normal": calibration.count}
+    inspector = AnomalyInspector.from_artifact(path, device="cpu")
+    for image in (normal, defect):
+        output = inspector.inspect(image, InspectionContext("PCB-SYNTHETIC"))
+        assert output.ok
+        score, anomaly_map = fitted_model.predict(image)
+        assert output.anomaly_score == calibration.normalize(score)
+        np.testing.assert_array_equal(output.anomaly_map, calibration.normalize(anomaly_map))
+
+
+@pytest.mark.parametrize("board", ("pcb1", "pcb2", "pcb3", "pcb4"))
+def test_visa_demo_recipe_thresholds(board: str) -> None:
+    root = Path(__file__).resolve().parents[1]
+    name = f"visa_{board}_demo"
+    recipe = RecipeManager(root / "configs/recipes").load(name)
+    assert recipe.inspectors.anomaly and not recipe.inspectors.golden
+    assert recipe.inspectors.anomaly_model == f"models/patchcore_visa_{board}.pt"
+    assert recipe.rules.anomaly_review_threshold == 0.5
+    assert 0.5 < recipe.rules.anomaly_fail_threshold <= 1.0
+    assert recipe.rules.fail_confidence == recipe.rules.anomaly_fail_threshold
+    assert recipe.rules.on_system_error == "REVIEW"
 
 
 def test_artifact_and_inspector(
