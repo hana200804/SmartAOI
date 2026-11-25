@@ -64,7 +64,9 @@ def decode_image(annotation: Annotation) -> np.ndarray:
     encoded = annotation.doc.get("imageData")
     if not encoded:
         raise FileNotFoundError(f"No image file or embedded image data in {annotation.path}")
-    image = cv2.imdecode(np.frombuffer(base64.b64decode(encoded, validate=True), dtype=np.uint8), cv2.IMREAD_COLOR)
+    image = cv2.imdecode(
+        np.frombuffer(base64.b64decode(encoded, validate=True), dtype=np.uint8), cv2.IMREAD_COLOR
+    )
     validate_image(image)
     return image
 
@@ -85,8 +87,9 @@ def shape_box(shape: dict[str, Any]) -> tuple[float, float, float, float]:
     return float(low[0]), float(low[1]), float(high[0]), float(high[1])
 
 
-def prepare(source: Path, output: Path, report_path: Path, seed: int = 1234,
-            group_regex: str | None = None) -> dict:
+def prepare(
+    source: Path, output: Path, report_path: Path, seed: int = 1234, group_regex: str | None = None
+) -> dict:
     regex = re.compile(group_regex) if group_regex else None
     if regex is not None and regex.groups != 1:
         raise ValueError("--group-regex must have exactly one capture group")
@@ -107,8 +110,16 @@ def prepare(source: Path, output: Path, report_path: Path, seed: int = 1234,
     groups = {item.key: item.group if item.group is not None else item.key for item in annotations}
     test_groups = select_groups(list(groups.values()), 0.20, seed)
     val_groups = select_groups([group for group in groups.values() if group not in test_groups], 0.10, seed)
-    group_lists = {"val": val_groups, "test": test_groups, "train": set(groups.values()) - val_groups - test_groups}
-    info = {"protocol": "soldef_grouped" if grouped else "soldef_image_split", "input_mode": "test", "seed": seed}
+    group_lists = {
+        "val": val_groups,
+        "test": test_groups,
+        "train": set(groups.values()) - val_groups - test_groups,
+    }
+    info = {
+        "protocol": "soldef_grouped" if grouped else "soldef_image_split",
+        "input_mode": "test",
+        "seed": seed,
+    }
     hashes: dict[str, int] = {}
     keys = {split: [] for split in SPLITS}
     details = {}
@@ -133,7 +144,14 @@ def prepare(source: Path, output: Path, report_path: Path, seed: int = 1234,
                 raise ValueError(f"{item.path}: {exc}") from exc
             destination = images / f"{item.key}{item.image_path.suffix.lower()}"
             # Keep common file types in place, and encode embedded images as PNG.
-            if item.image_path.is_file() and destination.suffix in (".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"):
+            if item.image_path.is_file() and destination.suffix in (
+                ".jpg",
+                ".jpeg",
+                ".png",
+                ".bmp",
+                ".tif",
+                ".tiff",
+            ):
                 link_image(item.image_path, destination)
             else:
                 save_image(destination.with_suffix(".png"), image)
@@ -171,7 +189,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path("datasets/raw/soldef_ai"))
     parser.add_argument("--output", type=Path, default=Path("datasets/processed/soldef_yolo"))
-    parser.add_argument("--report", type=Path, default=Path("evaluation/reports/detection_soldef_data_audit.json"))
+    parser.add_argument(
+        "--report", type=Path, default=Path("evaluation/reports/detection_soldef_data_audit.json")
+    )
     parser.add_argument("--seed", type=int, default=1234)
     parser.add_argument("--group-regex", help="Capture a board ID from each annotation's relative path")
     args = parser.parse_args()

@@ -1,0 +1,510 @@
+{
+  "source": "datasets/raw/deeppcb/PCBData",
+  "input_mode": "test",
+  "seed": 1234,
+  "near_duplicate_hamming_max": 4,
+  "protocols": {
+    "official": {
+      "splits": {
+        "train": {
+          "images": 900,
+          "negative_templates": 900,
+          "groups": [
+            "group00041",
+            "group13000",
+            "group20085",
+            "group44000",
+            "group50600",
+            "group92000"
+          ],
+          "classes": {
+            "open": 1198,
+            "short": 957,
+            "mousebite": 1280,
+            "spur": 1061,
+            "spurious_copper": 927,
+            "pin_hole": 925
+          },
+          "invalid_labels": 0
+        },
+        "val": {
+          "images": 100,
+          "negative_templates": 100,
+          "groups": [
+            "group77000"
+          ],
+          "classes": {
+            "open": 85,
+            "short": 71,
+            "mousebite": 99,
+            "spur": 81,
+            "spurious_copper": 83,
+            "pin_hole": 106
+          },
+          "invalid_labels": 0
+        },
+        "test": {
+          "images": 500,
+          "negative_templates": 500,
+          "groups": [
+            "group00041",
+            "group12000",
+            "group12100",
+            "group12300",
+            "group13000",
+            "group20085",
+            "group44000",
+            "group50600",
+            "group77000",
+            "group90100",
+            "group92000"
+          ],
+          "classes": {
+            "open": 659,
+            "short": 478,
+            "mousebite": 586,
+            "spur": 483,
+            "spurious_copper": 464,
+            "pin_hole": 470
+          },
+          "invalid_labels": 0
+        }
+      },
+      "group_overlap": {
+        "train/val": [],
+        "train/test": [
+          "group00041",
+          "group13000",
+          "group20085",
+          "group44000",
+          "group50600",
+          "group92000"
+        ],
+        "val/test": [
+          "group77000"
+        ]
+      },
+      "near_duplicates": {
+        "train/val": {
+          "count": 40,
+          "pairs": [
+            [
+              "group20085_20085047",
+              "group77000_77000059",
+              2
+            ],
+            [
+              "group20085_20085047",
+              "group77000_77000064",
+              3
+            ],
+            [
+              "group20085_20085047",
+              "group77000_77000067",
+              2
+            ],
+            [
+              "group20085_20085047",
+              "group77000_77000072",
+              3
+            ],
+            [
+              "group20085_20085047",
+              "group77000_77000077",
+              3
+            ],
+            [
+              "group20085_20085052",
+              "group77000_77000064",
+              4
+            ],
+            [
+              "group20085_20085052",
+              "group77000_77000077",
+              4
+            ],
+            [
+              "group20085_20085060",
+              "group77000_77000023",
+              4
+            ],
+            [
+              "group20085_20085156",
+              "group77000_77000059",
+              4
+            ],
+            [
+              "group20085_20085156",
+              "group77000_77000064",
+              3
+            ],
+            [
+              "group20085_20085156",
+              "group77000_77000077",
+              3
+            ],
+            [
+              "group20085_20085157",
+              "group77000_77000023",
+              4
+            ],
+            [
+              "group20085_20085157",
+              "group77000_77000026",
+              3
+            ],
+            [
+              "group20085_20085157",
+              "group77000_77000059",
+              4
+            ],
+            [
+              "group20085_20085157",
+              "group77000_77000067",
+              4
+            ],
+            [
+              "group20085_20085159",
+              "group77000_77000023",
+              3
+            ],
+            [
+              "group20085_20085159",
+              "group77000_77000026",
+              4
+            ],
+            [
+              "group20085_20085159",
+              "group77000_77000053",
+              4
+            ],
+            [
+              "group20085_20085160",
+              "group77000_77000023",
+              3
+            ],
+            [
+              "group20085_20085160",
+              "group77000_77000026",
+              4
+            ],
+            [
+              "group20085_20085160",
+              "group77000_77000053",
+              4
+            ],
+            [
+              "group20085_20085160",
+              "group77000_77000080",
+              3
+            ],
+            [
+              "group20085_20085161",
+              "group77000_77000023",
+              4
+            ],
+            [
+              "group20085_20085162",
+              "group77000_77000023",
+              3
+            ],
+            [
+              "group20085_20085162",
+              "group77000_77000026",
+              4
+            ],
+            [
+              "group20085_20085162",
+              "group77000_77000053",
+              2
+            ],
+            [
+              "group20085_20085164",
+              "group77000_77000059",
+              1
+            ],
+            [
+              "group20085_20085164",
+              "group77000_77000064",
+              2
+            ],
+            [
+              "group20085_20085164",
+              "group77000_77000067",
+              1
+            ],
+            [
+              "group20085_20085164",
+              "group77000_77000072",
+              2
+            ],
+            [
+              "group20085_20085164",
+              "group77000_77000077",
+              2
+            ],
+            [
+              "group20085_20085167",
+              "group77000_77000023",
+              3
+            ],
+            [
+              "group20085_20085167",
+              "group77000_77000026",
+              4
+            ],
+            [
+              "group20085_20085167",
+              "group77000_77000053",
+              4
+            ],
+            [
+              "group20085_20085168",
+              "group77000_77000023",
+              3
+            ],
+            [
+              "group20085_20085168",
+              "group77000_77000026",
+              4
+            ],
+            [
+              "group20085_20085168",
+              "group77000_77000053",
+              4
+            ],
+            [
+              "group20085_20085216",
+              "group77000_77000023",
+              4
+            ],
+            [
+              "group20085_20085216",
+              "group77000_77000059",
+              4
+            ],
+            [
+              "group20085_20085216",
+              "group77000_77000067",
+              4
+            ]
+          ]
+        },
+        "train/test": {
+          "count": 24,
+          "pairs": [
+            [
+              "group20085_20085060",
+              "group44000_44000014",
+              4
+            ],
+            [
+              "group20085_20085158",
+              "group20085_20085311",
+              4
+            ],
+            [
+              "group20085_20085159",
+              "group44000_44000017",
+              3
+            ],
+            [
+              "group20085_20085168",
+              "group44000_44000017",
+              3
+            ],
+            [
+              "group20085_20085242",
+              "group20085_20085307",
+              3
+            ],
+            [
+              "group92000_92000012",
+              "group92000_92000112",
+              4
+            ],
+            [
+              "group92000_92000014",
+              "group92000_92000114",
+              1
+            ],
+            [
+              "group92000_92000014",
+              "group92000_92000118",
+              0
+            ],
+            [
+              "group92000_92000015",
+              "group92000_92000111",
+              4
+            ],
+            [
+              "group92000_92000017",
+              "group92000_92000117",
+              4
+            ],
+            [
+              "group92000_92000018",
+              "group92000_92000114",
+              1
+            ],
+            [
+              "group92000_92000018",
+              "group92000_92000118",
+              0
+            ],
+            [
+              "group92000_92000019",
+              "group92000_92000115",
+              3
+            ],
+            [
+              "group92000_92000021",
+              "group92000_92000117",
+              4
+            ],
+            [
+              "group92000_92000022",
+              "group92000_92000114",
+              1
+            ],
+            [
+              "group92000_92000022",
+              "group92000_92000118",
+              0
+            ],
+            [
+              "group92000_92000023",
+              "group92000_92000119",
+              4
+            ],
+            [
+              "group92000_92000108",
+              "group92000_92000112",
+              3
+            ],
+            [
+              "group92000_92000110",
+              "group92000_92000114",
+              1
+            ],
+            [
+              "group92000_92000110",
+              "group92000_92000118",
+              0
+            ],
+            [
+              "group50600_50600033",
+              "group50600_50600065",
+              2
+            ],
+            [
+              "group50600_50600034",
+              "group50600_50600066",
+              4
+            ],
+            [
+              "group50600_50600035",
+              "group50600_50600067",
+              3
+            ],
+            [
+              "group50600_50600049",
+              "group50600_50600050",
+              4
+            ]
+          ]
+        },
+        "val/test": {
+          "count": 0,
+          "pairs": []
+        }
+      }
+    },
+    "group_holdout": {
+      "splits": {
+        "train": {
+          "images": 1080,
+          "negative_templates": 1080,
+          "groups": [
+            "group12000",
+            "group12100",
+            "group12300",
+            "group13000",
+            "group20085",
+            "group44000",
+            "group77000",
+            "group90100"
+          ],
+          "classes": {
+            "open": 1415,
+            "short": 1129,
+            "mousebite": 1418,
+            "spur": 1163,
+            "spurious_copper": 1077,
+            "pin_hole": 1077
+          },
+          "invalid_labels": 0
+        },
+        "val": {
+          "images": 120,
+          "negative_templates": 120,
+          "groups": [
+            "group92000"
+          ],
+          "classes": {
+            "open": 138,
+            "short": 95,
+            "mousebite": 103,
+            "spur": 117,
+            "spurious_copper": 95,
+            "pin_hole": 112
+          },
+          "invalid_labels": 0
+        },
+        "test": {
+          "images": 300,
+          "negative_templates": 300,
+          "groups": [
+            "group00041",
+            "group50600"
+          ],
+          "classes": {
+            "open": 389,
+            "short": 282,
+            "mousebite": 444,
+            "spur": 345,
+            "spurious_copper": 302,
+            "pin_hole": 312
+          },
+          "invalid_labels": 0
+        }
+      },
+      "group_overlap": {
+        "train/val": [],
+        "train/test": [],
+        "val/test": []
+      },
+      "near_duplicates": {
+        "train/val": {
+          "count": 0,
+          "pairs": []
+        },
+        "train/test": {
+          "count": 1,
+          "pairs": [
+            [
+              "group20085_20085047",
+              "group00041_00041029",
+              4
+            ]
+          ]
+        },
+        "val/test": {
+          "count": 0,
+          "pairs": []
+        }
+      }
+    }
+  }
+}

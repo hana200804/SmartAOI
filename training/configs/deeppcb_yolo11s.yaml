@@ -1,0 +1,20 @@
+model: yolo11s.pt
+data: datasets/processed/deeppcb_yolo/official/data.yaml
+imgsz: 640
+epochs: 120
+batch: 8
+seed: 1234
+lr0: 0.001
+optimizer: AdamW
+workers: 2
+augmentation:
+  fliplr: 0.5
+  flipud: 0.5
+  translate: 0.05
+  scale: 0.15
+  mosaic: 1.0
+  close_mosaic: 10
+  hsv_h: 0.0
+  hsv_s: 0.0
+  hsv_v: 0.0
+  perspective: 0.0

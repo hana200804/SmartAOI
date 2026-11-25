@@ -54,9 +54,7 @@ def read_index(root: Path, name: str) -> list[Sample]:
     return samples
 
 
-def normalize_box(
-    class_id: int, box: tuple[float, float, float, float], width: int, height: int
-) -> Label:
+def normalize_box(class_id: int, box: tuple[float, float, float, float], width: int, height: int) -> Label:
     x1, y1, x2, y2 = box
     if not (0 <= x1 < x2 <= width and 0 <= y1 < y2 <= height):
         raise ValueError(f"Invalid box {box} in {width}x{height}")
@@ -141,19 +139,22 @@ def link_image(source: Path, destination: Path) -> None:
 
 def write_labels(destination: Path, labels: list[Label]) -> None:
     destination.write_text(
-        "".join(f"{kind} " + " ".join(f"{value:.9f}" for value in coordinates) + "\n" for kind, *coordinates in labels)
+        "".join(
+            f"{kind} " + " ".join(f"{value:.9f}" for value in coordinates) + "\n"
+            for kind, *coordinates in labels
+        )
     )
 
 
 def write_data_yaml(destination: Path, names: tuple[str, ...]) -> None:
     (destination / "data.yaml").write_text(
-        yaml.safe_dump({**{split: f"images/{split}" for split in SPLITS}, "names": list(names)}, sort_keys=False)
+        yaml.safe_dump(
+            {**{split: f"images/{split}" for split in SPLITS}, "names": list(names)}, sort_keys=False
+        )
     )
 
 
-def prepare(
-    source: Path, output: Path, report_path: Path, mode: str = "test", seed: int = 1234
-) -> dict:
+def prepare(source: Path, output: Path, report_path: Path, mode: str = "test", seed: int = 1234) -> dict:
     """Prepare and validate both protocols. Reject invalid ground truth."""
     if mode not in ("test", "composite"):
         raise ValueError(f"Unknown input mode {mode!r}")
@@ -183,7 +184,9 @@ def prepare(
         if info_path.is_file():
             previous = json.loads(info_path.read_text())
             if any(info[key] != value for key, value in previous.items()):
-                raise ValueError(f"Different dataset settings in {destination}. Choose a new output directory.")
+                raise ValueError(
+                    f"Different dataset settings in {destination}. Choose a new output directory."
+                )
         split_groups = split_samples(trainval, author_test, protocol, seed)
         details = {}
         for split, members in split_groups.items():
