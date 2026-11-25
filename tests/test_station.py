@@ -174,6 +174,94 @@ def test_station_recovers_after_simulator_restarts_on_same_port(line: Callable) 
     assert station.state == StationState.STOPPED
 
 
+def test_reconnect_with_reset_part_counter_inspects_new_unit(line: Callable) -> None:
+    calls: list[int] = []
+
+    def inspect(part_id: int) -> StationResult:
+        calls.append(part_id)
+        if len(calls) in {3, 4}:
+            observer.write(Reg.PLC_MODE, 1)
+        result = ResultCode.PASS if len(calls) <= 3 else ResultCode.FAIL
+        return StationResult(result, ErrorCode.NONE, 1)
+
+    sim, observer, station = line(inspect, auto_start_line=False)
+    observer.write(Reg.PLC_MODE, 0)
+    _wait_for(lambda: sim.stats()["pass"] == 3)
+    assert calls == [1, 2, 3]
+    sim.stop()
+    observer.close()
+    _wait_for(lambda: station.state == StationState.DISCONNECTED)
+
+    rebooted = PlcSimulator(port=sim.port, cycle_time_s=0.05, heartbeat_period_ms=20, auto_start_line=False)
+    rebooted.start()
+    try:
+        _wait_for(lambda: station.state == StationState.READY)
+        observer.write(Reg.PLC_MODE, 0)
+        _wait_for(lambda: rebooted.stats()["pass"] + rebooted.stats()["fail"] >= 1)
+        assert calls == [1, 2, 3, 1]
+        assert rebooted.stats()["pass"] == 0 and rebooted.stats()["fail"] == 1
+    finally:
+        rebooted.stop()
+
+
+@pytest.mark.parametrize("session_break", ["heartbeat", "connection", "station_restart"])
+def test_session_break_requires_a_fresh_inspection_for_same_id(line: Callable, session_break: str) -> None:
+    calls: list[int] = []
+
+    def inspect(part_id: int) -> StationResult:
+        calls.append(part_id)
+        observer.write(Reg.PLC_MODE, 1)
+        return StationResult(ResultCode.PASS, ErrorCode.NONE, 1)
+
+    sim, observer, station = line(inspect, cycle=0.12, auto_start_line=False)
+    observer.write(Reg.PLC_MODE, 0)
+    _wait_for(lambda: sim.stats()["pass"] == 1)
+    if session_break == "heartbeat":
+        sim.pause_heartbeat(0.3)
+        _wait_for(lambda: station.state == StationState.PLC_LOST)
+        _wait_for(lambda: station.state == StationState.READY)
+    elif session_break == "connection":
+        station.client.close()
+    else:
+        station.stop()
+        station.start()
+        _wait_for(lambda: station.state == StationState.READY)
+
+    sim.inject_duplicate_trigger()
+    observer.write(Reg.PLC_MODE, 0)
+    _wait_for(lambda: len(calls) >= 2 or station.stats()["duplicates"] > 0)
+    assert calls == [1, 1]
+    assert station.stats()["duplicates"] == 0
+
+
+def test_result_from_pending_inspection_cannot_cross_a_session_break(line: Callable) -> None:
+    started, release = Event(), Event()
+    calls: list[int] = []
+
+    def inspect(part_id: int) -> StationResult:
+        calls.append(part_id)
+        if len(calls) == 1:
+            started.set()
+            release.wait(2)
+            return StationResult(ResultCode.PASS, ErrorCode.NONE, 1)
+        observer.write(Reg.PLC_MODE, 1)
+        return StationResult(ResultCode.FAIL, ErrorCode.NONE, 1)
+
+    sim, observer, station = line(inspect, timeout_ms=1200, auto_start_line=False)
+    observer.write(Reg.PLC_MODE, 0)
+    try:
+        assert started.wait(1)
+        sim.pause_heartbeat(0.3)
+        _wait_for(lambda: station.state == StationState.PLC_LOST)
+        _wait_for(lambda: station.state == StationState.BUSY)
+    finally:
+        release.set()
+
+    _wait_for(lambda: sim.stats()["pass"] + sim.stats()["fail"] + sim.stats()["review"] >= 1)
+    assert calls == [1, 1]
+    assert sim.stats()["fail"] == 1 and sim.stats()["pass"] == 0
+
+
 def test_stuck_complete_for_an_old_part_does_not_block_conveyor(line: Callable) -> None:
     sim, observer, station = line(
         lambda part_id: StationResult(ResultCode.PASS, ErrorCode.NONE, 1),

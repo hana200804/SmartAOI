@@ -40,7 +40,11 @@ Giá trị sau đây là mặc định cấu hình. Simulator nghe ở `127.0.0.
 
 Station đọc thanh ghi mỗi `20 ms` và tăng heartbeat mỗi `200 ms`, kể cả khi callback kiểm tra đang chạy. Khi heartbeat PLC đứng yên quá `2000 ms`, station chuyển sang `PLC_LOST` và đặt `VIS_STATUS=ERROR`. Simulator tăng heartbeat mỗi `200 ms`, và báo mất heartbeat vision sau khoảng thời gian lớn hơn giữa `250 ms` và bốn chu kỳ heartbeat của simulator. Bộ đếm heartbeat quay vòng theo thanh ghi 16 bit. Nếu cả hai điều kiện báo động cùng tồn tại, simulator ưu tiên mã mất heartbeat vision. Mã timeout còn hiệu lực cho đến khi lượt sản phẩm kế tiếp nhận được kết quả.
 
-Lỗi transport khiến station chuyển sang `DISCONNECTED` và thử kết nối lại với backoff. Hết thời gian hoặc mất kết nối trong một lượt khiến kết quả đang chờ bị hạ xuống REVIEW. Station đối chiếu trigger và ID đang hoạt động trước khi ghi kết quả để lượt đã hết hạn được loại khỏi handshake hiện hành. Khi nhận trigger lặp, station dùng lại kết quả của ID còn trong bộ nhớ gần đây, mặc định giữ `64` ID. Simulator tiếp nhận handshake lặp một lần nữa mà không phân loại sản phẩm lần thứ hai.
+Lỗi transport khiến station chuyển sang `DISCONNECTED` và thử kết nối lại với backoff. Station đối chiếu trigger và ID đang hoạt động trước khi ghi kết quả để lượt đã hết hạn được loại khỏi handshake hiện hành. Simulator tiếp nhận handshake lặp một lần nữa mà không phân loại sản phẩm lần thứ hai.
+
+## An toàn
+
+Station xóa cache khi khởi động, khi phiên TCP thay đổi hoặc khi đi vào `PLC_LOST`. Kết quả vẫn đang xử lý ở phiên cũ bị loại khỏi handshake của phiên mới. Station chỉ phát lại kết quả khi trigger chứa cùng `PART_ID` vừa quan sát trong phiên liên tục, trước khi thấy ID khác. PLC phải cấp ID mới cho mỗi sản phẩm trong cùng phiên để station phân biệt sản phẩm mới với xung lặp.
 
 | Mã vision | Ý nghĩa |
 |---:|---|
@@ -65,6 +69,6 @@ Lỗi transport khiến station chuyển sang `DISCONNECTED` và thử kết n�
 
 `PlcSimulator.start()` và `stop()` điều khiển server và băng tải mô phỏng. Dùng `stats()` để đọc bộ đếm, `inject_duplicate_trigger()` để phát lại ID, `pause_heartbeat(seconds)` để ngừng heartbeat PLC tạm thời và `drop_connections()` để ngắt các phiên TCP đang mở. Simulator và log gắn nhãn SIMULATED. Dùng `PlcClient(host, port, unit_id, timeout_s, simulated=True)` khi kết nối mô phỏng. Simulator dùng unit ID mặc định trong `register_map.py`.
 
-`StationController(client, inspect_fn, poll_ms=20, heartbeat_period_ms=200, heartbeat_timeout_ms=2000, dedupe_window=64)` nhận callback trả về `StationResult(result, error_code, inspect_ms)`. `on_event(callback)` nhận một `StationEvent` có trạng thái, mã, nội dung, ID sản phẩm, timestamp và `simulated` để tầng ứng dụng gắn nhãn ở HMI và DB. Callback nhận sự kiện trong luồng station. `stats()` trả số lượt hoàn tất callback, lượt trùng, lỗi, ID gần nhất và thời gian chu kỳ gần nhất của station. Bộ nhớ ID gần đây tồn tại trong tiến trình station.
+`StationController(client, inspect_fn, poll_ms=20, heartbeat_period_ms=200, heartbeat_timeout_ms=2000, dedupe_window=64)` nhận callback trả về `StationResult(result, error_code, inspect_ms)`. `on_event(callback)` nhận một `StationEvent` có trạng thái, mã, nội dung, ID sản phẩm, timestamp và `simulated` để tầng ứng dụng gắn nhãn ở HMI và DB. Callback nhận sự kiện trong luồng station. `stats()` trả số lượt hoàn tất callback, lượt trùng, lỗi, ID gần nhất và thời gian chu kỳ gần nhất của station.
 
 Thiết bị thật cần thiết lập `simulated=False` và `allow_real_device=True` nếu địa chỉ nằm ngoài loopback. Xác nhận địa chỉ thanh ghi PLC, đơn vị thiết bị, mức trigger, thời gian và hướng phân loại trên thiết bị trước khi vận hành. Giao tiếp này xử lý tín hiệu chất lượng. E-stop, rèm quang và mạch bảo vệ phải dùng safety PLC hoặc relay an toàn được chứng nhận, độc lập với ứng dụng và model AI.

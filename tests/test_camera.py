@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+import os
+import subprocess
 import sys
+from base64 import b64encode
+from contextlib import suppress
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Event
+from threading import Event, Thread
 from time import sleep
 
 import cv2
@@ -12,6 +17,7 @@ import numpy as np
 import pytest
 
 from core.errors import CameraError, CameraTimeout, ImageInvalidError
+from industrial.camera import video_source
 from industrial.camera.base import CameraState
 from industrial.camera.factory import create_source
 from industrial.camera.file_source import FileSource, FolderSource
@@ -94,6 +100,71 @@ def test_video_file_then_eof_or_loop(tmp_path: Path) -> None:
         assert [float(source.grab().image.mean()) for _ in range(4)] == pytest.approx(
             [30, 80, 130, 30], abs=3
         )
+    with create_source("video", uri=path.as_uri()) as source:
+        assert source.info.simulated and source.grab().path == str(path)
+
+
+@pytest.mark.parametrize(
+    ("uri", "expected"),
+    [
+        ("rtsp://user:secret@host:554/stream", "rtsp://***@host:554/stream"),
+        ("rtsps://user@host/stream", "rtsps://***@host/stream"),
+        ("http://user:secret@[::1]:8080/x", "http://***@[::1]:8080/x"),
+        ("https://[::1]/stream", "https://[::1]/stream"),
+        ("/videos/user@local.avi", "/videos/user@local.avi"),
+    ],
+)
+def test_redact_uri(uri: str, expected: str) -> None:
+    assert video_source.redact_uri(uri) == expected
+
+
+def test_bad_rtsp_does_not_expose_credentials(capfd: pytest.CaptureFixture[str]) -> None:
+    source = VideoSource("rtsp://user:secret@127.0.0.1:1/x", open_timeout_s=0.4)
+    try:
+        with pytest.raises(CameraError) as error:
+            source.open()
+        assert "secret" not in str(error.value)
+        assert "secret" not in repr(source.info)
+        assert "secret" not in capfd.readouterr().err
+    finally:
+        source.close()
+
+
+def test_opencv_debug_logs_do_not_expose_credentials() -> None:
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "from industrial.camera.video_source import VideoSource; "
+            "VideoSource('rtsp://user:secret@127.0.0.1:1/x').open()",
+        ],
+        env={**os.environ, "OPENCV_VIDEOIO_DEBUG": "1", "OPENCV_LOG_LEVEL": "DEBUG"},
+        capture_output=True,
+        text=True,
+        timeout=8,
+        check=False,
+    )
+    assert result.returncode != 0 and "CameraError" in result.stderr
+    assert "secret" not in result.stderr + result.stdout
+
+
+def test_backend_error_message_does_not_expose_credentials(monkeypatch: pytest.MonkeyPatch) -> None:
+    uri = "rtsp://user:secret@127.0.0.1:1/x"
+
+    def failed_capture(*_: object) -> None:
+        raise cv2.error(f"Cannot connect to {uri}")
+
+    monkeypatch.setattr(video_source, "PrivateVideoCapture", failed_capture)
+    with pytest.raises(CameraError) as error:
+        VideoSource(uri).open()
+    assert "secret" not in str(error.value)
+    assert error.value.__cause__ is None
+
+
+@pytest.mark.parametrize("uri", ["http://host/stream", "rtsps://host/x", "custom://host/x", 0])
+def test_video_factory_rejects_live_sources(uri: str | int) -> None:
+    with pytest.raises(ValueError, match="video"):
+        create_source("video", uri=uri)
 
 
 class _Capture:
@@ -123,6 +194,48 @@ class _Capture:
 
     def release(self) -> None:
         self.released.set()
+
+
+def test_network_video_is_live_and_keeps_raw_uri_in_capture_only() -> None:
+    ok, encoded = cv2.imencode(".jpg", np.full((24, 32, 3), 80, np.uint8))
+    assert ok
+    payload = encoded.tobytes()
+    part = f"--frame\r\nContent-Type: image/jpeg\r\nContent-Length: {len(payload)}\r\n\r\n".encode("ascii")
+    stop_stream = Event()
+
+    class Stream(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            if self.headers.get("Authorization") != "Basic " + b64encode(b"user:secret").decode("ascii"):
+                self.send_response(401)
+                self.send_header("WWW-Authenticate", 'Basic realm="camera"')
+                self.end_headers()
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
+            self.end_headers()
+            with suppress(BrokenPipeError, ConnectionResetError):
+                while not stop_stream.wait(0.02):
+                    self.wfile.write(part + payload + b"\r\n")
+
+        def log_message(self, format: str, *args: object) -> None:
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Stream) as server:
+        thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True)
+        thread.start()
+        address = f"127.0.0.1:{server.server_port}"
+        try:
+            with create_source("rtsp", uri=f"http://user:secret@{address}/stream") as source:
+                frame = source.grab()
+                assert frame is not None and not frame.metadata["simulated"]
+                assert float(frame.image.mean()) == pytest.approx(80, abs=3)
+                assert not source.info.simulated
+                assert frame.source_id == source.info.source_id == f"http://***@{address}/stream"
+                assert frame.path is None
+        finally:
+            stop_stream.set()
+            server.shutdown()
+            thread.join()
 
 
 def test_video_grab_timeout_is_independent_of_slow_native_read(monkeypatch: pytest.MonkeyPatch) -> None:

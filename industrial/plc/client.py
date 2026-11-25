@@ -38,6 +38,12 @@ class PlcClient:
         self._endpoint = "127.0.0.1" if host.lower().rstrip(".") == "localhost" else host
         self._client = ModbusTcpClient(self._endpoint, port=port, timeout=timeout_s, retries=0)
         self._lock = RLock()
+        self._connection_epoch = 0
+
+    @property
+    def connection_epoch(self) -> int:
+        with self._lock:
+            return self._connection_epoch
 
     def connect(self) -> None:
         with self._lock:
@@ -56,6 +62,7 @@ class PlcClient:
             if not self._client.connected:
                 if not self._client.connect():
                     raise PLCError(f"Cannot connect to PLC at {self.host}:{self.port}")
+                self._connection_epoch += 1
                 logger.info("PLC connected at %s:%d (simulated=%s)", self.host, self.port, self.simulated)
 
     def close(self) -> None:
@@ -128,7 +135,15 @@ class PlcClient:
     def read_part_id(self) -> int:
         return join_u32(*self.read_block(Reg.PART_ID_LO, 2))
 
-    def write_result(self, part_id: int, result: ResultCode, error_code: int, inspect_ms: int) -> None:
+    def write_result(
+        self,
+        part_id: int,
+        result: ResultCode,
+        error_code: int,
+        inspect_ms: int,
+        *,
+        connection_epoch: int | None = None,
+    ) -> None:
         """Publish the result and matching part ID before asserting COMPLETE."""
         if not 0 <= part_id <= 0xFFFFFFFF or result not in (
             ResultCode.PASS,
@@ -140,6 +155,10 @@ class PlcClient:
             result = ResultCode.REVIEW
         low, high = split_u32(part_id)
         with self._lock:
+            if connection_epoch is not None and (
+                self._connection_epoch != connection_epoch or not self._client.connected
+            ):
+                raise PLCError("PLC connection changed before publishing the result")
             self.write_many(
                 {
                     Reg.VIS_RESULT: result,

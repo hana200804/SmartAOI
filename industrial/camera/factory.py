@@ -26,9 +26,7 @@ def create_source(kind: str, **kwargs: Any) -> CameraSource:
         source = sources[kind]
     except KeyError:
         raise ValueError(f"Unknown camera kind: {kind!r}") from None
-    if kind in {"webcam", "rtsp"} and (uri := kwargs.get("uri")) is not None:
-        is_webcam = isinstance(uri, int) or (isinstance(uri, str) and uri.isdecimal())
-        is_rtsp = isinstance(uri, str) and uri.lower().startswith("rtsp://")
-        if (kind == "webcam" and not is_webcam) or (kind == "rtsp" and not is_rtsp):
-            raise ValueError(f"Invalid URI for camera kind {kind!r}")
-    return source(**kwargs)
+    camera = source(**kwargs)
+    if kind in {"video", "webcam", "rtsp"} and camera.info.kind != kind:
+        raise ValueError(f"Invalid URI for camera kind {kind!r}")
+    return camera

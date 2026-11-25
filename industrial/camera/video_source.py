@@ -1,4 +1,4 @@
-"""Threaded OpenCV video, webcam and RTSP acquisition."""
+"""Threaded OpenCV file, webcam and network video acquisition."""
 
 from __future__ import annotations
 
@@ -6,14 +6,42 @@ import logging
 from collections import deque
 from pathlib import Path
 from threading import Condition, Event, Thread
+from urllib.parse import SplitResult, urlsplit
+from urllib.request import url2pathname
 
 import cv2
 
 from core.errors import CameraError, CameraTimeout
 from core.models import Frame
+from industrial.camera._private_video_capture import PrivateVideoCapture
 from industrial.camera.base import CameraInfo, CameraSource, CameraState
 
 logger = logging.getLogger(__name__)
+
+
+def _split_uri(uri: str) -> SplitResult | None:
+    if "://" not in uri:
+        return None
+    try:
+        parts = urlsplit(uri)
+    except ValueError:
+        parts = None
+    if parts is None:
+        raise ValueError("Invalid camera URI")
+    if parts.scheme and (parts.netloc or uri.lstrip().lower().startswith(f"{parts.scheme}://")):
+        return parts
+    return None
+
+
+def redact_uri(uri: str) -> str:
+    """Replace userinfo with a placeholder while keeping the host and path."""
+    try:
+        parts = _split_uri(uri)
+    except ValueError:
+        return "<invalid camera URI>"
+    if parts is not None and "@" in parts.netloc:
+        return parts._replace(netloc=f"***@{parts.netloc.rsplit('@', 1)[1]}").geturl()
+    return uri
 
 
 class VideoSource(CameraSource):
@@ -34,17 +62,23 @@ class VideoSource(CameraSource):
             raise ValueError("Invalid video retry counts")
         if not 0 < reconnect_initial_s <= reconnect_max_s or not open_timeout_s > 0:
             raise ValueError("Invalid video timeout or reconnect backoff")
-        self._uri = int(uri) if isinstance(uri, str) and uri.isdecimal() else uri
-        if isinstance(self._uri, Path):
-            self._uri = str(self._uri)
-        kind = (
-            "webcam"
-            if isinstance(self._uri, int)
-            else "rtsp"
-            if self._uri.lower().startswith("rtsp://")
-            else "video"
-        )
-        self._info = CameraInfo(str(self._uri) if kind != "rtsp" else "rtsp", kind, simulated=kind == "video")
+        self._has_userinfo = False
+        if isinstance(uri, int) or (isinstance(uri, str) and uri.isdecimal()):
+            self._uri = int(uri)
+            kind, source_id = "webcam", str(self._uri)
+        else:
+            parts = _split_uri(uri) if isinstance(uri, str) else None
+            if parts is not None and (
+                parts.scheme != "file" or parts.netloc.lower() not in {"", "localhost"}
+            ):
+                self._uri = uri
+                self._has_userinfo = "@" in parts.netloc
+                kind, source_id = "rtsp", redact_uri(uri)
+            else:
+                source_id = url2pathname(parts.path) if parts is not None else str(uri)
+                self._uri = str(Path(source_id).absolute())
+                kind = "video"
+        self._info = CameraInfo(source_id, kind, simulated=kind == "video")
         self._loop_file = loop
         self._threshold = read_failure_threshold
         self._attempts = max_reconnect_attempts
@@ -57,6 +91,7 @@ class VideoSource(CameraSource):
         self._error: CameraError | None = None
         self._stop = Event()
         self._thread: Thread | None = None
+        self._private_capture: PrivateVideoCapture | None = None
 
     @property
     def state(self) -> CameraState:
@@ -84,6 +119,8 @@ class VideoSource(CameraSource):
                 lambda: self._state != CameraState.CLOSED or self._stop.is_set(), self._open_timeout
             ):
                 self._stop.set()
+                if self._private_capture is not None:
+                    self._private_capture.interrupt()
                 self._state = CameraState.ERROR
                 self._cv.notify_all()
                 raise CameraTimeout(f"Opening {self._info.kind} timed out")
@@ -110,6 +147,8 @@ class VideoSource(CameraSource):
     def close(self) -> None:
         with self._cv:
             self._stop.set()
+            if self._private_capture is not None:
+                self._private_capture.interrupt()
             self._frames.clear()
             self._state = CameraState.CLOSED
             self._error = None
@@ -126,14 +165,21 @@ class VideoSource(CameraSource):
                 self._state, self._error = state, error
                 self._cv.notify_all()
 
-    def _capture(self) -> cv2.VideoCapture | None:
+    def _capture(self) -> cv2.VideoCapture | PrivateVideoCapture | None:
         if self._info.kind == "rtsp":
             timeout_ms = max(1, int(self._open_timeout * 1000))
-            capture = cv2.VideoCapture(
-                self._uri,
-                cv2.CAP_FFMPEG,
-                [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, timeout_ms, cv2.CAP_PROP_READ_TIMEOUT_MSEC, timeout_ms],
-            )
+            if self._has_userinfo:
+                capture = PrivateVideoCapture(str(self._uri), timeout_ms)
+                with self._cv:
+                    self._private_capture = capture
+                    if self._stop.is_set():
+                        capture.interrupt()
+            else:
+                capture = cv2.VideoCapture(
+                    self._uri,
+                    cv2.CAP_FFMPEG,
+                    [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, timeout_ms, cv2.CAP_PROP_READ_TIMEOUT_MSEC, timeout_ms],
+                )
         else:
             capture = cv2.VideoCapture(self._uri)
         if capture.isOpened():
@@ -196,7 +242,7 @@ class VideoSource(CameraSource):
                                     image,
                                     frame_id,
                                     self._info.source_id,
-                                    path=str(self._uri) if self._info.simulated else None,
+                                    path=self._info.source_id if self._info.simulated else None,
                                     metadata={"simulated": self._info.simulated},
                                 )
                             )
@@ -231,13 +277,17 @@ class VideoSource(CameraSource):
                 failures = 0
         except CameraError as exc:
             error = exc
-        except (OSError, cv2.error) as exc:
-            error = CameraError(f"{self._info.kind} capture failed: {exc}")
+        except (OSError, cv2.error):
+            error = CameraError(f"{self._info.kind} capture failed for {self._info.source_id}")
         finally:
             try:
                 if capture is not None:
                     capture.release()
+            except (OSError, cv2.error):
+                terminal_state = CameraState.ERROR
+                error = CameraError(f"Cannot release {self._info.kind} capture")
             finally:
                 with self._cv:
+                    self._private_capture = None
                     self._thread = None
                     self._set_state(terminal_state, error)

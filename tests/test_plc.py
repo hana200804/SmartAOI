@@ -55,6 +55,7 @@ def test_dropped_socket_is_reconnected_on_next_transaction(simulator: PlcSimulat
     try:
         client.connect()
         assert client.read(Reg.PLC_MODE) == 1
+        old_epoch = client.connection_epoch
         simulator.drop_connections()
         deadline = Event()
         for _ in range(30):
@@ -67,6 +68,10 @@ def test_dropped_socket_is_reconnected_on_next_transaction(simulator: PlcSimulat
         else:
             pytest.fail("The PLC did not drop the current TCP session")
         assert client.read(Reg.PLC_MODE) == 1
+        assert client.connection_epoch > old_epoch
+        with pytest.raises(PLCError, match="connection changed"):
+            client.write_result(1, ResultCode.PASS, ErrorCode.NONE, 1, connection_epoch=old_epoch)
+        assert client.read(Reg.VIS_STATUS) == StatusBits.NONE
     finally:
         client.close()
 

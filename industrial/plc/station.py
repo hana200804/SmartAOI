@@ -47,6 +47,7 @@ class StationEvent(TypedDict):
 @dataclass
 class _Inspection:
     part_id: int
+    epoch: int
     started: float
     result: Future[StationResult]
     fault: ErrorCode = ErrorCode.NONE
@@ -73,8 +74,11 @@ class StationController:
         self._dedupe_window = dedupe_window
         self._callbacks: list[Callable[[StationEvent], None]] = []
         self._recent: OrderedDict[int, StationResult] = OrderedDict()
+        self._epoch = 0
+        self._connection_epoch = 0
         self._job: _Inspection | None = None
         self._trigger_part: int | None = None
+        self._last_trigger_part: int | None = None
         self._accepted = self._sent = False
         self._peer_heartbeat: int | None = None
         self._peer_changed = self._next_heartbeat = 0.0
@@ -110,6 +114,8 @@ class StationController:
             if self._thread is not None and self._thread.is_alive():
                 return
             self._stop.clear()
+            self._reset_session(ErrorCode.PLC_DISCONNECTED)
+            self._peer_heartbeat = None
             self._next_heartbeat = 0.0
             self._thread = Thread(target=self._run, name="plc-station", daemon=True)
             self._thread.start()
@@ -188,9 +194,10 @@ class StationController:
         result = job.result.result()
         if job.fault:
             result = StationResult(ResultCode.REVIEW, job.fault, result.inspect_ms)
-        self._recent[job.part_id] = result
-        if len(self._recent) > self._dedupe_window:
-            self._recent.popitem(last=False)
+        if job.epoch == self._epoch and job.part_id == self._last_trigger_part:
+            self._recent[job.part_id] = result
+            if len(self._recent) > self._dedupe_window:
+                self._recent.popitem(last=False)
         self._job = None
         with self._lock:
             self._stats["handled"] += 1
@@ -200,14 +207,13 @@ class StationController:
         if result.error_code:
             self._emit(result.error_code, "Inspection finished with an error", job.part_id)
 
-    def _invalidate(self, code: ErrorCode) -> None:
+    def _reset_session(self, code: ErrorCode) -> None:
+        self._epoch += 1
         if self._job is not None:
             self._job.fault = code
-        if self._trigger_part is not None and self._accepted:
-            cached = self._recent.get(self._trigger_part)
-            if cached is not None:
-                self._recent[self._trigger_part] = StationResult(ResultCode.REVIEW, code, cached.inspect_ms)
-        self._sent = False
+        self._recent.clear()
+        self._trigger_part = self._last_trigger_part = None
+        self._accepted = self._sent = False
 
     def _write_status(self, registers: list[int], status: StatusBits) -> None:
         if registers[Reg.VIS_STATUS] != status or registers[Reg.VIS_RESULT] != ResultCode.NONE:
@@ -219,7 +225,15 @@ class StationController:
         self._emit(ErrorCode.DUPLICATE_TRIGGER, "DUPLICATE_TRIGGER", part_id)
 
     def _poll(self) -> None:
+        before = self.client.connection_epoch
         registers = self.client.read_block(Reg.PLC_HEARTBEAT, Reg.PLC_MODE + 1)
+        connection_epoch = self.client.connection_epoch
+        if connection_epoch != self._connection_epoch:
+            self._reset_session(ErrorCode.PLC_DISCONNECTED)
+            self._connection_epoch = connection_epoch
+        if before != connection_epoch:
+            # The registers may have been read from the previous socket.
+            return
         now = time.monotonic()
         if registers[Reg.PLC_HEARTBEAT] != self._peer_heartbeat:
             self._peer_heartbeat = registers[Reg.PLC_HEARTBEAT]
@@ -229,21 +243,27 @@ class StationController:
             self.client.write(Reg.VIS_HEARTBEAT, self._heartbeat)
             self._next_heartbeat = now + self._heartbeat_period
 
+        if now - self._peer_changed > self._heartbeat_timeout:
+            if self.state != StationState.PLC_LOST:
+                self._reset_session(ErrorCode.PLC_TIMEOUT)
+                self._change_state(
+                    StationState.PLC_LOST, ErrorCode.PLC_TIMEOUT, "PLC heartbeat stopped changing"
+                )
+            self._collect_inspection()
+            self._write_status(registers, StatusBits.ERROR)
+            return
+
         part_id = None
         if registers[Reg.PLC_TRIGGER] == 1 and registers[Reg.PLC_RESULT_ACK] == 0:
             part_id = join_u32(registers[Reg.PART_ID_LO], registers[Reg.PART_ID_HI])
+            if part_id != self._last_trigger_part:
+                self._recent.pop(part_id, None)
+                self._last_trigger_part = part_id
         if part_id != self._trigger_part:
             self._trigger_part = part_id
             self._accepted = self._sent = False
         if self._job is not None and self._job.part_id != part_id and not self._job.fault:
             self._job.fault = ErrorCode.PLC_TIMEOUT
-
-        if now - self._peer_changed > self._heartbeat_timeout:
-            self._invalidate(ErrorCode.PLC_TIMEOUT)
-            self._collect_inspection()
-            self._change_state(StationState.PLC_LOST, ErrorCode.PLC_TIMEOUT, "PLC heartbeat stopped changing")
-            self._write_status(registers, StatusBits.ERROR)
-            return
 
         self._collect_inspection()
         if self._stop.is_set():
@@ -258,7 +278,7 @@ class StationController:
         if self._sent:
             return
         if self._job is not None:
-            if self._job.part_id == part_id and not self._accepted:
+            if self._job.epoch == self._epoch and self._job.part_id == part_id and not self._accepted:
                 self._duplicate(part_id)
                 self._accepted = True
             self._write_status(registers, StatusBits.BUSY)
@@ -272,13 +292,19 @@ class StationController:
                 self._accepted = True
             if self._stop.is_set():
                 return
-            self.client.write_result(part_id, cached.result, cached.error_code, cached.inspect_ms)
+            self.client.write_result(
+                part_id,
+                cached.result,
+                cached.error_code,
+                cached.inspect_ms,
+                connection_epoch=connection_epoch,
+            )
             self._sent = True
             self._change_state(StationState.READY)
             return
 
         self._write_status(registers, StatusBits.BUSY)
-        self._job = _Inspection(part_id, now, Future())
+        self._job = _Inspection(part_id, self._epoch, now, Future())
         self._accepted = True
         Thread(target=self._inspect, args=(self._job,), name="station-inspection", daemon=True).start()
         self._change_state(StationState.BUSY)
@@ -290,7 +316,8 @@ class StationController:
                 try:
                     self._poll()
                 except PLCError as exc:
-                    self._invalidate(exc.code)
+                    if self.state != StationState.DISCONNECTED:
+                        self._reset_session(exc.code)
                     self.client.close()
                     self._next_heartbeat = 0.0
                     self._change_state(StationState.DISCONNECTED, exc.code, str(exc))
@@ -300,6 +327,6 @@ class StationController:
                 delay = 0.05
                 self._stop.wait(self._poll_period)
         finally:
-            self._invalidate(ErrorCode.PLC_DISCONNECTED)
+            self._reset_session(ErrorCode.PLC_DISCONNECTED)
             self.client.close()
             self._change_state(StationState.STOPPED)
