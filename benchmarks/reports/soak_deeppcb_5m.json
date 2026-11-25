@@ -1,0 +1,2119 @@
+{
+  "simulated": true,
+  "started_at_utc": "2026-11-25T19:42:22.758612+00:00",
+  "line": "deeppcb",
+  "recipe": "deeppcb_demo",
+  "command": [
+    "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/.venv/bin/python",
+    "-m",
+    "benchmarks.soak_line",
+    "--line",
+    "deeppcb",
+    "--minutes",
+    "5",
+    "--faults",
+    "0.05"
+  ],
+  "settings": {
+    "minutes": 5.0,
+    "sample_interval_s": 5.0,
+    "cycle_s": 0.8,
+    "seed": 0,
+    "faults": 0.05,
+    "images": {
+      "save_raw": "fail_review",
+      "save_result": true,
+      "retention_days": 30
+    },
+    "camera_timeout_s": 2.0,
+    "plc_poll_ms": 50,
+    "inspection_timeout_ms": 5000
+  },
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logical_cpus": 12,
+    "python": "3.12.15",
+    "opencv": "4.14.0",
+    "numpy": "2.2.6",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.218",
+    "onnxruntime": "1.32.0",
+    "physical_ram_bytes": 16535556096,
+    "opencv_threads": 12,
+    "cuda": null
+  },
+  "samples": [
+    {
+      "elapsed_s": 0.0003449579999141861,
+      "simulated": true,
+      "units": 0,
+      "verdicts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "REVIEW": 0
+      },
+      "process_rss_bytes": 103948288,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 0,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 0,
+      "station_handled": 0,
+      "station_state": "IDLE",
+      "db_bytes": 4096,
+      "db_wal_bytes": 86552,
+      "db_shm_bytes": 32768,
+      "thread_count": 4
+    },
+    {
+      "elapsed_s": 5.000546163002582,
+      "simulated": true,
+      "units": 5,
+      "verdicts": {
+        "PASS": 2,
+        "FAIL": 3,
+        "REVIEW": 0
+      },
+      "process_rss_bytes": 158523392,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 123.04232499809586,
+        "p95": 148.35758180051926,
+        "p99": 151.26920116061228
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 5,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 6,
+      "station_handled": 5,
+      "station_state": "BUSY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 387312,
+      "db_shm_bytes": 32768,
+      "thread_count": 16
+    },
+    {
+      "elapsed_s": 10.000487072000396,
+      "simulated": true,
+      "units": 12,
+      "verdicts": {
+        "PASS": 6,
+        "FAIL": 6,
+        "REVIEW": 0
+      },
+      "process_rss_bytes": 169783296,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 116.47751850068744,
+        "p95": 145.67404199988232,
+        "p99": 150.7324932004849
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 12,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 12,
+      "station_handled": 12,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 786952,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 15.000555610000447,
+      "simulated": true,
+      "units": 18,
+      "verdicts": {
+        "PASS": 12,
+        "FAIL": 6,
+        "REVIEW": 0
+      },
+      "process_rss_bytes": 191131648,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 113.56232549951528,
+        "p95": 142.22509799947144,
+        "p99": 150.0427044004027
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 18,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 18,
+      "station_handled": 18,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 1104192,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 20.000637801000266,
+      "simulated": true,
+      "units": 24,
+      "verdicts": {
+        "PASS": 14,
+        "FAIL": 10,
+        "REVIEW": 0
+      },
+      "process_rss_bytes": 197681152,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 108.61817899967718,
+        "p95": 140.0081305489948,
+        "p99": 149.35291560032056
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 24,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 24,
+      "station_handled": 24,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 1479112,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 25.000765471002524,
+      "simulated": true,
+      "units": 30,
+      "verdicts": {
+        "PASS": 19,
+        "FAIL": 11,
+        "REVIEW": 0
+      },
+      "process_rss_bytes": 197746688,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 114.80218349970528,
+        "p95": 143.50973650034572,
+        "p99": 150.2497487008077
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 30,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 30,
+      "station_handled": 30,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 1796352,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 30.00047053900198,
+      "simulated": true,
+      "units": 37,
+      "verdicts": {
+        "PASS": 22,
+        "FAIL": 14,
+        "REVIEW": 1
+      },
+      "process_rss_bytes": 197894144,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 107.41989400048624,
+        "p95": 141.59484799965864,
+        "p99": 149.82797280084924
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 37,
+      "system_errors": 1,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 37,
+      "station_handled": 36,
+      "station_state": "BUSY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 2220712,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 35.000490611000714,
+      "simulated": true,
+      "units": 43,
+      "verdicts": {
+        "PASS": 25,
+        "FAIL": 16,
+        "REVIEW": 2
+      },
+      "process_rss_bytes": 197988352,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.58814199734479,
+        "p95": 145.42462500103284,
+        "p99": 197.10423669996075
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 43,
+      "system_errors": 2,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 43,
+      "station_handled": 43,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 2620352,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 40.000596146001044,
+      "simulated": true,
+      "units": 49,
+      "verdicts": {
+        "PASS": 28,
+        "FAIL": 18,
+        "REVIEW": 3
+      },
+      "process_rss_bytes": 198012928,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 108.778894002171,
+        "p95": 149.58695800087295,
+        "p99": 246.49077535956155
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 49,
+      "system_errors": 3,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 49,
+      "station_handled": 49,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 2962312,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 45.0006403840016,
+      "simulated": true,
+      "units": 55,
+      "verdicts": {
+        "PASS": 33,
+        "FAIL": 19,
+        "REVIEW": 3
+      },
+      "process_rss_bytes": 198037504,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.08845199851203,
+        "p95": 147.77934700105104,
+        "p99": 244.5612267795514
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 55,
+      "system_errors": 3,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 55,
+      "station_handled": 55,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 3287792,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 50.000635074000456,
+      "simulated": true,
+      "units": 61,
+      "verdicts": {
+        "PASS": 38,
+        "FAIL": 20,
+        "REVIEW": 3
+      },
+      "process_rss_bytes": 198115328,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.58814199734479,
+        "p95": 151.99710600063554,
+        "p99": 242.631678199541
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 61,
+      "system_errors": 3,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 62,
+      "station_handled": 61,
+      "station_state": "BUSY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 3629752,
+      "db_shm_bytes": 32768,
+      "thread_count": 16
+    },
+    {
+      "elapsed_s": 55.000840640001115,
+      "simulated": true,
+      "units": 67,
+      "verdicts": {
+        "PASS": 43,
+        "FAIL": 21,
+        "REVIEW": 3
+      },
+      "process_rss_bytes": 198623232,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.58814199734479,
+        "p95": 151.67070330026036,
+        "p99": 240.70212961953087
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 67,
+      "system_errors": 3,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 68,
+      "station_handled": 67,
+      "station_state": "BUSY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 3946992,
+      "db_shm_bytes": 32768,
+      "thread_count": 16
+    },
+    {
+      "elapsed_s": 60.00055188400074,
+      "simulated": true,
+      "units": 74,
+      "verdicts": {
+        "PASS": 46,
+        "FAIL": 25,
+        "REVIEW": 3
+      },
+      "process_rss_bytes": 198295552,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 113.11385600129142,
+        "p95": 152.60071320026327,
+        "p99": 277.7865630504309
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 74,
+      "system_errors": 3,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 74,
+      "station_handled": 74,
+      "station_state": "READY",
+      "db_bytes": 172032,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 65.00055051500021,
+      "simulated": true,
+      "units": 80,
+      "verdicts": {
+        "PASS": 50,
+        "FAIL": 27,
+        "REVIEW": 3
+      },
+      "process_rss_bytes": 198332416,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 112.21729049975693,
+        "p95": 152.08333560058236,
+        "p99": 274.2622521502559
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 80,
+      "system_errors": 3,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 80,
+      "station_handled": 80,
+      "station_state": "READY",
+      "db_bytes": 172032,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 70.00056531300288,
+      "simulated": true,
+      "units": 86,
+      "verdicts": {
+        "PASS": 55,
+        "FAIL": 27,
+        "REVIEW": 4
+      },
+      "process_rss_bytes": 198381568,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 114.01262549952662,
+        "p95": 154.31952600192744,
+        "p99": 270.7379412500817
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 86,
+      "system_errors": 4,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 86,
+      "station_handled": 86,
+      "station_state": "READY",
+      "db_bytes": 172032,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 75.00064899300196,
+      "simulated": true,
+      "units": 92,
+      "verdicts": {
+        "PASS": 58,
+        "FAIL": 29,
+        "REVIEW": 5
+      },
+      "process_rss_bytes": 198397952,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 112.21729049975693,
+        "p95": 154.08039480098523,
+        "p99": 267.2136303499067
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 92,
+      "system_errors": 5,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 92,
+      "station_handled": 92,
+      "station_state": "READY",
+      "db_bytes": 172032,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 80.00056923500233,
+      "simulated": true,
+      "units": 98,
+      "verdicts": {
+        "PASS": 62,
+        "FAIL": 31,
+        "REVIEW": 5
+      },
+      "process_rss_bytes": 198438912,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 113.11385600129142,
+        "p95": 153.84126360004302,
+        "p99": 263.6893194497316
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 98,
+      "system_errors": 5,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 99,
+      "station_handled": 98,
+      "station_state": "BUSY",
+      "db_bytes": 172032,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 16
+    },
+    {
+      "elapsed_s": 85.00049751900224,
+      "simulated": true,
+      "units": 105,
+      "verdicts": {
+        "PASS": 66,
+        "FAIL": 34,
+        "REVIEW": 5
+      },
+      "process_rss_bytes": 198451200,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 113.95739300132846,
+        "p95": 159.4386020020465,
+        "p99": 261.7304901196621
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 105,
+      "system_errors": 5,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 105,
+      "station_handled": 105,
+      "station_state": "READY",
+      "db_bytes": 172032,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 90.00067142600165,
+      "simulated": true,
+      "units": 111,
+      "verdicts": {
+        "PASS": 69,
+        "FAIL": 37,
+        "REVIEW": 5
+      },
+      "process_rss_bytes": 198471680,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 114.06785799772479,
+        "p95": 157.59367700229632,
+        "p99": 261.4354792996892
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 111,
+      "system_errors": 5,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 111,
+      "station_handled": 111,
+      "station_state": "READY",
+      "db_bytes": 172032,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 95.00060113400104,
+      "simulated": true,
+      "units": 117,
+      "verdicts": {
+        "PASS": 72,
+        "FAIL": 39,
+        "REVIEW": 6
+      },
+      "process_rss_bytes": 198496256,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 113.95739300132846,
+        "p95": 155.74875200254604,
+        "p99": 261.1404684797162
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 117,
+      "system_errors": 6,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 117,
+      "station_handled": 117,
+      "station_state": "READY",
+      "db_bytes": 172032,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 100.00062797100327,
+      "simulated": true,
+      "units": 123,
+      "verdicts": {
+        "PASS": 74,
+        "FAIL": 42,
+        "REVIEW": 7
+      },
+      "process_rss_bytes": 198549504,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 112.16426199825946,
+        "p95": 160.05357700196322,
+        "p99": 260.84545765974326
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 123,
+      "system_errors": 7,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 123,
+      "station_handled": 123,
+      "station_state": "READY",
+      "db_bytes": 172032,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 105.00087280600201,
+      "simulated": true,
+      "units": 130,
+      "verdicts": {
+        "PASS": 77,
+        "FAIL": 44,
+        "REVIEW": 9
+      },
+      "process_rss_bytes": 198565888,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.87620199780213,
+        "p95": 157.90116450225466,
+        "p99": 260.50127836977475
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 130,
+      "system_errors": 9,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 130,
+      "station_handled": 130,
+      "station_state": "READY",
+      "db_bytes": 172032,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 110.00064439900234,
+      "simulated": true,
+      "units": 136,
+      "verdicts": {
+        "PASS": 80,
+        "FAIL": 46,
+        "REVIEW": 10
+      },
+      "process_rss_bytes": 198627328,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.87620199780213,
+        "p95": 156.05623950250447,
+        "p99": 260.20626754980185
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 136,
+      "system_errors": 10,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 136,
+      "station_handled": 136,
+      "station_state": "READY",
+      "db_bytes": 294912,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 115.00064581500192,
+      "simulated": true,
+      "units": 142,
+      "verdicts": {
+        "PASS": 83,
+        "FAIL": 48,
+        "REVIEW": 11
+      },
+      "process_rss_bytes": 198643712,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.33829699792841,
+        "p95": 154.47894680255558,
+        "p99": 259.9112567298289
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 142,
+      "system_errors": 11,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 142,
+      "station_handled": 142,
+      "station_state": "READY",
+      "db_bytes": 294912,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 120.0005277550008,
+      "simulated": true,
+      "units": 148,
+      "verdicts": {
+        "PASS": 87,
+        "FAIL": 50,
+        "REVIEW": 11
+      },
+      "process_rss_bytes": 198672384,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.87620199780213,
+        "p95": 154.23981560161337,
+        "p99": 259.61624590985593
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 148,
+      "system_errors": 11,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 148,
+      "station_handled": 148,
+      "station_state": "READY",
+      "db_bytes": 294912,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 125.00055682600214,
+      "simulated": true,
+      "units": 154,
+      "verdicts": {
+        "PASS": 91,
+        "FAIL": 52,
+        "REVIEW": 11
+      },
+      "process_rss_bytes": 198688768,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.33829699792841,
+        "p95": 154.00068440067116,
+        "p99": 259.321235089883
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 154,
+      "system_errors": 11,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 154,
+      "station_handled": 154,
+      "station_state": "READY",
+      "db_bytes": 294912,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 130.00075599400225,
+      "simulated": true,
+      "units": 160,
+      "verdicts": {
+        "PASS": 93,
+        "FAIL": 56,
+        "REVIEW": 11
+      },
+      "process_rss_bytes": 198709248,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 112.21729049975693,
+        "p95": 160.8388385517173,
+        "p99": 259.02622426991
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 160,
+      "system_errors": 11,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 161,
+      "station_handled": 160,
+      "station_state": "BUSY",
+      "db_bytes": 294912,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 16
+    },
+    {
+      "elapsed_s": 135.00067618800313,
+      "simulated": true,
+      "units": 167,
+      "verdicts": {
+        "PASS": 98,
+        "FAIL": 57,
+        "REVIEW": 12
+      },
+      "process_rss_bytes": 198754304,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 112.16426199825946,
+        "p95": 163.0525636996026,
+        "p99": 258.68204497994157
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 167,
+      "system_errors": 12,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 167,
+      "station_handled": 167,
+      "station_state": "READY",
+      "db_bytes": 294912,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 140.00071867800216,
+      "simulated": true,
+      "units": 173,
+      "verdicts": {
+        "PASS": 101,
+        "FAIL": 58,
+        "REVIEW": 14
+      },
+      "process_rss_bytes": 198754304,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.58814199734479,
+        "p95": 162.03084440057867,
+        "p99": 258.3870341599686
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 173,
+      "system_errors": 14,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 173,
+      "station_handled": 173,
+      "station_state": "READY",
+      "db_bytes": 294912,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 145.0007527859998,
+      "simulated": true,
+      "units": 179,
+      "verdicts": {
+        "PASS": 105,
+        "FAIL": 60,
+        "REVIEW": 14
+      },
+      "process_rss_bytes": 198758400,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.58814199734479,
+        "p95": 161.00912510155464,
+        "p99": 258.09202333999565
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 179,
+      "system_errors": 14,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 179,
+      "station_handled": 179,
+      "station_state": "READY",
+      "db_bytes": 294912,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 150.00065565499972,
+      "simulated": true,
+      "units": 185,
+      "verdicts": {
+        "PASS": 110,
+        "FAIL": 61,
+        "REVIEW": 14
+      },
+      "process_rss_bytes": 198774784,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 112.16426199825946,
+        "p95": 159.43860200204642,
+        "p99": 257.7970125200227
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 185,
+      "system_errors": 14,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 185,
+      "station_handled": 185,
+      "station_state": "READY",
+      "db_bytes": 294912,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 155.00060004999978,
+      "simulated": true,
+      "units": 191,
+      "verdicts": {
+        "PASS": 112,
+        "FAIL": 64,
+        "REVIEW": 15
+      },
+      "process_rss_bytes": 204836864,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 112.16426199825946,
+        "p95": 162.3714175002533,
+        "p99": 265.0506873997072
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 191,
+      "system_errors": 15,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 192,
+      "station_handled": 191,
+      "station_state": "BUSY",
+      "db_bytes": 294912,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 16
+    },
+    {
+      "elapsed_s": 160.00065737300247,
+      "simulated": true,
+      "units": 198,
+      "verdicts": {
+        "PASS": 117,
+        "FAIL": 66,
+        "REVIEW": 15
+      },
+      "process_rss_bytes": 198774784,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.95872549978958,
+        "p95": 161.17941165139192,
+        "p99": 262.86422101966315
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 198,
+      "system_errors": 15,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 198,
+      "station_handled": 198,
+      "station_state": "READY",
+      "db_bytes": 294912,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 165.00052712900288,
+      "simulated": true,
+      "units": 204,
+      "verdicts": {
+        "PASS": 120,
+        "FAIL": 67,
+        "REVIEW": 17
+      },
+      "process_rss_bytes": 198774784,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 112.21729049975693,
+        "p95": 162.39493345037772,
+        "p99": 261.77965858965763
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 204,
+      "system_errors": 17,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 204,
+      "station_handled": 204,
+      "station_state": "READY",
+      "db_bytes": 397312,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 170.00054256000294,
+      "simulated": true,
+      "units": 210,
+      "verdicts": {
+        "PASS": 123,
+        "FAIL": 69,
+        "REVIEW": 18
+      },
+      "process_rss_bytes": 198791168,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.95872549978958,
+        "p95": 161.78562235090791,
+        "p99": 261.48464776968467
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 210,
+      "system_errors": 18,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 210,
+      "station_handled": 210,
+      "station_state": "READY",
+      "db_bytes": 397312,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 175.00054555899987,
+      "simulated": true,
+      "units": 216,
+      "verdicts": {
+        "PASS": 127,
+        "FAIL": 71,
+        "REVIEW": 18
+      },
+      "process_rss_bytes": 198791168,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.95872549978958,
+        "p95": 161.17631125143816,
+        "p99": 261.1896369497117
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 216,
+      "system_errors": 18,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 216,
+      "station_handled": 216,
+      "station_state": "READY",
+      "db_bytes": 397312,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 180.00059305600007,
+      "simulated": true,
+      "units": 222,
+      "verdicts": {
+        "PASS": 131,
+        "FAIL": 73,
+        "REVIEW": 18
+      },
+      "process_rss_bytes": 201330688,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 112.21729049975693,
+        "p95": 162.59803715020095,
+        "p99": 265.5551678978372
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 222,
+      "system_errors": 18,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 223,
+      "station_handled": 222,
+      "station_state": "BUSY",
+      "db_bytes": 397312,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 16
+    },
+    {
+      "elapsed_s": 185.00058616500246,
+      "simulated": true,
+      "units": 229,
+      "verdicts": {
+        "PASS": 135,
+        "FAIL": 75,
+        "REVIEW": 19
+      },
+      "process_rss_bytes": 198791168,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 112.16426199825946,
+        "p95": 163.524405399221,
+        "p99": 265.23369919799734
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 229,
+      "system_errors": 19,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 229,
+      "station_handled": 229,
+      "station_state": "READY",
+      "db_bytes": 397312,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 190.00056582400066,
+      "simulated": true,
+      "units": 235,
+      "verdicts": {
+        "PASS": 139,
+        "FAIL": 77,
+        "REVIEW": 19
+      },
+      "process_rss_bytes": 198791168,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 112.27031900125439,
+        "p95": 163.11199719966677,
+        "p99": 264.95815459813457
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 235,
+      "system_errors": 19,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 235,
+      "station_handled": 235,
+      "station_state": "READY",
+      "db_bytes": 397312,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 195.0005047420018,
+      "simulated": true,
+      "units": 241,
+      "verdicts": {
+        "PASS": 142,
+        "FAIL": 80,
+        "REVIEW": 19
+      },
+      "process_rss_bytes": 198799360,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.7531890013197,
+        "p95": 164.0742829986266,
+        "p99": 264.6826099982718
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 241,
+      "system_errors": 19,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 241,
+      "station_handled": 241,
+      "station_state": "READY",
+      "db_bytes": 397312,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 200.00055868700292,
+      "simulated": true,
+      "units": 247,
+      "verdicts": {
+        "PASS": 146,
+        "FAIL": 82,
+        "REVIEW": 19
+      },
+      "process_rss_bytes": 198799360,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.58814199734479,
+        "p95": 163.66187479907236,
+        "p99": 264.407065398409
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 247,
+      "system_errors": 19,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 247,
+      "station_handled": 247,
+      "station_state": "READY",
+      "db_bytes": 397312,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 205.00085873200078,
+      "simulated": true,
+      "units": 253,
+      "verdicts": {
+        "PASS": 148,
+        "FAIL": 84,
+        "REVIEW": 21
+      },
+      "process_rss_bytes": 198811648,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.52654799661832,
+        "p95": 163.24946659951817,
+        "p99": 264.1315207985462
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 253,
+      "system_errors": 21,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 254,
+      "station_handled": 253,
+      "station_state": "BUSY",
+      "db_bytes": 397312,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 16
+    },
+    {
+      "elapsed_s": 210.00055128700114,
+      "simulated": true,
+      "units": 260,
+      "verdicts": {
+        "PASS": 153,
+        "FAIL": 85,
+        "REVIEW": 22
+      },
+      "process_rss_bytes": 198807552,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.30749999756517,
+        "p95": 162.76832370003828,
+        "p99": 263.8100520987065
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 260,
+      "system_errors": 22,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 260,
+      "station_handled": 260,
+      "station_state": "READY",
+      "db_bytes": 397312,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 215.00066546500238,
+      "simulated": true,
+      "units": 266,
+      "verdicts": {
+        "PASS": 155,
+        "FAIL": 89,
+        "REVIEW": 22
+      },
+      "process_rss_bytes": 198828032,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.55734499698156,
+        "p95": 162.19182975055446,
+        "p99": 263.5345074988437
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 266,
+      "system_errors": 22,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 266,
+      "station_handled": 266,
+      "station_state": "READY",
+      "db_bytes": 507904,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 220.00053894600205,
+      "simulated": true,
+      "units": 272,
+      "verdicts": {
+        "PASS": 160,
+        "FAIL": 89,
+        "REVIEW": 23
+      },
+      "process_rss_bytes": 198840320,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.55734499698156,
+        "p95": 161.58251865108465,
+        "p99": 263.25896289898094
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 272,
+      "system_errors": 23,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 272,
+      "station_handled": 272,
+      "station_state": "READY",
+      "db_bytes": 507904,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 225.0005609430009,
+      "simulated": true,
+      "units": 278,
+      "verdicts": {
+        "PASS": 161,
+        "FAIL": 93,
+        "REVIEW": 24
+      },
+      "process_rss_bytes": 198844416,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.55734499698156,
+        "p95": 162.90579309988968,
+        "p99": 262.9834182991181
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 278,
+      "system_errors": 24,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 278,
+      "station_handled": 278,
+      "station_state": "READY",
+      "db_bytes": 507904,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 230.0005379940012,
+      "simulated": true,
+      "units": 284,
+      "verdicts": {
+        "PASS": 165,
+        "FAIL": 94,
+        "REVIEW": 25
+      },
+      "process_rss_bytes": 198885376,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.30749999756517,
+        "p95": 163.86807889884943,
+        "p99": 262.70787369925534
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 284,
+      "system_errors": 25,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 285,
+      "station_handled": 284,
+      "station_state": "BUSY",
+      "db_bytes": 507904,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 16
+    },
+    {
+      "elapsed_s": 235.0005603669997,
+      "simulated": true,
+      "units": 291,
+      "verdicts": {
+        "PASS": 169,
+        "FAIL": 96,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 198881280,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 111.08845199851203,
+        "p95": 164.96449199985364,
+        "p99": 262.3864049994155
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 291,
+      "system_errors": 26,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 291,
+      "station_handled": 291,
+      "station_state": "READY",
+      "db_bytes": 507904,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 240.00054862100296,
+      "simulated": true,
+      "units": 297,
+      "verdicts": {
+        "PASS": 174,
+        "FAIL": 97,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 199770112,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.77186599868583,
+        "p95": 164.43036659911738,
+        "p99": 262.11086039955273
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 297,
+      "system_errors": 26,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 297,
+      "station_handled": 297,
+      "station_state": "READY",
+      "db_bytes": 507904,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 245.00051964100203,
+      "simulated": true,
+      "units": 303,
+      "verdicts": {
+        "PASS": 179,
+        "FAIL": 98,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 199774208,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.91643200052204,
+        "p95": 163.93681359877516,
+        "p99": 261.82882705965324
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 303,
+      "system_errors": 26,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 303,
+      "station_handled": 303,
+      "station_state": "READY",
+      "db_bytes": 507904,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 250.00055712900212,
+      "simulated": true,
+      "units": 309,
+      "verdicts": {
+        "PASS": 183,
+        "FAIL": 100,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 199774208,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.78635299782036,
+        "p95": 165.142533800099,
+        "p99": 266.15218119753996
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 309,
+      "system_errors": 26,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 309,
+      "station_handled": 309,
+      "station_state": "READY",
+      "db_bytes": 507904,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 255.0005980570022,
+      "simulated": true,
+      "units": 315,
+      "verdicts": {
+        "PASS": 186,
+        "FAIL": 102,
+        "REVIEW": 27
+      },
+      "process_rss_bytes": 199782400,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.78635299782036,
+        "p95": 164.60840839936284,
+        "p99": 265.8766365976772
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 315,
+      "system_errors": 27,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 316,
+      "station_handled": 315,
+      "station_state": "READY",
+      "db_bytes": 507904,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 260.0005130740028,
+      "simulated": true,
+      "units": 322,
+      "verdicts": {
+        "PASS": 191,
+        "FAIL": 104,
+        "REVIEW": 27
+      },
+      "process_rss_bytes": 199782400,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.4968715007999,
+        "p95": 164.00554829870086,
+        "p99": 265.55516789783735
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 322,
+      "system_errors": 27,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 322,
+      "station_handled": 322,
+      "station_state": "READY",
+      "db_bytes": 507904,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 265.00059319400316,
+      "simulated": true,
+      "units": 328,
+      "verdicts": {
+        "PASS": 195,
+        "FAIL": 105,
+        "REVIEW": 28
+      },
+      "process_rss_bytes": 199798784,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.77910949825309,
+        "p95": 165.23155470022172,
+        "p99": 265.2796232979745
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 328,
+      "system_errors": 28,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 328,
+      "station_handled": 328,
+      "station_state": "READY",
+      "db_bytes": 606208,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 270.00057339600244,
+      "simulated": true,
+      "units": 334,
+      "verdicts": {
+        "PASS": 197,
+        "FAIL": 107,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 199798784,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.4968715007999,
+        "p95": 164.69742929948546,
+        "p99": 265.00407869811175
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 334,
+      "system_errors": 30,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 334,
+      "station_handled": 334,
+      "station_state": "READY",
+      "db_bytes": 606208,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 275.0005830750015,
+      "simulated": true,
+      "units": 340,
+      "verdicts": {
+        "PASS": 201,
+        "FAIL": 109,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 199798784,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.8513924991712,
+        "p95": 164.16330389874932,
+        "p99": 264.728534098249
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 340,
+      "system_errors": 30,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 340,
+      "station_handled": 340,
+      "station_state": "READY",
+      "db_bytes": 606208,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 280.0005709560028,
+      "simulated": true,
+      "units": 346,
+      "verdicts": {
+        "PASS": 204,
+        "FAIL": 112,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 199802880,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.77910949825309,
+        "p95": 165.40959650046716,
+        "p99": 264.4529894983862
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 346,
+      "system_errors": 30,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 346,
+      "station_handled": 346,
+      "station_state": "READY",
+      "db_bytes": 606208,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 285.0005709750003,
+      "simulated": true,
+      "units": 353,
+      "verdicts": {
+        "PASS": 209,
+        "FAIL": 114,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 199802880,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.78635299782036,
+        "p95": 164.7864501996082,
+        "p99": 264.1315207985463
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 353,
+      "system_errors": 30,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 353,
+      "station_handled": 353,
+      "station_state": "READY",
+      "db_bytes": 606208,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 290.0006855190004,
+      "simulated": true,
+      "units": 359,
+      "verdicts": {
+        "PASS": 213,
+        "FAIL": 116,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 199802880,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.78635299782036,
+        "p95": 164.25232479887194,
+        "p99": 263.85597619868355
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 359,
+      "system_errors": 30,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 359,
+      "station_handled": 359,
+      "station_state": "READY",
+      "db_bytes": 606208,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 295.0007093380009,
+      "simulated": true,
+      "units": 365,
+      "verdicts": {
+        "PASS": 215,
+        "FAIL": 119,
+        "REVIEW": 31
+      },
+      "process_rss_bytes": 199802880,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.77186599868583,
+        "p95": 165.4986174005899,
+        "p99": 263.5804315988208
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 365,
+      "system_errors": 31,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 365,
+      "station_handled": 365,
+      "station_state": "READY",
+      "db_bytes": 606208,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    },
+    {
+      "elapsed_s": 300.00053826000294,
+      "simulated": true,
+      "units": 371,
+      "verdicts": {
+        "PASS": 219,
+        "FAIL": 121,
+        "REVIEW": 31
+      },
+      "process_rss_bytes": 199802880,
+      "cuda": null,
+      "service_latency_ms": {
+        "p50": 110.77186599868583,
+        "p95": 164.96449199985364,
+        "p99": 263.304886998958
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 371,
+      "system_errors": 31,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 371,
+      "station_handled": 371,
+      "station_state": "READY",
+      "db_bytes": 606208,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 15
+    }
+  ],
+  "analysis": {
+    "rss": {
+      "samples": 61,
+      "first_MB": 103.948288,
+      "last_MB": 199.80288,
+      "min_MB": 103.948288,
+      "max_MB": 204.836864,
+      "early_sample_median_MB": 197.82041600000002,
+      "late_sample_median_MB": 199.798784,
+      "late_minus_early_MB": 1.978367999999989,
+      "linear_MB_per_minute": 3.5349033217596415,
+      "linear_after_first_minute_MB_per_minute": 0.35227443596011665
+    },
+    "cuda_allocated": {
+      "samples": 0
+    },
+    "cuda_reserved": {
+      "samples": 0
+    },
+    "service_latency": {
+      "p50": {
+        "samples": 60,
+        "first_ms": 123.04232499809586,
+        "last_ms": 110.77186599868583,
+        "min_ms": 107.41989400048624,
+        "max_ms": 123.04232499809586,
+        "early_sample_median_ms": 111.58814199734479,
+        "late_sample_median_ms": 110.78273124803673,
+        "late_minus_early_ms": -0.8054107493080664,
+        "linear_ms_per_minute": -0.5528723441598634,
+        "linear_after_first_minute_ms_per_minute": -0.6363226722387396
+      },
+      "p95": {
+        "samples": 60,
+        "first_ms": 148.35758180051926,
+        "last_ms": 164.96449199985364,
+        "min_ms": 140.0081305489948,
+        "max_ms": 165.4986174005899,
+        "early_sample_median_ms": 146.7266945004667,
+        "late_sample_median_ms": 164.74193974954682,
+        "late_minus_early_ms": 18.015245249080124,
+        "linear_ms_per_minute": 4.3238159590891625,
+        "linear_after_first_minute_ms_per_minute": 2.9311016776767382
+      },
+      "p99": {
+        "samples": 60,
+        "first_ms": 151.26920116061228,
+        "last_ms": 263.304886998958,
+        "min_ms": 149.35291560032056,
+        "max_ms": 277.7865630504309,
+        "early_sample_median_ms": 174.18671893028653,
+        "late_sample_median_ms": 264.5907617983176,
+        "late_minus_early_ms": 90.40404286803107,
+        "linear_ms_per_minute": 14.318299482521299,
+        "linear_after_first_minute_ms_per_minute": -0.07930940018958535
+      }
+    },
+    "max_queue_size": 0,
+    "min_threads": 4,
+    "max_threads": 16
+  },
+  "shutdown": {
+    "pause_from_accepted_part_callback": true,
+    "clean_drain": true,
+    "before_stop": {
+      "units": 372,
+      "simulated": true,
+      "station_state": "READY",
+      "station": {
+        "handled": 372,
+        "duplicates": 0,
+        "errors": 32,
+        "last_part_id": 372,
+        "last_cycle_ms": 74.10592599990196
+      },
+      "plc": {
+        "parts_sent": 372,
+        "pass": 219,
+        "fail": 121,
+        "review": 32,
+        "timeouts": 0,
+        "alarms": 0,
+        "last_part_id": 372,
+        "cycle_ms": 83.70262400057982
+      },
+      "camera_state": "OPEN",
+      "service": {
+        "queue_size": 0,
+        "rejected": 0,
+        "processed": 372,
+        "by_verdict": {
+          "PASS": 219,
+          "FAIL": 121,
+          "REVIEW": 32
+        },
+        "system_errors": 32,
+        "persist_errors": 0,
+        "latency_ms_p50": 110.4968715007999,
+        "latency_ms_p95": 164.8754710997309,
+        "latency_ms_p99": 263.25896289898094,
+        "inspect_ms_mean": 94.59965882799361
+      }
+    },
+    "after_stop": {
+      "units": 372,
+      "simulated": true,
+      "station_state": "STOPPED",
+      "station": {
+        "handled": 372,
+        "duplicates": 0,
+        "errors": 32,
+        "last_part_id": 372,
+        "last_cycle_ms": 74.10592599990196
+      },
+      "plc": {
+        "parts_sent": 372,
+        "pass": 219,
+        "fail": 121,
+        "review": 32,
+        "timeouts": 0,
+        "alarms": 0,
+        "last_part_id": 372,
+        "cycle_ms": 83.70262400057982
+      },
+      "camera_state": "CLOSED",
+      "service": {
+        "queue_size": 0,
+        "rejected": 0,
+        "processed": 372,
+        "by_verdict": {
+          "PASS": 219,
+          "FAIL": 121,
+          "REVIEW": 32
+        },
+        "system_errors": 32,
+        "persist_errors": 0,
+        "latency_ms_p50": 110.4968715007999,
+        "latency_ms_p95": 164.8754710997309,
+        "latency_ms_p99": 263.25896289898094,
+        "inspect_ms_mean": 94.59965882799361
+      }
+    }
+  },
+  "reconciliation": {
+    "plc_parts_sent": 372,
+    "plc_outcomes": 372,
+    "station_handled": 372,
+    "runner_units": 372,
+    "service_processed": 372,
+    "db_rows": 372,
+    "db_distinct_part_ids": 372,
+    "db_missing_part_ids": [],
+    "callback_missing_part_ids": [],
+    "db_duplicate_part_ids": [],
+    "db_unexpected_part_ids": [],
+    "db_null_part_id_rows": 0,
+    "db_non_simulated_rows": 0,
+    "db_verdicts": {
+      "PASS": 219,
+      "FAIL": 121,
+      "REVIEW": 32
+    },
+    "plc_verdicts": {
+      "PASS": 219,
+      "FAIL": 121,
+      "REVIEW": 32
+    },
+    "db_error_codes": {
+      "11": 10,
+      "30": 9,
+      "20": 13
+    },
+    "db_pass_with_error_rows": 0,
+    "injected_camera_errors": {
+      "11": 10,
+      "20": 13
+    }
+  },
+  "units_per_minute_during_samples": 74.19986687059813,
+  "plot": "docs/reports/assets/soak_deeppcb_5m.png"
+}

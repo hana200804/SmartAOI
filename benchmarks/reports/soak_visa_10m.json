@@ -1,0 +1,4478 @@
+{
+  "simulated": true,
+  "started_at_utc": "2026-11-25T19:32:20.690686+00:00",
+  "line": "visa",
+  "recipe": "visa_pcb1_demo",
+  "command": [
+    "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/.venv/bin/python",
+    "-m",
+    "benchmarks.soak_line",
+    "--line",
+    "visa",
+    "--minutes",
+    "10",
+    "--require-cuda",
+    "--no-images"
+  ],
+  "settings": {
+    "minutes": 10.0,
+    "sample_interval_s": 5.0,
+    "cycle_s": 0.8,
+    "seed": 0,
+    "faults": 0,
+    "images": {
+      "save_raw": "none",
+      "save_result": false,
+      "retention_days": 30
+    },
+    "camera_timeout_s": 2.0,
+    "plc_poll_ms": 50,
+    "inspection_timeout_ms": 5000
+  },
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logical_cpus": 12,
+    "python": "3.12.15",
+    "opencv": "4.14.0",
+    "numpy": "2.2.6",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.218",
+    "onnxruntime": "1.32.0",
+    "physical_ram_bytes": 16535556096,
+    "opencv_threads": 12,
+    "cuda": {
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "allocated_bytes": 154158592,
+      "reserved_bytes": 278921216
+    }
+  },
+  "samples": [
+    {
+      "elapsed_s": 0.00015055199764901772,
+      "simulated": true,
+      "units": 0,
+      "verdicts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "REVIEW": 0
+      },
+      "process_rss_bytes": 1473261568,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": null,
+        "p95": null,
+        "p99": null
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 0,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 0,
+      "station_handled": 0,
+      "station_state": "IDLE",
+      "db_bytes": 4096,
+      "db_wal_bytes": 86552,
+      "db_shm_bytes": 32768,
+      "thread_count": 8
+    },
+    {
+      "elapsed_s": 5.000626178996754,
+      "simulated": true,
+      "units": 6,
+      "verdicts": {
+        "PASS": 4,
+        "FAIL": 1,
+        "REVIEW": 1
+      },
+      "process_rss_bytes": 1527128064,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 40.09916350150888,
+        "p95": 43.60342424843111,
+        "p99": 43.88310084832483
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 6,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 6,
+      "station_handled": 6,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 395552,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 10.00048931299898,
+      "simulated": true,
+      "units": 12,
+      "verdicts": {
+        "PASS": 8,
+        "FAIL": 2,
+        "REVIEW": 2
+      },
+      "process_rss_bytes": 1527418880,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 36.9498760010174,
+        "p95": 44.52563644845213,
+        "p99": 45.08552808860259
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 12,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 12,
+      "station_handled": 12,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 712792,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 15.000535611998203,
+      "simulated": true,
+      "units": 18,
+      "verdicts": {
+        "PASS": 10,
+        "FAIL": 6,
+        "REVIEW": 2
+      },
+      "process_rss_bytes": 1527545856,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 37.20087550209428,
+        "p95": 45.45321914865781,
+        "p99": 46.48554142873763
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 18,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 18,
+      "station_handled": 18,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 1071232,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 20.000511294998432,
+      "simulated": true,
+      "units": 24,
+      "verdicts": {
+        "PASS": 15,
+        "FAIL": 6,
+        "REVIEW": 3
+      },
+      "process_rss_bytes": 1527574528,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 37.20087550209428,
+        "p95": 45.03462884858891,
+        "p99": 46.39445416873059
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 24,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 24,
+      "station_handled": 24,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 1367872,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 25.00049744199714,
+      "simulated": true,
+      "units": 30,
+      "verdicts": {
+        "PASS": 16,
+        "FAIL": 9,
+        "REVIEW": 5
+      },
+      "process_rss_bytes": 1533612032,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 36.961313999199774,
+        "p95": 44.65288454848632,
+        "p99": 46.30336690872355
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 30,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 31,
+      "station_handled": 30,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 1709832,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 30.00060619299984,
+      "simulated": true,
+      "units": 37,
+      "verdicts": {
+        "PASS": 20,
+        "FAIL": 12,
+        "REVIEW": 5
+      },
+      "process_rss_bytes": 1533652992,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 36.21623999788426,
+        "p95": 44.20751619836664,
+        "p99": 46.19709843871533
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 37,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 37,
+      "station_handled": 37,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 2101232,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 35.000477477999084,
+      "simulated": true,
+      "units": 43,
+      "verdicts": {
+        "PASS": 24,
+        "FAIL": 14,
+        "REVIEW": 5
+      },
+      "process_rss_bytes": 1533771776,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 36.255693001294276,
+        "p95": 43.8131816983514,
+        "p99": 46.106011178708286
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 43,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 43,
+      "station_handled": 43,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 2443192,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 40.000640744998236,
+      "simulated": true,
+      "units": 49,
+      "verdicts": {
+        "PASS": 26,
+        "FAIL": 18,
+        "REVIEW": 5
+      },
+      "process_rss_bytes": 1533804544,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 36.21623999788426,
+        "p95": 43.393666798510814,
+        "p99": 46.014923918701236
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 49,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 49,
+      "station_handled": 49,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 2789272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 45.000657565997244,
+      "simulated": true,
+      "units": 55,
+      "verdicts": {
+        "PASS": 30,
+        "FAIL": 20,
+        "REVIEW": 5
+      },
+      "process_rss_bytes": 1533841408,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 36.15257900310098,
+        "p95": 44.334764298400835,
+        "p99": 46.690554579836316
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 55,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 55,
+      "station_handled": 55,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 3127112,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 50.000556208997295,
+      "simulated": true,
+      "units": 61,
+      "verdicts": {
+        "PASS": 32,
+        "FAIL": 23,
+        "REVIEW": 6
+      },
+      "process_rss_bytes": 1533865984,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.80184599923086,
+        "p95": 43.95301999829826,
+        "p99": 46.684658199956175
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 61,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 62,
+      "station_handled": 61,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 3469072,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 55.0005270349975,
+      "simulated": true,
+      "units": 68,
+      "verdicts": {
+        "PASS": 34,
+        "FAIL": 28,
+        "REVIEW": 6
+      },
+      "process_rss_bytes": 1533915136,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 36.004033499921206,
+        "p95": 43.46358594848425,
+        "p99": 46.67777909009601
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 68,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 68,
+      "station_handled": 68,
+      "station_state": "READY",
+      "db_bytes": 4096,
+      "db_wal_bytes": 3885192,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 60.00099002299976,
+      "simulated": true,
+      "units": 74,
+      "verdicts": {
+        "PASS": 36,
+        "FAIL": 32,
+        "REVIEW": 6
+      },
+      "process_rss_bytes": 1534078976,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 36.138777000815026,
+        "p95": 45.722447799380454,
+        "p99": 51.68616991039014
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 74,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 74,
+      "station_handled": 74,
+      "station_state": "READY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 65.00051138199706,
+      "simulated": true,
+      "units": 80,
+      "verdicts": {
+        "PASS": 40,
+        "FAIL": 34,
+        "REVIEW": 6
+      },
+      "process_rss_bytes": 1534107648,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 36.138777000815026,
+        "p95": 45.296493398745945,
+        "p99": 51.357217930344596
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 80,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 80,
+      "station_handled": 80,
+      "station_state": "READY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 70.00060161999863,
+      "simulated": true,
+      "units": 86,
+      "verdicts": {
+        "PASS": 42,
+        "FAIL": 38,
+        "REVIEW": 6
+      },
+      "process_rss_bytes": 1534148608,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 36.004033499921206,
+        "p95": 44.907380748554715,
+        "p99": 51.02826595029913
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 86,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 86,
+      "station_handled": 86,
+      "station_state": "READY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 75.00056954899992,
+      "simulated": true,
+      "units": 92,
+      "verdicts": {
+        "PASS": 45,
+        "FAIL": 41,
+        "REVIEW": 6
+      },
+      "process_rss_bytes": 1534177280,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.91230400161294,
+        "p95": 44.52563644845214,
+        "p99": 50.69931397025359
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 92,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 93,
+      "station_handled": 92,
+      "station_state": "BUSY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 20
+    },
+    {
+      "elapsed_s": 80.00062479699773,
+      "simulated": true,
+      "units": 99,
+      "verdicts": {
+        "PASS": 49,
+        "FAIL": 44,
+        "REVIEW": 6
+      },
+      "process_rss_bytes": 1534210048,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.80184599923086,
+        "p95": 44.080268098332446,
+        "p99": 50.31553666020043
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 99,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 99,
+      "station_handled": 99,
+      "station_state": "READY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 85.00054628099679,
+      "simulated": true,
+      "units": 105,
+      "verdicts": {
+        "PASS": 52,
+        "FAIL": 47,
+        "REVIEW": 6
+      },
+      "process_rss_bytes": 1534230528,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.833218000334455,
+        "p95": 43.67334339840453,
+        "p99": 50.067395440128145
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 105,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 105,
+      "station_handled": 105,
+      "station_state": "READY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 90.00061643799927,
+      "simulated": true,
+      "units": 111,
+      "verdicts": {
+        "PASS": 56,
+        "FAIL": 49,
+        "REVIEW": 6
+      },
+      "process_rss_bytes": 1534263296,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.85531700082356,
+        "p95": 43.25382849856396,
+        "p99": 49.85965960004253
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 111,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 111,
+      "station_handled": 111,
+      "station_state": "READY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 95.00051364899991,
+      "simulated": true,
+      "units": 117,
+      "verdicts": {
+        "PASS": 59,
+        "FAIL": 51,
+        "REVIEW": 7
+      },
+      "process_rss_bytes": 1534287872,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.80184599923086,
+        "p95": 42.83431359872337,
+        "p99": 49.65192375995686
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 117,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 117,
+      "station_handled": 117,
+      "station_state": "READY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 100.00053625899818,
+      "simulated": true,
+      "units": 124,
+      "verdicts": {
+        "PASS": 63,
+        "FAIL": 54,
+        "REVIEW": 7
+      },
+      "process_rss_bytes": 1534308352,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.793868999462575,
+        "p95": 42.50101514899143,
+        "p99": 49.40956527985689
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 124,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 124,
+      "station_handled": 124,
+      "station_state": "READY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 105.0004858909997,
+      "simulated": true,
+      "units": 130,
+      "verdicts": {
+        "PASS": 66,
+        "FAIL": 57,
+        "REVIEW": 7
+      },
+      "process_rss_bytes": 1534341120,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.71621899936872,
+        "p95": 42.393771449314954,
+        "p99": 49.201829439771224
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 130,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 130,
+      "station_handled": 130,
+      "station_state": "READY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 110.00067178099926,
+      "simulated": true,
+      "units": 136,
+      "verdicts": {
+        "PASS": 70,
+        "FAIL": 58,
+        "REVIEW": 8
+      },
+      "process_rss_bytes": 1534361600,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.67477700016752,
+        "p95": 42.28652774963848,
+        "p99": 48.994093599685606
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 136,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 136,
+      "station_handled": 136,
+      "station_state": "READY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 115.00066867799978,
+      "simulated": true,
+      "units": 142,
+      "verdicts": {
+        "PASS": 72,
+        "FAIL": 61,
+        "REVIEW": 9
+      },
+      "process_rss_bytes": 1534386176,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.70357149874326,
+        "p95": 42.195542300032685,
+        "p99": 48.78635775959994
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 142,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 142,
+      "station_handled": 142,
+      "station_state": "READY",
+      "db_bytes": 118784,
+      "db_wal_bytes": 4120032,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 120.00078578899775,
+      "simulated": true,
+      "units": 148,
+      "verdicts": {
+        "PASS": 74,
+        "FAIL": 65,
+        "REVIEW": 9
+      },
+      "process_rss_bytes": 1534414848,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.715342999537825,
+        "p95": 42.42951934920711,
+        "p99": 48.57862191951427
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 148,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 148,
+      "station_handled": 148,
+      "station_state": "READY",
+      "db_bytes": 192512,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 125.00100962599754,
+      "simulated": true,
+      "units": 155,
+      "verdicts": {
+        "PASS": 79,
+        "FAIL": 67,
+        "REVIEW": 9
+      },
+      "process_rss_bytes": 1534443520,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.729232000448974,
+        "p95": 42.30440169958455,
+        "p99": 48.33626343941435
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 155,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 155,
+      "station_handled": 154,
+      "station_state": "BUSY",
+      "db_bytes": 192512,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 130.00050512099915,
+      "simulated": true,
+      "units": 161,
+      "verdicts": {
+        "PASS": 83,
+        "FAIL": 68,
+        "REVIEW": 10
+      },
+      "process_rss_bytes": 1534476288,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.70393699919805,
+        "p95": 42.197157999908086,
+        "p99": 48.128527599328685
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 161,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 161,
+      "station_handled": 161,
+      "station_state": "READY",
+      "db_bytes": 192512,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 135.00058787099988,
+      "simulated": true,
+      "units": 167,
+      "verdicts": {
+        "PASS": 84,
+        "FAIL": 73,
+        "REVIEW": 10
+      },
+      "process_rss_bytes": 1534492672,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.7267489998776,
+        "p95": 42.18746380065568,
+        "p99": 47.920791759243016
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 167,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 167,
+      "station_handled": 167,
+      "station_state": "READY",
+      "db_bytes": 192512,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 140.00053810999816,
+      "simulated": true,
+      "units": 173,
+      "verdicts": {
+        "PASS": 87,
+        "FAIL": 76,
+        "REVIEW": 10
+      },
+      "process_rss_bytes": 1534500864,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.77296199728153,
+        "p95": 42.34014959947672,
+        "p99": 47.71305591915735
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 173,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 173,
+      "station_handled": 173,
+      "station_state": "READY",
+      "db_bytes": 192512,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 145.0006587079988,
+      "simulated": true,
+      "units": 179,
+      "verdicts": {
+        "PASS": 89,
+        "FAIL": 80,
+        "REVIEW": 10
+      },
+      "process_rss_bytes": 1534504960,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.785891999694286,
+        "p95": 42.69447529877652,
+        "p99": 51.34809168026549
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 179,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 179,
+      "station_handled": 179,
+      "station_state": "READY",
+      "db_bytes": 192512,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 150.0006639759995,
+      "simulated": true,
+      "units": 186,
+      "verdicts": {
+        "PASS": 92,
+        "FAIL": 84,
+        "REVIEW": 10
+      },
+      "process_rss_bytes": 1534517248,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.793868999462575,
+        "p95": 42.46526724909927,
+        "p99": 50.98466260024
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 186,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 186,
+      "station_handled": 186,
+      "station_state": "READY",
+      "db_bytes": 192512,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 155.00065658099993,
+      "simulated": true,
+      "units": 192,
+      "verdicts": {
+        "PASS": 94,
+        "FAIL": 88,
+        "REVIEW": 10
+      },
+      "process_rss_bytes": 1534525440,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.77942699848791,
+        "p95": 42.35802354942279,
+        "p99": 50.67315196021811
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 192,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 192,
+      "station_handled": 192,
+      "station_state": "READY",
+      "db_bytes": 192512,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 160.00055223199888,
+      "simulated": true,
+      "units": 198,
+      "verdicts": {
+        "PASS": 96,
+        "FAIL": 92,
+        "REVIEW": 10
+      },
+      "process_rss_bytes": 1534533632,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.77942699848791,
+        "p95": 42.250779849746316,
+        "p99": 50.36164132019622
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 198,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 198,
+      "station_handled": 198,
+      "station_state": "READY",
+      "db_bytes": 192512,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 165.0005644749981,
+      "simulated": true,
+      "units": 204,
+      "verdicts": {
+        "PASS": 99,
+        "FAIL": 94,
+        "REVIEW": 11
+      },
+      "process_rss_bytes": 1534525440,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.762668998359004,
+        "p95": 42.19231090028188,
+        "p99": 50.102018080142436
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 204,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 204,
+      "station_handled": 204,
+      "station_state": "READY",
+      "db_bytes": 192512,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 170.0005642199976,
+      "simulated": true,
+      "units": 210,
+      "verdicts": {
+        "PASS": 104,
+        "FAIL": 95,
+        "REVIEW": 11
+      },
+      "process_rss_bytes": 1534525440,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.77942699848791,
+        "p95": 42.182616701029474,
+        "p99": 49.89428224005677
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 210,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 210,
+      "station_handled": 210,
+      "station_state": "READY",
+      "db_bytes": 192512,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 175.00061516299684,
+      "simulated": true,
+      "units": 217,
+      "verdicts": {
+        "PASS": 106,
+        "FAIL": 99,
+        "REVIEW": 12
+      },
+      "process_rss_bytes": 1534414848,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.80860500005656,
+        "p95": 42.83431359872337,
+        "p99": 49.65192375995686
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 217,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 217,
+      "station_handled": 217,
+      "station_state": "READY",
+      "db_bytes": 270336,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 180.00056339199728,
+      "simulated": true,
+      "units": 223,
+      "verdicts": {
+        "PASS": 111,
+        "FAIL": 99,
+        "REVIEW": 13
+      },
+      "process_rss_bytes": 1534418944,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.80601499925251,
+        "p95": 42.5188890989375,
+        "p99": 49.44418791987119
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 223,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 223,
+      "station_handled": 223,
+      "station_state": "READY",
+      "db_bytes": 270336,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 185.0005761100001,
+      "simulated": true,
+      "units": 229,
+      "verdicts": {
+        "PASS": 113,
+        "FAIL": 101,
+        "REVIEW": 15
+      },
+      "process_rss_bytes": 1534423040,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.80860500005656,
+        "p95": 42.41164539926103,
+        "p99": 49.236452079785515
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 229,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 229,
+      "station_handled": 229,
+      "station_state": "READY",
+      "db_bytes": 270336,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 190.00052231799782,
+      "simulated": true,
+      "units": 235,
+      "verdicts": {
+        "PASS": 115,
+        "FAIL": 105,
+        "REVIEW": 15
+      },
+      "process_rss_bytes": 1534427136,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.80601499925251,
+        "p95": 42.30440169958455,
+        "p99": 49.02871623969985
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 235,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 235,
+      "station_handled": 235,
+      "station_state": "READY",
+      "db_bytes": 270336,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 195.0005742709982,
+      "simulated": true,
+      "units": 241,
+      "verdicts": {
+        "PASS": 119,
+        "FAIL": 107,
+        "REVIEW": 15
+      },
+      "process_rss_bytes": 1534431232,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.77296199728153,
+        "p95": 42.197157999908086,
+        "p99": 48.82098039961418
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 241,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 242,
+      "station_handled": 241,
+      "station_state": "READY",
+      "db_bytes": 270336,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 200.00059570999656,
+      "simulated": true,
+      "units": 248,
+      "verdicts": {
+        "PASS": 122,
+        "FAIL": 111,
+        "REVIEW": 15
+      },
+      "process_rss_bytes": 1534443520,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.793868999462575,
+        "p95": 42.429519349207105,
+        "p99": 48.57862191951427
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 248,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 248,
+      "station_handled": 248,
+      "station_state": "READY",
+      "db_bytes": 270336,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 205.00057811299848,
+      "simulated": true,
+      "units": 254,
+      "verdicts": {
+        "PASS": 126,
+        "FAIL": 113,
+        "REVIEW": 15
+      },
+      "process_rss_bytes": 1534451712,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.80393049924169,
+        "p95": 42.886561248269565,
+        "p99": 48.370886079428594
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 254,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 254,
+      "station_handled": 254,
+      "station_state": "READY",
+      "db_bytes": 270336,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 210.00087839099797,
+      "simulated": true,
+      "units": 260,
+      "verdicts": {
+        "PASS": 128,
+        "FAIL": 116,
+        "REVIEW": 16
+      },
+      "process_rss_bytes": 1534554112,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.80393049924169,
+        "p95": 42.60205474874964,
+        "p99": 48.163150239343025
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 260,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 260,
+      "station_handled": 260,
+      "station_state": "READY",
+      "db_bytes": 270336,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 215.0007468199983,
+      "simulated": true,
+      "units": 266,
+      "verdicts": {
+        "PASS": 130,
+        "FAIL": 120,
+        "REVIEW": 16
+      },
+      "process_rss_bytes": 1534558208,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.77942699848791,
+        "p95": 42.46526724909927,
+        "p99": 47.95541439925736
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 266,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 266,
+      "station_handled": 266,
+      "station_state": "READY",
+      "db_bytes": 270336,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 220.0006114889984,
+      "simulated": true,
+      "units": 272,
+      "verdicts": {
+        "PASS": 132,
+        "FAIL": 124,
+        "REVIEW": 16
+      },
+      "process_rss_bytes": 1534664704,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.75458399973286,
+        "p95": 42.35802354942279,
+        "p99": 47.74767855917169
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 272,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 273,
+      "station_handled": 272,
+      "station_state": "BUSY",
+      "db_bytes": 270336,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 20
+    },
+    {
+      "elapsed_s": 225.00053306399786,
+      "simulated": true,
+      "units": 279,
+      "verdicts": {
+        "PASS": 136,
+        "FAIL": 127,
+        "REVIEW": 16
+      },
+      "process_rss_bytes": 1534664704,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.74272799960454,
+        "p95": 42.23290589980023,
+        "p99": 47.50532007907158
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 279,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 279,
+      "station_handled": 279,
+      "station_state": "READY",
+      "db_bytes": 270336,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 230.00070292799865,
+      "simulated": true,
+      "units": 285,
+      "verdicts": {
+        "PASS": 139,
+        "FAIL": 130,
+        "REVIEW": 16
+      },
+      "process_rss_bytes": 1534676992,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.74272799960454,
+        "p95": 42.19069520040648,
+        "p99": 47.297584238986104
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 285,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 285,
+      "station_handled": 285,
+      "station_state": "READY",
+      "db_bytes": 323584,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 235.00066882899773,
+      "simulated": true,
+      "units": 291,
+      "verdicts": {
+        "PASS": 141,
+        "FAIL": 134,
+        "REVIEW": 16
+      },
+      "process_rss_bytes": 1534689280,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.74272799960454,
+        "p95": 42.375897499368875,
+        "p99": 47.089848398900436
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 291,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 291,
+      "station_handled": 291,
+      "station_state": "READY",
+      "db_bytes": 323584,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 240.00069029799852,
+      "simulated": true,
+      "units": 297,
+      "verdicts": {
+        "PASS": 145,
+        "FAIL": 136,
+        "REVIEW": 16
+      },
+      "process_rss_bytes": 1534689280,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.74272799960454,
+        "p95": 42.268653799692395,
+        "p99": 46.88211255881477
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 297,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 297,
+      "station_handled": 297,
+      "station_state": "READY",
+      "db_bytes": 323584,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 245.00063794899688,
+      "simulated": true,
+      "units": 303,
+      "verdicts": {
+        "PASS": 148,
+        "FAIL": 139,
+        "REVIEW": 16
+      },
+      "process_rss_bytes": 1534701568,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 164382208,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.729232000448974,
+        "p95": 42.19392660015728,
+        "p99": 46.74165653879754
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 303,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 304,
+      "station_handled": 303,
+      "station_state": "BUSY",
+      "db_bytes": 323584,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 20
+    },
+    {
+      "elapsed_s": 250.000662000999,
+      "simulated": true,
+      "units": 310,
+      "verdicts": {
+        "PASS": 152,
+        "FAIL": 142,
+        "REVIEW": 16
+      },
+      "process_rss_bytes": 1534742528,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.73212699848227,
+        "p95": 42.182616701029474,
+        "p99": 46.73477742893738
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 310,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 310,
+      "station_handled": 310,
+      "station_state": "READY",
+      "db_bytes": 323584,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 255.00053040199782,
+      "simulated": true,
+      "units": 316,
+      "verdicts": {
+        "PASS": 155,
+        "FAIL": 144,
+        "REVIEW": 17
+      },
+      "process_rss_bytes": 1534746624,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.72799050016329,
+        "p95": 42.172922501777066,
+        "p99": 46.728881049057236
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 316,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 316,
+      "station_handled": 316,
+      "station_state": "READY",
+      "db_bytes": 323584,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 260.00052940399837,
+      "simulated": true,
+      "units": 322,
+      "verdicts": {
+        "PASS": 159,
+        "FAIL": 146,
+        "REVIEW": 17
+      },
+      "process_rss_bytes": 1534750720,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.73212699848227,
+        "p95": 42.164490752293204,
+        "p99": 46.722984669177094
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 322,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 322,
+      "station_handled": 322,
+      "station_state": "READY",
+      "db_bytes": 323584,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 265.00051623799664,
+      "simulated": true,
+      "units": 328,
+      "verdicts": {
+        "PASS": 162,
+        "FAIL": 149,
+        "REVIEW": 17
+      },
+      "process_rss_bytes": 1534754816,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.738874998060055,
+        "p95": 42.18584810078028,
+        "p99": 46.71708828929695
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 328,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 328,
+      "station_handled": 328,
+      "station_state": "READY",
+      "db_bytes": 323584,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 270.00051285099835,
+      "simulated": true,
+      "units": 334,
+      "verdicts": {
+        "PASS": 165,
+        "FAIL": 151,
+        "REVIEW": 18
+      },
+      "process_rss_bytes": 1534758912,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.738874998060055,
+        "p95": 42.17615390152787,
+        "p99": 46.71119190941681
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 334,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 335,
+      "station_handled": 334,
+      "station_state": "BUSY",
+      "db_bytes": 323584,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 20
+    },
+    {
+      "elapsed_s": 275.0005827649984,
+      "simulated": true,
+      "units": 341,
+      "verdicts": {
+        "PASS": 169,
+        "FAIL": 153,
+        "REVIEW": 19
+      },
+      "process_rss_bytes": 1534767104,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.7267489998776,
+        "p95": 42.16484400240006,
+        "p99": 46.70431279955665
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 341,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 341,
+      "station_handled": 341,
+      "station_state": "READY",
+      "db_bytes": 323584,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 280.000592204,
+      "simulated": true,
+      "units": 347,
+      "verdicts": {
+        "PASS": 171,
+        "FAIL": 157,
+        "REVIEW": 19
+      },
+      "process_rss_bytes": 1534771200,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.729232000448974,
+        "p95": 42.49081769994518,
+        "p99": 48.61324455952861
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 347,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 347,
+      "station_handled": 347,
+      "station_state": "READY",
+      "db_bytes": 323584,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 285.0005904989994,
+      "simulated": true,
+      "units": 353,
+      "verdicts": {
+        "PASS": 174,
+        "FAIL": 160,
+        "REVIEW": 19
+      },
+      "process_rss_bytes": 1534771200,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.71370099962223,
+        "p95": 42.42699840106069,
+        "p99": 48.40550871944294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 353,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 353,
+      "station_handled": 353,
+      "station_state": "READY",
+      "db_bytes": 385024,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 290.00065982999877,
+      "simulated": true,
+      "units": 359,
+      "verdicts": {
+        "PASS": 178,
+        "FAIL": 161,
+        "REVIEW": 20
+      },
+      "process_rss_bytes": 1534771200,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.70393699919805,
+        "p95": 42.6332919989363,
+        "p99": 48.197772879357274
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 359,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 359,
+      "station_handled": 359,
+      "station_state": "READY",
+      "db_bytes": 385024,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 295.00068282199936,
+      "simulated": true,
+      "units": 365,
+      "verdicts": {
+        "PASS": 181,
+        "FAIL": 164,
+        "REVIEW": 20
+      },
+      "process_rss_bytes": 1534779392,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.7267489998776,
+        "p95": 43.18387699968299,
+        "p99": 47.990037039271606
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 365,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 366,
+      "station_handled": 365,
+      "station_state": "READY",
+      "db_bytes": 385024,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 300.0005201169988,
+      "simulated": true,
+      "units": 372,
+      "verdicts": {
+        "PASS": 183,
+        "FAIL": 169,
+        "REVIEW": 20
+      },
+      "process_rss_bytes": 1534779392,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.70881899941014,
+        "p95": 42.90858449930965,
+        "p99": 47.74767855917169
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 372,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 372,
+      "station_handled": 372,
+      "station_state": "READY",
+      "db_bytes": 385024,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 305.0005873299997,
+      "simulated": true,
+      "units": 378,
+      "verdicts": {
+        "PASS": 186,
+        "FAIL": 172,
+        "REVIEW": 20
+      },
+      "process_rss_bytes": 1534791680,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.70881899941014,
+        "p95": 43.56988869767519,
+        "p99": 51.400010120269236
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 378,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 378,
+      "station_handled": 378,
+      "station_state": "READY",
+      "db_bytes": 385024,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 310.0008441389982,
+      "simulated": true,
+      "units": 384,
+      "verdicts": {
+        "PASS": 189,
+        "FAIL": 175,
+        "REVIEW": 20
+      },
+      "process_rss_bytes": 1534791680,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.70881899941014,
+        "p95": 43.88207329975556,
+        "p99": 51.08849948024735
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 384,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 384,
+      "station_handled": 384,
+      "station_state": "READY",
+      "db_bytes": 385024,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 315.0006053500001,
+      "simulated": true,
+      "units": 390,
+      "verdicts": {
+        "PASS": 191,
+        "FAIL": 179,
+        "REVIEW": 20
+      },
+      "process_rss_bytes": 1534803968,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.69882349802356,
+        "p95": 43.95119749915466,
+        "p99": 50.77698884022546
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 390,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 390,
+      "station_handled": 390,
+      "station_state": "READY",
+      "db_bytes": 385024,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 320.00068875799843,
+      "simulated": true,
+      "units": 396,
+      "verdicts": {
+        "PASS": 192,
+        "FAIL": 184,
+        "REVIEW": 20
+      },
+      "process_rss_bytes": 1534803968,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.67477700016752,
+        "p95": 43.94998249972559,
+        "p99": 50.46547820020356
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 396,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 397,
+      "station_handled": 396,
+      "station_state": "READY",
+      "db_bytes": 385024,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 325.0006894649996,
+      "simulated": true,
+      "units": 403,
+      "verdicts": {
+        "PASS": 196,
+        "FAIL": 187,
+        "REVIEW": 20
+      },
+      "process_rss_bytes": 1534894080,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.66794399739592,
+        "p95": 43.90437219990417,
+        "p99": 50.179421980210485
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 403,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 403,
+      "station_handled": 403,
+      "station_state": "READY",
+      "db_bytes": 385024,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 330.0006310039971,
+      "simulated": true,
+      "units": 409,
+      "verdicts": {
+        "PASS": 200,
+        "FAIL": 188,
+        "REVIEW": 21
+      },
+      "process_rss_bytes": 1534902272,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.64715999891632,
+        "p95": 43.77057879901257,
+        "p99": 50.100029920286055
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 409,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 409,
+      "station_handled": 409,
+      "station_state": "READY",
+      "db_bytes": 385024,
+      "db_wal_bytes": 4124152,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 335.0005993759987,
+      "simulated": true,
+      "units": 415,
+      "verdicts": {
+        "PASS": 203,
+        "FAIL": 190,
+        "REVIEW": 22
+      },
+      "process_rss_bytes": 1534914560,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.64715999891632,
+        "p95": 43.63678539812097,
+        "p99": 50.020637860361624
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 415,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 415,
+      "station_handled": 415,
+      "station_state": "READY",
+      "db_bytes": 458752,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 340.0007049329979,
+      "simulated": true,
+      "units": 421,
+      "verdicts": {
+        "PASS": 206,
+        "FAIL": 192,
+        "REVIEW": 23
+      },
+      "process_rss_bytes": 1534914560,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.6258979991253,
+        "p95": 43.5029919972294,
+        "p99": 49.94124580043719
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 421,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 421,
+      "station_handled": 421,
+      "station_state": "READY",
+      "db_bytes": 458752,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 345.00060461299654,
+      "simulated": true,
+      "units": 427,
+      "verdicts": {
+        "PASS": 209,
+        "FAIL": 193,
+        "REVIEW": 25
+      },
+      "process_rss_bytes": 1534922752,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.61518499918748,
+        "p95": 43.45445049802947,
+        "p99": 49.86185374051276
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 427,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 427,
+      "station_handled": 427,
+      "station_state": "READY",
+      "db_bytes": 458752,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 350.00060718999885,
+      "simulated": true,
+      "units": 434,
+      "verdicts": {
+        "PASS": 212,
+        "FAIL": 197,
+        "REVIEW": 25
+      },
+      "process_rss_bytes": 1534926848,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.60200150059245,
+        "p95": 43.397818748962884,
+        "p99": 49.76922967060093
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 434,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 434,
+      "station_handled": 434,
+      "station_state": "READY",
+      "db_bytes": 458752,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 355.00065042499773,
+      "simulated": true,
+      "units": 440,
+      "verdicts": {
+        "PASS": 215,
+        "FAIL": 200,
+        "REVIEW": 25
+      },
+      "process_rss_bytes": 1534935040,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.59081000094011,
+        "p95": 43.349277249762956,
+        "p99": 49.6898376106765
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 440,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 440,
+      "station_handled": 440,
+      "station_state": "READY",
+      "db_bytes": 458752,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 360.0008048339987,
+      "simulated": true,
+      "units": 446,
+      "verdicts": {
+        "PASS": 219,
+        "FAIL": 202,
+        "REVIEW": 25
+      },
+      "process_rss_bytes": 1534935040,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.60200150059245,
+        "p95": 43.229771749793144,
+        "p99": 49.61044555075206
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 446,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 446,
+      "station_handled": 446,
+      "station_state": "READY",
+      "db_bytes": 458752,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 365.0005805829969,
+      "simulated": true,
+      "units": 452,
+      "verdicts": {
+        "PASS": 222,
+        "FAIL": 205,
+        "REVIEW": 25
+      },
+      "process_rss_bytes": 1534939136,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.59081000094011,
+        "p95": 43.09607344966934,
+        "p99": 49.53105349082763
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 452,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 452,
+      "station_handled": 452,
+      "station_state": "READY",
+      "db_bytes": 458752,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 370.00055745899954,
+      "simulated": true,
+      "units": 458,
+      "verdicts": {
+        "PASS": 225,
+        "FAIL": 208,
+        "REVIEW": 25
+      },
+      "process_rss_bytes": 1534939136,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.60200150059245,
+        "p95": 43.365457749496265,
+        "p99": 49.451661430903194
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 458,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 458,
+      "station_handled": 458,
+      "station_state": "READY",
+      "db_bytes": 458752,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 375.00049952100017,
+      "simulated": true,
+      "units": 465,
+      "verdicts": {
+        "PASS": 227,
+        "FAIL": 212,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 1534951424,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.601223000412574,
+        "p95": 43.49318679742282,
+        "p99": 49.35903736099137
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 465,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 465,
+      "station_handled": 464,
+      "station_state": "BUSY",
+      "db_bytes": 458752,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 380.00056384799973,
+      "simulated": true,
+      "units": 471,
+      "verdicts": {
+        "PASS": 229,
+        "FAIL": 216,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 1534955520,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.601223000412574,
+        "p95": 43.478478997712955,
+        "p99": 49.279645301066935
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 471,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 471,
+      "station_handled": 471,
+      "station_state": "READY",
+      "db_bytes": 458752,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 385.00062619599703,
+      "simulated": true,
+      "units": 477,
+      "verdicts": {
+        "PASS": 232,
+        "FAIL": 219,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 1534963712,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.575691999838455,
+        "p95": 43.46377119800309,
+        "p99": 49.200253241142505
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 477,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 477,
+      "station_handled": 477,
+      "station_state": "READY",
+      "db_bytes": 458752,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 390.0006327529991,
+      "simulated": true,
+      "units": 483,
+      "verdicts": {
+        "PASS": 236,
+        "FAIL": 221,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 1534963712,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.580397001467645,
+        "p95": 43.44268809836649,
+        "p99": 49.12086118121807
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 483,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 483,
+      "station_handled": 483,
+      "station_state": "READY",
+      "db_bytes": 516096,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 395.00067905299875,
+      "simulated": true,
+      "units": 489,
+      "verdicts": {
+        "PASS": 238,
+        "FAIL": 225,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 1534967808,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.55484299795353,
+        "p95": 43.40885439887642,
+        "p99": 49.04146912129364
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 489,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 489,
+      "station_handled": 489,
+      "station_state": "READY",
+      "db_bytes": 516096,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 400.000691776997,
+      "simulated": true,
+      "units": 495,
+      "verdicts": {
+        "PASS": 241,
+        "FAIL": 228,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 1534971904,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.575691999838455,
+        "p95": 43.37502069938636,
+        "p99": 48.9620770613692
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 495,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 496,
+      "station_handled": 495,
+      "station_state": "READY",
+      "db_bytes": 516096,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 405.0006744479979,
+      "simulated": true,
+      "units": 502,
+      "verdicts": {
+        "PASS": 244,
+        "FAIL": 232,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 1534980096,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.55184200013173,
+        "p95": 43.29035344962904,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 502,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 502,
+      "station_handled": 502,
+      "station_state": "READY",
+      "db_bytes": 516096,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 410.0006916599996,
+      "simulated": true,
+      "units": 508,
+      "verdicts": {
+        "PASS": 249,
+        "FAIL": 233,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 1534988288,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.5114859976311,
+        "p95": 42.9151335994902,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 508,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 508,
+      "station_handled": 508,
+      "station_state": "READY",
+      "db_bytes": 516096,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 415.0007306789994,
+      "simulated": true,
+      "units": 514,
+      "verdicts": {
+        "PASS": 251,
+        "FAIL": 237,
+        "REVIEW": 26
+      },
+      "process_rss_bytes": 1534996480,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.5114859976311,
+        "p95": 42.42222840039174,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 514,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 514,
+      "station_handled": 514,
+      "station_state": "READY",
+      "db_bytes": 516096,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 420.00067614199725,
+      "simulated": true,
+      "units": 520,
+      "verdicts": {
+        "PASS": 255,
+        "FAIL": 238,
+        "REVIEW": 27
+      },
+      "process_rss_bytes": 1534996480,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.4583440002898,
+        "p95": 42.42222840039174,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 520,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 520,
+      "station_handled": 520,
+      "station_state": "READY",
+      "db_bytes": 516096,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 425.000795259999,
+      "simulated": true,
+      "units": 526,
+      "verdicts": {
+        "PASS": 257,
+        "FAIL": 242,
+        "REVIEW": 27
+      },
+      "process_rss_bytes": 1534996480,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.43755050122854,
+        "p95": 42.42222840039174,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 526,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 526,
+      "station_handled": 526,
+      "station_state": "READY",
+      "db_bytes": 516096,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 430.00071844899867,
+      "simulated": true,
+      "units": 533,
+      "verdicts": {
+        "PASS": 261,
+        "FAIL": 244,
+        "REVIEW": 28
+      },
+      "process_rss_bytes": 1535008768,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.41318600036902,
+        "p95": 42.42222840039174,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 533,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 533,
+      "station_handled": 533,
+      "station_state": "READY",
+      "db_bytes": 516096,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 435.0006316089966,
+      "simulated": true,
+      "units": 539,
+      "verdicts": {
+        "PASS": 265,
+        "FAIL": 245,
+        "REVIEW": 29
+      },
+      "process_rss_bytes": 1535102976,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.41318600036902,
+        "p95": 42.42222840039174,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 539,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 539,
+      "station_handled": 539,
+      "station_state": "READY",
+      "db_bytes": 516096,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 440.00070549099837,
+      "simulated": true,
+      "units": 545,
+      "verdicts": {
+        "PASS": 267,
+        "FAIL": 249,
+        "REVIEW": 29
+      },
+      "process_rss_bytes": 1535111168,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.4095225011406,
+        "p95": 42.42222840039174,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 545,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 545,
+      "station_handled": 545,
+      "station_state": "READY",
+      "db_bytes": 516096,
+      "db_wal_bytes": 4128272,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 445.00073215599696,
+      "simulated": true,
+      "units": 551,
+      "verdicts": {
+        "PASS": 270,
+        "FAIL": 252,
+        "REVIEW": 29
+      },
+      "process_rss_bytes": 1535148032,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.40229950158391,
+        "p95": 42.34467660244263,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 551,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 551,
+      "station_handled": 551,
+      "station_state": "READY",
+      "db_bytes": 581632,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 450.0007221069973,
+      "simulated": true,
+      "units": 557,
+      "verdicts": {
+        "PASS": 274,
+        "FAIL": 254,
+        "REVIEW": 29
+      },
+      "process_rss_bytes": 1535148032,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.40229950158391,
+        "p95": 42.34467660244263,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 557,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 557,
+      "station_handled": 557,
+      "station_state": "READY",
+      "db_bytes": 581632,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 455.000669705998,
+      "simulated": true,
+      "units": 564,
+      "verdicts": {
+        "PASS": 278,
+        "FAIL": 256,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 1535160320,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.379337501581176,
+        "p95": 42.34467660244263,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 564,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 564,
+      "station_handled": 564,
+      "station_state": "READY",
+      "db_bytes": 581632,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 460.0005891019973,
+      "simulated": true,
+      "units": 570,
+      "verdicts": {
+        "PASS": 280,
+        "FAIL": 260,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 1535160320,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.35374899911403,
+        "p95": 42.34467660244263,
+        "p99": 48.89591701143216
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 570,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 570,
+      "station_handled": 570,
+      "station_state": "READY",
+      "db_bytes": 581632,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 465.00059550199876,
+      "simulated": true,
+      "units": 576,
+      "verdicts": {
+        "PASS": 283,
+        "FAIL": 263,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 1535164416,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.33434950077208,
+        "p95": 42.2811278485824,
+        "p99": 46.57970356078294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 576,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 576,
+      "station_handled": 576,
+      "station_state": "READY",
+      "db_bytes": 581632,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 470.00057261599795,
+      "simulated": true,
+      "units": 582,
+      "verdicts": {
+        "PASS": 284,
+        "FAIL": 268,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 1535172608,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.32740250011557,
+        "p95": 42.34467660244263,
+        "p99": 46.57970356078294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 582,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 582,
+      "station_handled": 582,
+      "station_state": "READY",
+      "db_bytes": 581632,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 475.00072004699905,
+      "simulated": true,
+      "units": 588,
+      "verdicts": {
+        "PASS": 287,
+        "FAIL": 271,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 1535172608,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.346308000953286,
+        "p95": 42.34467660244263,
+        "p99": 46.57970356078294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 588,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 588,
+      "station_handled": 588,
+      "station_state": "READY",
+      "db_bytes": 581632,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 480.0007048209991,
+      "simulated": true,
+      "units": 595,
+      "verdicts": {
+        "PASS": 289,
+        "FAIL": 276,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 1535184896,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.36652899856563,
+        "p95": 42.34467660244263,
+        "p99": 46.57970356078294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 595,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 595,
+      "station_handled": 594,
+      "station_state": "BUSY",
+      "db_bytes": 581632,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 485.0005559309975,
+      "simulated": true,
+      "units": 601,
+      "verdicts": {
+        "PASS": 292,
+        "FAIL": 279,
+        "REVIEW": 30
+      },
+      "process_rss_bytes": 1535184896,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.33434950077208,
+        "p95": 42.34467660244263,
+        "p99": 46.57970356078294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 601,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 601,
+      "station_handled": 601,
+      "station_state": "READY",
+      "db_bytes": 581632,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 490.00090989699675,
+      "simulated": true,
+      "units": 607,
+      "verdicts": {
+        "PASS": 296,
+        "FAIL": 280,
+        "REVIEW": 31
+      },
+      "process_rss_bytes": 1535197184,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.31577700050548,
+        "p95": 42.34467660244263,
+        "p99": 46.57970356078294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 607,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 607,
+      "station_handled": 607,
+      "station_state": "READY",
+      "db_bytes": 581632,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 495.000562514997,
+      "simulated": true,
+      "units": 613,
+      "verdicts": {
+        "PASS": 299,
+        "FAIL": 282,
+        "REVIEW": 32
+      },
+      "process_rss_bytes": 1535205376,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.28950649888429,
+        "p95": 42.34467660244263,
+        "p99": 46.57970356078294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 613,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 613,
+      "station_handled": 613,
+      "station_state": "READY",
+      "db_bytes": 638976,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 500.0005869239976,
+      "simulated": true,
+      "units": 619,
+      "verdicts": {
+        "PASS": 302,
+        "FAIL": 285,
+        "REVIEW": 32
+      },
+      "process_rss_bytes": 1535221760,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.278710500278976,
+        "p95": 42.34467660244263,
+        "p99": 46.57970356078294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 619,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 619,
+      "station_handled": 619,
+      "station_state": "READY",
+      "db_bytes": 638976,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 505.0006942729997,
+      "simulated": true,
+      "units": 626,
+      "verdicts": {
+        "PASS": 306,
+        "FAIL": 285,
+        "REVIEW": 35
+      },
+      "process_rss_bytes": 1535225856,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.286248499687645,
+        "p95": 42.767011901196376,
+        "p99": 46.57970356078294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 626,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 626,
+      "station_handled": 625,
+      "station_state": "BUSY",
+      "db_bytes": 638976,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 510.0005523599975,
+      "simulated": true,
+      "units": 632,
+      "verdicts": {
+        "PASS": 308,
+        "FAIL": 289,
+        "REVIEW": 35
+      },
+      "process_rss_bytes": 1535234048,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.278710500278976,
+        "p95": 42.9151335994902,
+        "p99": 46.57970356078294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 632,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 632,
+      "station_handled": 632,
+      "station_state": "READY",
+      "db_bytes": 638976,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 515.0007113189968,
+      "simulated": true,
+      "units": 638,
+      "verdicts": {
+        "PASS": 311,
+        "FAIL": 292,
+        "REVIEW": 35
+      },
+      "process_rss_bytes": 1535250432,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.278710500278976,
+        "p95": 43.29035344962904,
+        "p99": 46.57970356078294
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 638,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 638,
+      "station_handled": 638,
+      "station_state": "READY",
+      "db_bytes": 638976,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 520.0006914899968,
+      "simulated": true,
+      "units": 644,
+      "verdicts": {
+        "PASS": 315,
+        "FAIL": 294,
+        "REVIEW": 35
+      },
+      "process_rss_bytes": 1535250432,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.259766002127435,
+        "p95": 42.9151335994902,
+        "p99": 46.41423595254309
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 644,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 644,
+      "station_handled": 644,
+      "station_state": "READY",
+      "db_bytes": 638976,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 525.0007156629981,
+      "simulated": true,
+      "units": 650,
+      "verdicts": {
+        "PASS": 317,
+        "FAIL": 298,
+        "REVIEW": 35
+      },
+      "process_rss_bytes": 1535254528,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.237505500845145,
+        "p95": 42.9151335994902,
+        "p99": 46.41423595254309
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 650,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 650,
+      "station_handled": 650,
+      "station_state": "READY",
+      "db_bytes": 638976,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 530.0007489889977,
+      "simulated": true,
+      "units": 656,
+      "verdicts": {
+        "PASS": 321,
+        "FAIL": 300,
+        "REVIEW": 35
+      },
+      "process_rss_bytes": 1535279104,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 161248768,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.23082349965989,
+        "p95": 43.34682594981131,
+        "p99": 47.334696372527105
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 656,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 657,
+      "station_handled": 656,
+      "station_state": "BUSY",
+      "db_bytes": 638976,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 20
+    },
+    {
+      "elapsed_s": 535.0006693929972,
+      "simulated": true,
+      "units": 663,
+      "verdicts": {
+        "PASS": 323,
+        "FAIL": 304,
+        "REVIEW": 36
+      },
+      "process_rss_bytes": 1535279104,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.23082349965989,
+        "p95": 43.50977579742902,
+        "p99": 47.334696372527105
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 663,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 663,
+      "station_handled": 663,
+      "station_state": "READY",
+      "db_bytes": 638976,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 540.0007231689997,
+      "simulated": true,
+      "units": 669,
+      "verdicts": {
+        "PASS": 326,
+        "FAIL": 307,
+        "REVIEW": 36
+      },
+      "process_rss_bytes": 1535283200,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.214760500821285,
+        "p95": 43.50977579742902,
+        "p99": 47.42646430022431
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 669,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 669,
+      "station_handled": 669,
+      "station_state": "READY",
+      "db_bytes": 638976,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 545.0007089939973,
+      "simulated": true,
+      "units": 675,
+      "verdicts": {
+        "PASS": 327,
+        "FAIL": 312,
+        "REVIEW": 36
+      },
+      "process_rss_bytes": 1535295488,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.20320399911725,
+        "p95": 43.654183101170915,
+        "p99": 47.42646430022431
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 675,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 675,
+      "station_handled": 675,
+      "station_state": "READY",
+      "db_bytes": 638976,
+      "db_wal_bytes": 4140632,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 550.0007215659971,
+      "simulated": true,
+      "units": 681,
+      "verdicts": {
+        "PASS": 332,
+        "FAIL": 313,
+        "REVIEW": 36
+      },
+      "process_rss_bytes": 1535299584,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.17687249950541,
+        "p95": 43.654183101170915,
+        "p99": 47.41314800019609
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 681,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 681,
+      "station_handled": 681,
+      "station_state": "READY",
+      "db_bytes": 696320,
+      "db_wal_bytes": 4144752,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 555.0007360209966,
+      "simulated": true,
+      "units": 687,
+      "verdicts": {
+        "PASS": 334,
+        "FAIL": 317,
+        "REVIEW": 36
+      },
+      "process_rss_bytes": 1535311872,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.168850499758264,
+        "p95": 43.654183101170915,
+        "p99": 47.41314800019609
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 687,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 687,
+      "station_handled": 687,
+      "station_state": "READY",
+      "db_bytes": 696320,
+      "db_wal_bytes": 4144752,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 560.0006153659997,
+      "simulated": true,
+      "units": 694,
+      "verdicts": {
+        "PASS": 338,
+        "FAIL": 320,
+        "REVIEW": 36
+      },
+      "process_rss_bytes": 1535315968,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.168850499758264,
+        "p95": 43.654183101170915,
+        "p99": 47.41314800019609
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 694,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 694,
+      "station_handled": 694,
+      "station_state": "READY",
+      "db_bytes": 696320,
+      "db_wal_bytes": 4144752,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 565.0006995469994,
+      "simulated": true,
+      "units": 700,
+      "verdicts": {
+        "PASS": 340,
+        "FAIL": 324,
+        "REVIEW": 36
+      },
+      "process_rss_bytes": 1535315968,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.17400499913492,
+        "p95": 43.654183101170915,
+        "p99": 47.41314800019609
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 700,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 700,
+      "station_handled": 700,
+      "station_state": "READY",
+      "db_bytes": 696320,
+      "db_wal_bytes": 4144752,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 570.0006983869971,
+      "simulated": true,
+      "units": 706,
+      "verdicts": {
+        "PASS": 344,
+        "FAIL": 326,
+        "REVIEW": 36
+      },
+      "process_rss_bytes": 1535320064,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.17070549969503,
+        "p95": 43.654183101170915,
+        "p99": 47.41314800019609
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 706,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 706,
+      "station_handled": 706,
+      "station_state": "READY",
+      "db_bytes": 696320,
+      "db_wal_bytes": 4144752,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 575.0007196689985,
+      "simulated": true,
+      "units": 712,
+      "verdicts": {
+        "PASS": 348,
+        "FAIL": 328,
+        "REVIEW": 36
+      },
+      "process_rss_bytes": 1535324160,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.15980900010618,
+        "p95": 43.53291019815514,
+        "p99": 47.41314800019609
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 712,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 712,
+      "station_handled": 712,
+      "station_state": "READY",
+      "db_bytes": 696320,
+      "db_wal_bytes": 4144752,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 580.0007367049984,
+      "simulated": true,
+      "units": 718,
+      "verdicts": {
+        "PASS": 350,
+        "FAIL": 331,
+        "REVIEW": 37
+      },
+      "process_rss_bytes": 1535324160,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.12910100107547,
+        "p95": 43.50420959726762,
+        "p99": 47.41314800019609
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 718,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 718,
+      "station_handled": 718,
+      "station_state": "READY",
+      "db_bytes": 696320,
+      "db_wal_bytes": 4144752,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 585.0006597959982,
+      "simulated": true,
+      "units": 725,
+      "verdicts": {
+        "PASS": 354,
+        "FAIL": 334,
+        "REVIEW": 37
+      },
+      "process_rss_bytes": 1535336448,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.13332749935216,
+        "p95": 43.50420959726762,
+        "p99": 47.41314800019609
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 725,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 725,
+      "station_handled": 725,
+      "station_state": "READY",
+      "db_bytes": 696320,
+      "db_wal_bytes": 4144752,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 590.0005964960001,
+      "simulated": true,
+      "units": 731,
+      "verdicts": {
+        "PASS": 358,
+        "FAIL": 336,
+        "REVIEW": 37
+      },
+      "process_rss_bytes": 1535340544,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.10455200012075,
+        "p95": 43.50420959726762,
+        "p99": 47.41314800019609
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 731,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 731,
+      "station_handled": 731,
+      "station_state": "READY",
+      "db_bytes": 696320,
+      "db_wal_bytes": 4144752,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 595.0007262109975,
+      "simulated": true,
+      "units": 737,
+      "verdicts": {
+        "PASS": 361,
+        "FAIL": 338,
+        "REVIEW": 38
+      },
+      "process_rss_bytes": 1535340544,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.10869099773117,
+        "p95": 43.50420959726762,
+        "p99": 47.41314800019609
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 737,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 737,
+      "station_handled": 737,
+      "station_state": "READY",
+      "db_bytes": 696320,
+      "db_wal_bytes": 4144752,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    },
+    {
+      "elapsed_s": 600.0005754109989,
+      "simulated": true,
+      "units": 743,
+      "verdicts": {
+        "PASS": 363,
+        "FAIL": 341,
+        "REVIEW": 39
+      },
+      "process_rss_bytes": 1535344640,
+      "cuda": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "allocated_bytes": 154158592,
+        "reserved_bytes": 278921216
+      },
+      "service_latency_ms": {
+        "p50": 35.106630999507615,
+        "p95": 43.50420959726762,
+        "p99": 47.41314800019609
+      },
+      "queue_size": 0,
+      "service_rejected": 0,
+      "service_processed": 743,
+      "system_errors": 0,
+      "persist_errors": 0,
+      "plc_timeouts": 0,
+      "plc_alarms": 0,
+      "plc_parts_sent": 743,
+      "station_handled": 743,
+      "station_state": "READY",
+      "db_bytes": 696320,
+      "db_wal_bytes": 4144752,
+      "db_shm_bytes": 32768,
+      "thread_count": 19
+    }
+  ],
+  "analysis": {
+    "rss": {
+      "samples": 121,
+      "first_MB": 1473.261568,
+      "last_MB": 1535.34464,
+      "min_MB": 1473.261568,
+      "max_MB": 1535.34464,
+      "early_sample_median_MB": 1533.9970560000002,
+      "late_sample_median_MB": 1535.289344,
+      "late_minus_early_MB": 1.2922879999998713,
+      "linear_MB_per_minute": 0.5666424206949346,
+      "linear_after_first_minute_MB_per_minute": 0.13143272912504633
+    },
+    "cuda_allocated": {
+      "samples": 121,
+      "first_MB": 154.158592,
+      "last_MB": 154.158592,
+      "min_MB": 154.158592,
+      "max_MB": 164.382208,
+      "early_sample_median_MB": 154.158592,
+      "late_sample_median_MB": 154.158592,
+      "late_minus_early_MB": 0.0,
+      "linear_MB_per_minute": 0.01737068691559039,
+      "linear_after_first_minute_MB_per_minute": 0.012210805359204204
+    },
+    "cuda_reserved": {
+      "samples": 121,
+      "first_MB": 278.921216,
+      "last_MB": 278.921216,
+      "min_MB": 278.921216,
+      "max_MB": 278.921216,
+      "early_sample_median_MB": 278.921216,
+      "late_sample_median_MB": 278.921216,
+      "late_minus_early_MB": 0.0,
+      "linear_MB_per_minute": -2.812785365768796e-14,
+      "linear_after_first_minute_MB_per_minute": -3.8942182398504224e-15
+    },
+    "service_latency": {
+      "p50": {
+        "samples": 120,
+        "first_ms": 40.09916350150888,
+        "last_ms": 35.106630999507615,
+        "min_ms": 35.10455200012075,
+        "max_ms": 40.09916350150888,
+        "early_sample_median_ms": 36.004033499921206,
+        "late_sample_median_ms": 35.20898224996927,
+        "late_minus_early_ms": -0.7950512499519391,
+        "linear_ms_per_minute": -0.1306171534659175,
+        "linear_after_first_minute_ms_per_minute": -0.08748291448343636
+      },
+      "p95": {
+        "samples": 120,
+        "first_ms": 43.60342424843111,
+        "last_ms": 43.50420959726762,
+        "min_ms": 42.164490752293204,
+        "max_ms": 45.722447799380454,
+        "early_sample_median_ms": 43.88310084832483,
+        "late_sample_median_ms": 43.50420959726762,
+        "late_minus_early_ms": -0.3788912510572118,
+        "linear_ms_per_minute": -0.04368204617463216,
+        "linear_after_first_minute_ms_per_minute": 0.028637181117207724
+      },
+      "p99": {
+        "samples": 120,
+        "first_ms": 43.88310084832483,
+        "last_ms": 47.41314800019609,
+        "min_ms": 43.88310084832483,
+        "max_ms": 51.68616991039014,
+        "early_sample_median_ms": 48.68248983955711,
+        "late_sample_median_ms": 47.41314800019609,
+        "late_minus_early_ms": -1.2693418393610187,
+        "linear_ms_per_minute": -0.08900263354057018,
+        "linear_after_first_minute_ms_per_minute": -0.28586689580196717
+      }
+    },
+    "max_queue_size": 0,
+    "min_threads": 8,
+    "max_threads": 20
+  },
+  "shutdown": {
+    "pause_from_accepted_part_callback": true,
+    "clean_drain": true,
+    "before_stop": {
+      "units": 744,
+      "simulated": true,
+      "station_state": "READY",
+      "station": {
+        "handled": 744,
+        "duplicates": 0,
+        "errors": 0,
+        "last_part_id": 744,
+        "last_cycle_ms": 66.97995200011064
+      },
+      "plc": {
+        "parts_sent": 744,
+        "pass": 363,
+        "fail": 342,
+        "review": 39,
+        "timeouts": 0,
+        "alarms": 0,
+        "last_part_id": 744,
+        "cycle_ms": 103.90316499979235
+      },
+      "camera_state": "OPEN",
+      "service": {
+        "queue_size": 0,
+        "rejected": 0,
+        "processed": 744,
+        "by_verdict": {
+          "PASS": 363,
+          "FAIL": 342,
+          "REVIEW": 39
+        },
+        "system_errors": 0,
+        "persist_errors": 0,
+        "latency_ms_p50": 35.106630999507615,
+        "latency_ms_p95": 43.50420959726762,
+        "latency_ms_p99": 47.41314800019609,
+        "inspect_ms_mean": 32.386905609957466
+      }
+    },
+    "after_stop": {
+      "units": 744,
+      "simulated": true,
+      "station_state": "STOPPED",
+      "station": {
+        "handled": 744,
+        "duplicates": 0,
+        "errors": 0,
+        "last_part_id": 744,
+        "last_cycle_ms": 66.97995200011064
+      },
+      "plc": {
+        "parts_sent": 744,
+        "pass": 363,
+        "fail": 342,
+        "review": 39,
+        "timeouts": 0,
+        "alarms": 0,
+        "last_part_id": 744,
+        "cycle_ms": 103.90316499979235
+      },
+      "camera_state": "CLOSED",
+      "service": {
+        "queue_size": 0,
+        "rejected": 0,
+        "processed": 744,
+        "by_verdict": {
+          "PASS": 363,
+          "FAIL": 342,
+          "REVIEW": 39
+        },
+        "system_errors": 0,
+        "persist_errors": 0,
+        "latency_ms_p50": 35.106630999507615,
+        "latency_ms_p95": 43.50420959726762,
+        "latency_ms_p99": 47.41314800019609,
+        "inspect_ms_mean": 32.386905609957466
+      }
+    }
+  },
+  "reconciliation": {
+    "plc_parts_sent": 744,
+    "plc_outcomes": 744,
+    "station_handled": 744,
+    "runner_units": 744,
+    "service_processed": 744,
+    "db_rows": 744,
+    "db_distinct_part_ids": 744,
+    "db_missing_part_ids": [],
+    "callback_missing_part_ids": [],
+    "db_duplicate_part_ids": [],
+    "db_unexpected_part_ids": [],
+    "db_null_part_id_rows": 0,
+    "db_non_simulated_rows": 0,
+    "db_verdicts": {
+      "PASS": 363,
+      "FAIL": 342,
+      "REVIEW": 39
+    },
+    "plc_verdicts": {
+      "PASS": 363,
+      "FAIL": 342,
+      "REVIEW": 39
+    },
+    "db_error_codes": {},
+    "db_pass_with_error_rows": 0,
+    "injected_camera_errors": {}
+  },
+  "units_per_minute_during_samples": 74.29992874500631,
+  "plot": "docs/reports/assets/soak_visa_10m.png"
+}
