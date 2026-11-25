@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# large / generated artifacts (reproducible via scripts/)
+datasets/raw/
+datasets/processed/
+runs/
+models/*.pt
+models/*.onnx
+models/*.npz
+models/*.pth
+!models/README.md
+data/
+logs/*.log
+*.db
+*.sqlite
+.env
