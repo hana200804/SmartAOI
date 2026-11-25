@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import platform
 import resource
 import shlex
@@ -27,7 +28,7 @@ from vision.anomaly.artifact import AnomalyModel, load_artifact, save_artifact
 from vision.anomaly.backbone import BackboneName, FeatureBackbone, batches, resolve_device
 from vision.anomaly.calibration import labeled_thresholds, normal_threshold, normalize
 from vision.anomaly.padim import PaDiM
-from vision.anomaly.patchcore import PatchCore
+from vision.anomaly.patchcore import DEFAULT_CANDIDATE_LIMIT, DEFAULT_CORESET_RATIO, PatchCore
 
 METHODS: tuple[tuple[str, BackboneName], ...] = (
     ("patchcore", "resnet18"),
@@ -41,6 +42,7 @@ REVIEW_THRESHOLD = 0.40
 FAIL_THRESHOLD = 0.60
 JPEG_BUDGET = 200_000
 MODEL_BUDGET = 600_000_000
+ABLATION_SETTINGS = ((8192, 820), (65536, 820), (65536, 8384), (262144, 820), (262144, 8384))
 
 
 @dataclass(frozen=True)
@@ -211,14 +213,17 @@ def evaluate(
     split: tuple[list[Sample], list[Sample], list[Sample]],
     path: Path,
     device: torch.device,
+    *,
+    patchcore_settings: tuple[int, float] | None = None,
 ) -> dict[str, Any]:
     fit, calibration, test = split
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
     backbone = FeatureBackbone(backbone_name, device=device, amp=args.amp)
     settings = {"image_size": args.image_size, "batch_size": args.batch_size, "seed": args.seed}
+    candidate_limit, coreset_ratio = patchcore_settings or (args.candidate_limit, args.coreset_ratio)
     model: AnomalyModel = (
-        PatchCore(backbone, candidate_limit=args.candidate_limit, **settings)
+        PatchCore(backbone, candidate_limit=candidate_limit, coreset_ratio=coreset_ratio, **settings)
         if method == "patchcore"
         else PaDiM(backbone, **settings)
     )
@@ -246,6 +251,9 @@ def evaluate(
         "seed": args.seed,
     }
     normalization = {"percentile": args.percentile, "mean_raw": float(np.mean(normal_scores))}
+    if isinstance(model, PatchCore):
+        train_info["fit_patches"] = len(fit) * math.ceil(args.image_size / 8) ** 2
+        train_info["candidate_patches"] = min(model.candidate_limit, train_info["fit_patches"])
     save_artifact(path, model, threshold=threshold, normalization_stats=normalization, train_info=train_info)
     benchmark_samples = test[: args.latency_samples]
     gpu_latency = latency(model, benchmark_samples, device) if device.type == "cuda" else None
@@ -267,6 +275,10 @@ def evaluate(
         "test_normal": int((~labels).sum()),
         "test_anomaly": int(labels.sum()),
         "image_auroc": auroc(scores, labels),
+        "test_image_score_quantiles": {
+            name: {"p50": float(np.median(values)), "p95": float(np.percentile(values, 95))}
+            for name, values in (("normal", scores[~labels]), ("anomaly", scores[labels]))
+        },
         "pixel_auroc": pixel_auroc,
         "pixel_counts": pixel_counts,
         "f1_max_selected_on_test": {"f1": labeled.f1_max, "threshold": labeled.f1_threshold},
@@ -339,9 +351,15 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--device", default="auto")
     parser.add_argument("--amp", action="store_true", help="Use FP16 backbone inference on CUDA")
     parser.add_argument("--skip-wrn", action="store_true")
+    parser.add_argument(
+        "--patchcore-ablation",
+        action="store_true",
+        help="Compare candidate and bank sizes without publishing models",
+    )
     parser.add_argument("--image-size", type=int, default=256)
     parser.add_argument("--batch-size", type=int, default=4)
-    parser.add_argument("--candidate-limit", type=int, default=8192)
+    parser.add_argument("--candidate-limit", type=int, default=DEFAULT_CANDIDATE_LIMIT)
+    parser.add_argument("--coreset-ratio", type=float, default=DEFAULT_CORESET_RATIO)
     parser.add_argument("--percentile", type=float, default=95.0)
     parser.add_argument("--pixels-per-image", type=int, default=8192)
     parser.add_argument("--latency-samples", type=int, default=32)
@@ -354,7 +372,10 @@ def arguments() -> argparse.Namespace:
         parser.error("Batch size, sample counts, and thread counts must be positive")
     if len(args.classes) != len(set(args.classes)):
         parser.error("--classes must not repeat a class")
-    suffix = "_quick" if args.limit is not None else ""
+    if args.candidate_limit < 1 or not 0 < args.coreset_ratio <= 1:
+        parser.error("Candidate limit and coreset ratio must be positive and ratio must be at most 1")
+    suffix = "_ablation" if args.patchcore_ablation else ""
+    suffix += "_quick" if args.limit is not None else ""
     suffix += "_" + "_".join(args.classes) if set(args.classes) != set(CLASSES) else ""
     args.report = args.report or Path(f"evaluation/reports/anomaly_visa{suffix}.json")
     args.models_dir = args.models_dir or Path("models")
@@ -362,6 +383,47 @@ def arguments() -> argparse.Namespace:
         f"anomaly{suffix}" if args.limit else ""
     )
     return args
+
+
+def ablate(args: argparse.Namespace, report: dict[str, Any], device: torch.device) -> None:
+    backbones: tuple[BackboneName, ...] = ("resnet18",) if args.skip_wrn else ("resnet18", "wide_resnet50_2")
+    report["ablation_settings"] = [
+        {"candidate_limit": cap, "target_bank_patches": bank} for cap, bank in ABLATION_SETTINGS
+    ]
+    with tempfile.TemporaryDirectory(dir=args.models_dir, prefix=".visa-ablation-") as temporary:
+        path = Path(temporary) / "candidate.pt"
+        for board in args.classes:
+            split = prepare_split(args, board)
+            for backbone in backbones:
+                fit_patches = len(split[0]) * math.ceil(args.image_size / 8) ** 2
+                for cap, bank in ABLATION_SETTINGS:
+                    candidates = min(fit_patches, cap)
+                    ratio = 0.1 if (cap, bank) == ABLATION_SETTINGS[0] else min(bank / candidates, 1.0)
+                    print(f"{board} patchcore/{backbone} cap={cap} target={bank}: fitting", flush=True)
+                    try:
+                        row = evaluate(
+                            args,
+                            board,
+                            "patchcore",
+                            backbone,
+                            split,
+                            path,
+                            device,
+                            patchcore_settings=(cap, ratio),
+                        )
+                    finally:
+                        if device.type == "cuda":
+                            torch.cuda.empty_cache()
+                    report["results"].append(row)
+                    path.unlink()
+                    print(
+                        f"bank={row['coreset_patches']} image AUROC={row['image_auroc']:.4f} "
+                        f"pixel AUROC={row['pixel_auroc']:.4f} F1-max={row['f1_max_selected_on_test']['f1']:.4f}",
+                        flush=True,
+                    )
+                    args.report.write_text(
+                        json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+                    )
 
 
 def main() -> None:
@@ -410,6 +472,18 @@ def main() -> None:
         "skipped": [],
     }
     started = perf_counter()
+    if args.patchcore_ablation:
+        ablate(args, report, device)
+    else:
+        evaluate_all(args, report, device)
+    report["status"] = "completed"
+    report["elapsed_seconds"] = perf_counter() - started
+    args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(f"Report: {args.report} ({report['elapsed_seconds']:.1f} s)", flush=True)
+
+
+def evaluate_all(args: argparse.Namespace, report: dict[str, Any], device: torch.device) -> None:
+    cuda = device.type == "cuda"
     for board in args.classes:
         split = prepare_split(args, board)
         candidates = []
@@ -476,10 +550,6 @@ def main() -> None:
                 "selection": "highest test image AUROC, then highest test pixel AUROC",
             }
         args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    report["status"] = "completed"
-    report["elapsed_seconds"] = perf_counter() - started
-    args.report.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    print(f"Report: {args.report} ({report['elapsed_seconds']:.1f} s)", flush=True)
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ Hai mô hình cho phép thử nghiệm nguyên mẫu trên máy có ít VRAM mà
 
 Script dùng split `1cls.csv` chính thức. Mỗi lớp giữ lại 10% ảnh chuẩn của tập train theo seed để hiệu chuẩn bằng phân vị, phần còn lại dùng để fit. Tập test có ảnh chuẩn và ảnh lỗi. AUROC pixel lấy mẫu đều có seed trong từng ảnh ở kích thước gốc. F1 tối đa và điểm vận hành `recall ≥ 95%` chọn ngưỡng trên tập test nên mang tính lạc quan. Việc chọn artifact theo AUROC ảnh trên tập test cũng cần được xác nhận lại trên dữ liệu độc lập.
 
-Lượt đo đầy đủ dùng ảnh đầu vào 256 × 256, seed 42, phân vị chuẩn 95 và tối đa 8.192 pixel lấy mẫu mỗi ảnh. PatchCore dùng tối đa 8.192 ứng viên mỗi lần fit và chọn coreset với tỷ lệ 0,1. PaDiM dùng 100 kênh. Điểm cấp ảnh là cực đại trên lưới đặc trưng. Bản đồ được nội suy tới kích thước xử lý, làm mượt Gaussian với `σ=4` ở kích thước này rồi nội suy về kích thước ảnh gốc. Độ trễ batch 1 đo sau warmup, gồm tiền xử lý, suy luận và trả bản đồ gốc. Thời gian đọc JPEG nằm ngoài phép đo độ trễ và nằm trong thời gian fit. [Tệp kết quả và cấu hình](../../evaluation/reports/anomaly_visa.json)
+Lượt đo đầy đủ dùng ảnh đầu vào 256 × 256, seed 42, phân vị chuẩn 95 và tối đa 8.192 pixel lấy mẫu mỗi ảnh. PatchCore mặc định dùng tối đa 262.144 ứng viên mỗi lần fit và giữ tối đa 8.384 patch. Vị trí patch trong bộ nhớ được tái sử dụng giữa các batch. Phép chiếu giữ 64 chiều và khoảng cách khi chọn coreset được tính theo khối. PaDiM dùng 100 kênh. Điểm cấp ảnh là cực đại trên lưới đặc trưng. Bản đồ được nội suy tới kích thước xử lý, làm mượt Gaussian với `σ=4` ở kích thước này rồi nội suy về kích thước ảnh gốc. Độ trễ batch 1 đo sau warmup, gồm tiền xử lý, suy luận và trả bản đồ gốc. Thời gian đọc JPEG nằm ngoài phép đo độ trễ và nằm trong thời gian fit. [Tệp kết quả và cấu hình](../../evaluation/reports/anomaly_visa.json)
 
 ## Kết quả theo lớp và phương pháp
 
@@ -27,47 +27,107 @@ R18 là ResNet-18, WRN là Wide ResNet-50-2. Mỗi lớp có 100 ảnh lỗi. PC
 
 | Lớp | Phương pháp | AUROC ảnh | AUROC pixel | F1-max (ngưỡng) | Ngưỡng hiệu chuẩn | Recall / bỏ sót | FRR | TN/FP/FN/TP | FRR ở recall ≥ 95% (ngưỡng test) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| PCB1 | PatchCore R18 | 0.8766 | 0.9911 | 0.8368 (2.1238) | 2.4070 | 54% / 46% | 12.00% | 88/12/46/54 | 34.00% (2.1978) |
+| PCB1 | PatchCore R18 | 0.9309 | 0.9958 | 0.8713 (1.6940) | 1.7223 | 82% / 18% | 11.00% | 89/11/18/82 | 28.00% (1.6580) |
 | PCB1 | PaDiM R18 | 0.8651 | 0.9882 | 0.8255 (11.0757) | 14.3995 | 63% / 37% | 11.00% | 89/11/37/63 | 38.00% (11.2180) |
-| PCB1 | PatchCore WRN | 0.9082 | 0.9928 | 0.8482 (16.4868) | 18.3130 | 51% / 49% | 4.00% | 96/4/49/51 | 29.00% (16.4868) |
-| PCB2 | PatchCore R18 | 0.8377 | 0.9789 | 0.7897 (1.8667) | 1.9299 | 60% / 40% | 5.00% | 95/5/40/60 | 72.00% (1.7481) |
+| PCB1 | PatchCore WRN | 0.9416 | 0.9961 | 0.8762 (13.4466) | 13.7674 | 87% / 13% | 15.00% | 85/15/13/87 | 24.00% (13.2214) |
+| PCB2 | PatchCore R18 | 0.9193 | 0.9846 | 0.8602 (1.5986) | 1.6589 | 76% / 24% | 6.00% | 94/6/24/76 | 40.00% (1.4860) |
 | PCB2 | PaDiM R18 | 0.7817 | 0.9769 | 0.7658 (11.0157) | 15.3723 | 34% / 66% | 10.00% | 90/10/66/34 | 76.00% (9.4096) |
-| PCB2 | PatchCore WRN | 0.8253 | 0.9757 | 0.7830 (15.0935) | 16.3847 | 63% / 37% | 17.00% | 83/17/37/63 | 67.00% (14.4404) |
-| PCB3 | PatchCore R18 | 0.8286 | 0.9816 | 0.7658 (1.8889) | 2.0727 | 48% / 52% | 9.90% | 91/10/52/48 | 54.46% (1.8325) |
+| PCB2 | PatchCore WRN | 0.9016 | 0.9825 | 0.8098 (13.1098) | 14.1215 | 72% / 28% | 7.00% | 93/7/28/72 | 49.00% (12.5522) |
+| PCB3 | PatchCore R18 | 0.9062 | 0.9866 | 0.8531 (1.6299) | 1.7600 | 60% / 40% | 5.94% | 95/6/40/60 | 43.56% (1.5721) |
 | PCB3 | PaDiM R18 | 0.7071 | 0.9795 | 0.7019 (10.2742) | 18.1051 | 31% / 69% | 11.88% | 89/12/69/31 | 77.23% (10.0746) |
-| PCB3 | PatchCore WRN | 0.8714 | 0.9784 | 0.7897 (16.0847) | 17.0548 | 53% / 47% | 5.94% | 95/6/47/53 | 52.48% (15.2260) |
-| PCB4 | PatchCore R18 | 0.9743 | 0.9805 | 0.9254 (1.9679) | 1.9940 | 89% / 11% | 5.94% | 95/6/11/89 | 12.87% (1.9322) |
+| PCB3 | PatchCore WRN | 0.9354 | 0.9840 | 0.8824 (14.0435) | 14.7356 | 72% / 28% | 2.97% | 98/3/28/72 | 35.64% (13.3914) |
+| PCB4 | PatchCore R18 | 0.9899 | 0.9838 | 0.9604 (1.6877) | 1.6581 | 97% / 3% | 6.93% | 94/7/3/97 | 3.96% (1.7043) |
 | PCB4 | PaDiM R18 | 0.9464 | 0.9687 | 0.9082 (12.1645) | 12.7063 | 91% / 9% | 10.89% | 90/11/9/91 | 17.82% (11.6203) |
-| PCB4 | PatchCore WRN | 0.9806 | 0.9780 | 0.9360 (15.9829) | 16.0808 | 92% / 8% | 7.92% | 93/8/8/92 | 7.92% (15.9829) |
+| PCB4 | PatchCore WRN | 0.9914 | 0.9832 | 0.9552 (14.0412) | 13.3227 | 97% / 3% | 10.89% | 90/11/3/97 | 3.96% (14.3771) |
 
-PatchCore có AUROC ảnh cao nhất ở cả bốn lớp. PCB4 cho khả năng phân biệt tốt nhất. Với artifact PCB2 được chọn theo AUROC ảnh, đạt recall 95% trên test vẫn khiến 72,00% bo chuẩn bị báo lỗi. Ở PCB3, PatchCore R18 có AUROC pixel cao hơn PatchCore WRN, còn WRN có AUROC ảnh cao hơn và được lưu làm artifact. [Kết quả đầy đủ](../../evaluation/reports/anomaly_visa.json)
+Mỗi artifact được chọn theo AUROC ảnh cao nhất của lớp. Các mũi tên đi từ artifact lượt gốc đến artifact chạy lại với mặc định mới. Cột FRR cuối chọn ngưỡng trên test.
+
+| Lớp | Artifact mới | AUROC ảnh gốc → mới | Recall ở ngưỡng hiệu chuẩn gốc → mới | FRR ở recall ≥ 95% gốc → mới |
+|---|---|---:|---:|---:|
+| PCB1 | PatchCore WRN | 0.9082 → 0.9416 | 51% → 87% | 29.00% → 24.00% |
+| PCB2 | PatchCore R18 | 0.8377 → 0.9193 | 60% → 76% | 72.00% → 40.00% |
+| PCB3 | PatchCore WRN | 0.8714 → 0.9354 | 53% → 72% | 52.48% → 35.64% |
+| PCB4 | PatchCore WRN | 0.9806 → 0.9914 | 92% → 97% | 7.92% → 3.96% |
+
+[Lượt đánh giá ban đầu](../../evaluation/reports/anomaly_visa_baseline.json) · [Lượt đánh giá với mặc định mới](../../evaluation/reports/anomaly_visa.json)
 
 ## Tài nguyên và độ trễ
 
-Lượt đánh giá đầy đủ kéo dài 309.23 giây trên NVIDIA GeForce RTX 3050 Laptop GPU, với PyTorch `2.15.0+cu132` và torchvision `0.29.2+cu132`. Mỗi ô độ trễ ghi trung bình / P50 / P95 / P99, tính bằng ms trên 32 ảnh mỗi thiết bị sau 3 lượt warmup. VRAM đỉnh lấy từ `torch.cuda.max_memory_allocated` của lượt đo. RSS là mức cao nhất của cả tiến trình tích lũy đến thời điểm đo.
+Lượt đánh giá đầy đủ kéo dài 267.49 giây trên NVIDIA GeForce RTX 3050 Laptop GPU, với PyTorch `2.15.0+cu132` và torchvision `0.29.2+cu132`. Mỗi ô độ trễ ghi trung bình / P50 / P95 / P99, tính bằng ms trên 32 ảnh mỗi thiết bị sau 3 lượt warmup. VRAM đỉnh lấy từ `torch.cuda.max_memory_allocated` của lượt đo. RSS là mức cao nhất của cả tiến trình tích lũy đến thời điểm đo.
 
 | Lớp | Phương pháp | GPU (ms) | CPU (ms) | Fit (s) | VRAM đỉnh (MiB) | RSS đỉnh (MiB) | Artifact (MiB) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| PCB1 | PatchCore R18 | 12.16 / 11.66 / 16.31 / 17.55 | 48.69 / 48.37 / 70.06 / 72.10 | 13.89 | 75.99 | 1590.84 | 11.86 |
-| PCB1 | PaDiM R18 | 9.26 / 9.11 / 10.49 / 10.62 | 30.50 / 28.50 / 39.60 / 42.12 | 12.89 | 260.74 | 1590.84 | 50.11 |
-| PCB1 | PatchCore WRN | 20.67 / 20.36 / 24.92 / 27.08 | 210.50 / 224.02 / 286.71 / 302.47 | 18.32 | 278.49 | 1695.56 | 99.87 |
-| PCB2 | PatchCore R18 | 11.26 / 10.68 / 15.61 / 18.11 | 36.41 / 36.45 / 41.15 / 42.08 | 12.39 | 75.99 | 1695.56 | 11.86 |
-| PCB2 | PaDiM R18 | 10.82 / 10.64 / 12.48 / 13.12 | 43.24 / 38.53 / 61.24 / 71.16 | 11.80 | 261.52 | 1695.56 | 50.11 |
-| PCB2 | PatchCore WRN | 18.26 / 17.88 / 20.77 / 20.83 | 185.36 / 174.04 / 225.56 / 261.63 | 16.20 | 278.49 | 1695.56 | 99.87 |
-| PCB3 | PatchCore R18 | 14.64 / 12.95 / 22.75 / 31.83 | 55.10 / 50.02 / 79.31 / 96.73 | 12.11 | 75.99 | 1695.56 | 11.86 |
-| PCB3 | PaDiM R18 | 11.37 / 10.59 / 17.18 / 19.49 | 42.07 / 39.80 / 65.56 / 70.45 | 12.02 | 261.52 | 1695.56 | 50.11 |
-| PCB3 | PatchCore WRN | 18.86 / 17.96 / 23.17 / 23.96 | 199.81 / 193.58 / 268.78 / 278.06 | 16.94 | 278.49 | 1695.56 | 99.87 |
-| PCB4 | PatchCore R18 | 11.68 / 11.54 / 12.88 / 13.70 | 38.04 / 37.98 / 46.32 / 49.71 | 14.20 | 75.99 | 1695.56 | 11.86 |
-| PCB4 | PaDiM R18 | 12.38 / 11.83 / 16.37 / 17.95 | 50.36 / 48.32 / 68.11 / 78.27 | 10.86 | 260.74 | 1695.56 | 50.11 |
-| PCB4 | PatchCore WRN | 18.30 / 18.09 / 19.65 / 21.19 | 163.33 / 157.13 / 208.68 / 234.60 | 16.32 | 278.49 | 1695.56 | 99.87 |
+| PCB1 | PatchCore R18 | 11.54 / 11.35 / 12.10 / 14.34 | 49.76 / 49.95 / 51.88 / 52.64 | 12.68 | 601.33 | 1624.66 | 22.94 |
+| PCB1 | PaDiM R18 | 8.47 / 8.26 / 9.63 / 11.37 | 22.38 / 22.28 / 23.66 / 25.12 | 8.20 | 260.74 | 1738.15 | 50.11 |
+| PCB1 | PatchCore WRN | 24.71 / 24.67 / 25.49 / 25.86 | 206.37 / 206.35 / 212.42 / 212.68 | 16.78 | 1843.99 | 2109.33 | 144.19 |
+| PCB2 | PatchCore R18 | 11.25 / 11.04 / 12.02 / 13.79 | 46.27 / 46.17 / 48.53 / 50.62 | 12.64 | 602.34 | 2109.33 | 22.94 |
+| PCB2 | PaDiM R18 | 7.88 / 7.78 / 8.25 / 8.52 | 23.00 / 22.92 / 25.39 / 26.31 | 7.06 | 261.52 | 2109.33 | 50.11 |
+| PCB2 | PatchCore WRN | 24.73 / 24.68 / 25.59 / 25.82 | 204.36 / 203.49 / 209.46 / 210.73 | 16.96 | 1850.01 | 2191.05 | 144.19 |
+| PCB3 | PatchCore R18 | 11.15 / 10.96 / 11.78 / 13.57 | 46.29 / 45.95 / 48.72 / 49.90 | 11.19 | 602.34 | 2191.05 | 22.94 |
+| PCB3 | PaDiM R18 | 8.33 / 8.33 / 8.77 / 8.97 | 23.92 / 23.45 / 26.26 / 27.39 | 6.70 | 261.52 | 2191.05 | 50.11 |
+| PCB3 | PatchCore WRN | 24.55 / 24.56 / 25.40 / 25.44 | 210.91 / 204.37 / 249.06 / 258.04 | 16.03 | 1850.00 | 2191.05 | 144.19 |
+| PCB4 | PatchCore R18 | 11.98 / 11.78 / 12.86 / 14.88 | 49.46 / 49.48 / 51.36 / 52.25 | 12.30 | 601.33 | 2191.05 | 22.94 |
+| PCB4 | PaDiM R18 | 8.45 / 8.35 / 8.96 / 9.24 | 24.51 / 24.50 / 25.39 / 25.97 | 7.78 | 260.74 | 2191.05 | 50.11 |
+| PCB4 | PatchCore WRN | 25.17 / 25.15 / 26.15 / 26.23 | 215.14 / 212.01 / 235.04 / 244.32 | 16.72 | 1843.99 | 2191.05 | 144.19 |
 
-Bộ artifact được giữ trong `models/` gồm PatchCore WRN cho PCB1, PCB3 và PCB4, cùng PatchCore R18 cho PCB2. Tổng dung lượng là 326,608,509 byte. Từng artifact chứa backbone đóng băng và trạng thái đã fit.
+Bốn artifact trong `models/` chiếm tổng cộng 477,646,717 byte. Từng artifact chứa backbone đóng băng và trạng thái đã fit.
+
+## Ablation PatchCore và nguyên nhân
+
+```bash
+.venv/bin/python -m evaluation.anomaly_eval_visa --patchcore-ablation --classes pcb1 pcb2 pcb3 --report evaluation/reports/anomaly_visa_ablation.json
+```
+
+Đối chứng giữ nguyên split, seed, ảnh đầu vào, backbone, phép chiếu, `k=1`, quy trình lấy mẫu pixel và ngưỡng hiệu chuẩn. Lượt gốc giữ 820 patch sau khi chọn từ tối đa 8.192 ứng viên. Với hai giới hạn lớn hơn, mỗi lượt được chạy ở cả hai kích thước bank. So sánh các dòng cùng 820 patch để đo tác động của số ứng viên, và so sánh 820 với 8.384 patch ở cùng một giới hạn để đo tác động của kích thước bank. Với PCB1–PCB3, bank mở rộng xấp xỉ 1% tổng patch dùng để fit. Giới hạn 8.192 không đủ để chứa 8.384 patch. [Kết quả và cấu hình ablation](../../evaluation/reports/anomaly_visa_ablation.json)
+
+Các độ trễ là P95 của suy luận batch 1. JSON ghi thêm trung bình, P50, P99, ngưỡng và ma trận nhầm lẫn cho từng lượt. Cột VRAM là mức đỉnh cấp phát của PyTorch. Kích thước artifact được đo bằng tệp lưu tạm.
+
+| Lớp | Backbone | Ứng viên tối đa | Bank | AUROC ảnh | AUROC pixel | F1-max | Fit (s) | VRAM (MiB) | Artifact (MiB) | P95 GPU (ms) | P95 CPU (ms) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| PCB1 | R18 | 8,192 | 820 | 0.8766 | 0.9911 | 0.8368 | 9.36 | 64.15 | 11.86 | 9.05 | 24.15 |
+| PCB1 | R18 | 65,536 | 820 | 0.8707 | 0.9900 | 0.8113 | 9.59 | 159.38 | 11.86 | 9.57 | 26.42 |
+| PCB1 | R18 | 65,536 | 8,384 | 0.9062 | 0.9948 | 0.8476 | 10.99 | 159.44 | 22.94 | 19.64 | 71.48 |
+| PCB1 | R18 | 262,144 | 820 | 0.8698 | 0.9874 | 0.8122 | 9.82 | 601.27 | 11.86 | 11.53 | 23.49 |
+| PCB1 | R18 | 262,144 | 8,384 | 0.9309 | 0.9958 | 0.8713 | 13.47 | 601.33 | 22.94 | 11.86 | 55.32 |
+| PCB1 | WRN | 8,192 | 820 | 0.9082 | 0.9928 | 0.8482 | 13.39 | 230.65 | 99.87 | 17.80 | 178.48 |
+| PCB1 | WRN | 65,536 | 820 | 0.8982 | 0.9928 | 0.8402 | 14.28 | 568.95 | 99.87 | 18.76 | 121.79 |
+| PCB1 | WRN | 65,536 | 8,384 | 0.9193 | 0.9965 | 0.8473 | 15.14 | 568.95 | 144.19 | 26.47 | 258.71 |
+| PCB1 | WRN | 262,144 | 820 | 0.9032 | 0.9939 | 0.8416 | 13.66 | 1843.93 | 99.87 | 17.09 | 114.29 |
+| PCB1 | WRN | 262,144 | 8,384 | 0.9416 | 0.9961 | 0.8762 | 16.58 | 1843.99 | 144.19 | 25.87 | 220.88 |
+| PCB2 | R18 | 8,192 | 820 | 0.8377 | 0.9789 | 0.7897 | 9.24 | 64.15 | 11.86 | 10.55 | 22.61 |
+| PCB2 | R18 | 65,536 | 820 | 0.8629 | 0.9772 | 0.7935 | 8.89 | 160.89 | 11.86 | 10.53 | 21.86 |
+| PCB2 | R18 | 65,536 | 8,384 | 0.9312 | 0.9842 | 0.8856 | 9.65 | 160.95 | 22.94 | 12.40 | 48.33 |
+| PCB2 | R18 | 262,144 | 820 | 0.8652 | 0.9789 | 0.8235 | 9.13 | 602.28 | 11.86 | 10.72 | 21.13 |
+| PCB2 | R18 | 262,144 | 8,384 | 0.9193 | 0.9846 | 0.8602 | 12.33 | 602.34 | 22.94 | 12.40 | 51.51 |
+| PCB2 | WRN | 8,192 | 820 | 0.8253 | 0.9757 | 0.7830 | 13.00 | 230.65 | 99.87 | 16.99 | 121.06 |
+| PCB2 | WRN | 65,536 | 820 | 0.8419 | 0.9747 | 0.8022 | 13.44 | 568.95 | 99.87 | 17.08 | 110.71 |
+| PCB2 | WRN | 65,536 | 8,384 | 0.8936 | 0.9823 | 0.8216 | 13.73 | 568.95 | 144.19 | 26.03 | 206.74 |
+| PCB2 | WRN | 262,144 | 820 | 0.8543 | 0.9705 | 0.7821 | 13.18 | 1849.96 | 99.87 | 16.88 | 113.08 |
+| PCB2 | WRN | 262,144 | 8,384 | 0.9016 | 0.9825 | 0.8098 | 16.63 | 1850.01 | 144.19 | 25.81 | 228.03 |
+| PCB3 | R18 | 8,192 | 820 | 0.8286 | 0.9816 | 0.7658 | 8.87 | 64.15 | 11.86 | 12.06 | 26.00 |
+| PCB3 | R18 | 65,536 | 820 | 0.8508 | 0.9830 | 0.7962 | 7.68 | 160.89 | 11.86 | 10.41 | 22.84 |
+| PCB3 | R18 | 65,536 | 8,384 | 0.8620 | 0.9856 | 0.7964 | 8.75 | 160.95 | 22.94 | 12.99 | 53.71 |
+| PCB3 | R18 | 262,144 | 820 | 0.8535 | 0.9793 | 0.8142 | 7.73 | 602.28 | 11.86 | 9.98 | 22.92 |
+| PCB3 | R18 | 262,144 | 8,384 | 0.9062 | 0.9866 | 0.8531 | 11.32 | 602.34 | 22.94 | 11.37 | 50.88 |
+| PCB3 | WRN | 8,192 | 820 | 0.8714 | 0.9784 | 0.7897 | 11.78 | 230.65 | 99.87 | 16.49 | 119.63 |
+| PCB3 | WRN | 65,536 | 820 | 0.9052 | 0.9792 | 0.8224 | 12.38 | 568.95 | 99.87 | 16.89 | 119.16 |
+| PCB3 | WRN | 65,536 | 8,384 | 0.9154 | 0.9847 | 0.8318 | 13.42 | 568.95 | 144.19 | 26.23 | 226.13 |
+| PCB3 | WRN | 262,144 | 820 | 0.8955 | 0.9703 | 0.8148 | 12.69 | 1849.94 | 99.87 | 16.75 | 114.67 |
+| PCB3 | WRN | 262,144 | 8,384 | 0.9354 | 0.9840 | 0.8824 | 16.20 | 1850.00 | 144.19 | 25.89 | 218.73 |
+
+Mở rộng tập ứng viên từ 8.192 lên 262.144, giữ bank ở 820 patch, tăng AUROC ảnh trung bình từ 0,8580 lên 0,8736. Bốn trong sáu cặp lớp/backbone cải thiện, còn cả hai backbone trên PCB1 giảm. Tăng kích thước bank từ 820 lên 8.384 tại giới hạn 262.144 giúp cả sáu cặp và đưa trung bình lên 0,9225. So với lượt gốc, AUROC pixel trung bình tăng từ 0,9831 lên 0,9882 và F1-max trung bình tăng từ 0,8022 lên 0,8588. Các trung bình có trọng số bằng nhau giữa sáu cặp lớp/backbone.
+
+Bank nhỏ giải thích một phần chênh lệch AUROC ảnh. Kết quả giữ bank cố định cho thấy tập ứng viên lớn hơn cũng có tác động, nhưng hiệu ứng nhỏ hơn và thay đổi theo lớp. Với cấu hình mới, P95 điểm thô của ảnh chuẩn giảm trung bình 17,29%, còn trung vị điểm ảnh lỗi giảm 11,01% so với lượt gốc. Sự dịch chuyển này phù hợp với giả thuyết rằng bank nhỏ cho điểm cao trên một số ảnh chuẩn. Thí nghiệm chưa gắn nhãn những mẫu patch hiếm cụ thể.
+
+Mặc định mới dùng tối đa 262.144 ứng viên và `coreset_ratio = 8384 / 262144`. So với giới hạn 65.536 tại cùng kích thước bank, phương án này cải thiện năm trong sáu cặp và tăng AUROC ảnh trung bình thêm 1,79 điểm phần trăm. PCB2 R18 là ngoại lệ, với 0,9312 ở giới hạn 65.536 và 0,9193 ở giới hạn 262.144. Mức đỉnh cấp phát cao nhất là 1.850,01 MiB trong ablation. [Kết quả ablation](../../evaluation/reports/anomaly_visa_ablation.json) · [Lượt đánh giá ban đầu](../../evaluation/reports/anomaly_visa_baseline.json)
+
+Chênh lệch còn lại có thể đến từ cách tính điểm cấp ảnh. SmartAOI dùng điểm patch cao nhất, còn bài báo PatchCore cân lại điểm này bằng các láng giềng trong bank. Một đối chứng tiếp theo có thể giữ nguyên bank, tiền xử lý và bản đồ pixel, rồi thay riêng cách tính điểm cấp ảnh. [Bài báo PatchCore, phương trình 7](https://arxiv.org/abs/2106.08265)
 
 ## API tích hợp
 
 - `scripts/download_visa.py` tải và kiểm tra tập PCB. `vision/anomaly/` cài đặt mô hình, hiệu chuẩn, lưu/nạp và adapter. `evaluation/anomaly_eval_visa.py` ghi số liệu vào `evaluation/reports/anomaly_visa.json`, các ảnh phủ vào `docs/reports/assets/` và artifact vào `models/`. `tests/test_anomaly.py` kiểm tra các trường hợp tổng hợp và hai ảnh VisA. [Giấy phép dữ liệu và trọng số](../DATASETS_AND_LICENSES.md)
 - `FeatureBackbone(name="resnet18", *, weights="DEFAULT", device="auto", amp=False)` tạo bộ trích đặc trưng. Dùng `weights=None` để kiểm thử ngoại tuyến.
-- `PatchCore(backbone, image_size=256, coreset_ratio=0.1, k=1)` và `PaDiM(backbone, d=100, image_size=256)` đều có `fit(images)`, `predict(image)` và `predict_batch(images)`. Ảnh vào là BGR `uint8` và kết quả suy luận gồm điểm thô cùng bản đồ `float32`.
+- `PatchCore(backbone, image_size=256, coreset_ratio=8384/262144, k=1, *, candidate_limit=262144)` và `PaDiM(backbone, d=100, image_size=256)` đều có `fit(images)`, `predict(image)` và `predict_batch(images)`. Ảnh vào là BGR `uint8` và kết quả suy luận gồm điểm thô cùng bản đồ `float32`.
 - `normal_threshold(scores, percentile=95.0)` và `labeled_thresholds(scores, labels, min_recall=0.95)` phục vụ hiệu chuẩn. `save_artifact(path, model, *, threshold, normalization_stats, train_info)` lưu cả backbone và tham số đã fit. `load_artifact(path, device="auto")` trả về mô hình, ngưỡng và phiên bản có mã băm. Inspector nạp các tensor trong artifact để chạy độc lập với tập VisA và kho trọng số.
 - `AnomalyInspector.from_artifact(path, device="auto", *, pixel_threshold=0.5, min_area=20)` nạp mô hình cho SmartAOI. Gọi `warmup()` trước khi dùng `inspect(image, context)`. Lỗi ảnh hoặc suy luận tạo `InspectorOutput(ok=False)` với mã lỗi phù hợp.
 
@@ -79,14 +139,25 @@ Bảng dưới dùng riêng điểm ảnh của các artifact được chọn đ
 
 | Lớp | Artifact | T | Recall / FRR ở REVIEW hoặc FAIL | Recall / FRR ở FAIL |
 |---|---|---:|---:|---:|
-| PCB1 | `patchcore_visa_pcb1.pt` | 18.3130 | 100% / 93.00% | 20% / 0.00% |
-| PCB2 | `patchcore_visa_pcb2.pt` | 1.9299 | 100% / 100.00% | 30% / 2.00% |
-| PCB3 | `patchcore_visa_pcb3.pt` | 17.0548 | 100% / 100.00% | 26% / 0.00% |
-| PCB4 | `patchcore_visa_pcb4.pt` | 16.0808 | 100% / 100.00% | 35% / 0.00% |
+| PCB1 | `patchcore_visa_pcb1.pt` | 13.7674 | 100% / 100.00% | 52% / 1.00% |
+| PCB2 | `patchcore_visa_pcb2.pt` | 1.6589 | 100% / 100.00% | 41% / 2.00% |
+| PCB3 | `patchcore_visa_pcb3.pt` | 14.7356 | 100% / 100.00% | 32% / 0.00% |
+| PCB4 | `patchcore_visa_pcb4.pt` | 13.3227 | 100% / 100.00% | 72% / 0.00% |
 
-Giữ cặp `0.40`/`0.60` cho demo có người kiểm tra. Trên bốn artifact VisA, ngưỡng REVIEW mặc định giữ lại 93–100% bo chuẩn, nên lưu lượng chuyển kiểm thủ công sẽ cao nếu phân bố điểm tương tự. Khi có dữ liệu trạm, đặt ngưỡng REVIEW theo mục tiêu recall trên tập xác nhận có nhãn và kiểm tra FRR tương ứng. Đặt ngưỡng FAIL cao hơn dựa trên tỷ lệ báo nhầm chấp nhận được, rồi xác nhận cả hai ngưỡng trên một tập độc lập. Chỉ cân nhắc PASS tự động sau khi xác nhận tỷ lệ bỏ sót ở ngưỡng REVIEW đạt yêu cầu theo từng mã bo. [Số liệu các ngưỡng](../../evaluation/reports/anomaly_visa.json)
+Giữ cặp `0.40`/`0.60` cho demo có người kiểm tra. Ngưỡng REVIEW mặc định chuyển 100.00%–100.00% bo chuẩn sang REVIEW hoặc FAIL trên test VisA, nên lưu lượng chuyển kiểm thủ công sẽ cao nếu phân bố điểm tương tự. Khi có dữ liệu trạm, đặt ngưỡng REVIEW theo mục tiêu recall trên tập xác nhận có nhãn và kiểm tra FRR tương ứng. Đặt ngưỡng FAIL cao hơn dựa trên tỷ lệ báo nhầm chấp nhận được, rồi xác nhận cả hai ngưỡng trên một tập độc lập. Chỉ cân nhắc PASS tự động sau khi xác nhận tỷ lệ bỏ sót ở ngưỡng REVIEW đạt yêu cầu theo từng mã bo. [Số liệu các ngưỡng](../../evaluation/reports/anomaly_visa.json)
 
 ## Phân tích lỗi
+
+### Artifact theo mặc định mới
+
+Ảnh phủ liệt kê dưới đây được chọn ở ngưỡng hiệu chuẩn. Đường trắng đánh dấu biên mask gốc. Màu nóng biểu thị điểm pixel cao sau chuẩn hóa.
+
+- PCB1 PatchCore WRN. [chuẩn nhận đúng 0952.JPG](assets/anomaly_expanded_pcb1_patchcore_wide_resnet50_2_tn.jpg) · [lỗi phát hiện 046.JPG](assets/anomaly_expanded_pcb1_patchcore_wide_resnet50_2_tp.jpg) · [bỏ sót 076.JPG](assets/anomaly_expanded_pcb1_patchcore_wide_resnet50_2_fn.jpg) · [báo nhầm 0694.JPG](assets/anomaly_expanded_pcb1_patchcore_wide_resnet50_2_fp.jpg)
+- PCB2 PatchCore R18. [chuẩn nhận đúng 0457.JPG](assets/anomaly_expanded_pcb2_patchcore_resnet18_tn.jpg) · [lỗi phát hiện 013.JPG](assets/anomaly_expanded_pcb2_patchcore_resnet18_tp.jpg) · [bỏ sót 051.JPG](assets/anomaly_expanded_pcb2_patchcore_resnet18_fn.jpg) · [báo nhầm 0011.JPG](assets/anomaly_expanded_pcb2_patchcore_resnet18_fp.jpg)
+- PCB3 PatchCore WRN. [chuẩn nhận đúng 0972.JPG](assets/anomaly_expanded_pcb3_patchcore_wide_resnet50_2_tn.jpg) · [lỗi phát hiện 001.JPG](assets/anomaly_expanded_pcb3_patchcore_wide_resnet50_2_tp.jpg) · [bỏ sót 022.JPG](assets/anomaly_expanded_pcb3_patchcore_wide_resnet50_2_fn.jpg) · [báo nhầm 0363.JPG](assets/anomaly_expanded_pcb3_patchcore_wide_resnet50_2_fp.jpg)
+- PCB4 PatchCore WRN. [chuẩn nhận đúng 0457.JPG](assets/anomaly_expanded_pcb4_patchcore_wide_resnet50_2_tn.jpg) · [lỗi phát hiện 036.JPG](assets/anomaly_expanded_pcb4_patchcore_wide_resnet50_2_tp.jpg) · [bỏ sót 072.JPG](assets/anomaly_expanded_pcb4_patchcore_wide_resnet50_2_fn.jpg) · [báo nhầm 0320.JPG](assets/anomaly_expanded_pcb4_patchcore_wide_resnet50_2_fp.jpg)
+
+### Ví dụ từ lượt gốc
 
 Với mỗi artifact được chọn, ảnh phủ gồm bo tốt được nhận đúng ở giữa phân bố điểm, ca phát hiện có điểm cao nhất, ca bỏ sót có điểm thấp nhất và ca báo nhầm có điểm cao nhất, tính tại `T`. Đường trắng đánh dấu biên mask gốc. Màu nóng biểu thị điểm pixel cao sau chuẩn hóa.
 

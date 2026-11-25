@@ -1,0 +1,4139 @@
+{
+  "command": "'/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/.venv/bin/python' -m evaluation.anomaly_eval_visa --patchcore-ablation --classes pcb1 pcb2 pcb3 --report evaluation/reports/anomaly_visa_ablation.json",
+  "status": "completed",
+  "config": {
+    "classes": [
+      "pcb1",
+      "pcb2",
+      "pcb3"
+    ],
+    "limit": null,
+    "root": "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/datasets/raw/visa",
+    "report": "evaluation/reports/anomaly_visa_ablation.json",
+    "models_dir": "models",
+    "assets_dir": "docs/reports/assets",
+    "device": "auto",
+    "amp": false,
+    "skip_wrn": false,
+    "patchcore_ablation": true,
+    "image_size": 256,
+    "batch_size": 4,
+    "candidate_limit": 8192,
+    "coreset_ratio": 0.1,
+    "percentile": 95.0,
+    "pixels_per_image": 8192,
+    "latency_samples": 32,
+    "threads": 4,
+    "seed": 42,
+    "calibration_fraction": 0.1,
+    "recall_target_selected_on_test": 0.95,
+    "recipe_anomaly_review_threshold": 0.4,
+    "recipe_anomaly_fail_threshold": 0.6,
+    "latency_warmup_iterations": 3
+  },
+  "dataset": {
+    "pcb1": {
+      "images": 1104,
+      "masks": 100
+    },
+    "pcb2": {
+      "images": 1101,
+      "masks": 100
+    },
+    "pcb3": {
+      "images": 1106,
+      "masks": 100
+    },
+    "pcb4": {
+      "images": 1105,
+      "masks": 100
+    }
+  },
+  "environment": {
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "cuda": "13.2",
+    "torch": "2.15.0+cu132",
+    "torchvision": "0.29.2+cu132",
+    "python": "3.12.15",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "opencv": "4.14.0"
+  },
+  "results": [
+    {
+      "class": "pcb1",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1,
+        "candidate_limit": 8192
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb1",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 813,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 832512,
+        "candidate_patches": 8192
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.8766,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 2.0379669666290283,
+          "p95": 2.4872384071350098
+        },
+        "anomaly": {
+          "p50": 2.41851806640625,
+          "p95": 3.6381332874298096
+        }
+      },
+      "pixel_auroc": 0.9911417250675476,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 7656
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8368200836820083,
+        "threshold": 2.1237668991088867
+      },
+      "normal_calibration": {
+        "threshold": 2.4070065021514893,
+        "recall": 0.54,
+        "missed_defect_rate": 0.45999999999999996,
+        "false_reject_rate": 0.12,
+        "confusion": {
+          "tn": 88,
+          "fp": 12,
+          "fn": 46,
+          "tp": 54
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 2.1977667808532715,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.34,
+        "confusion": {
+          "tn": 66,
+          "fp": 34,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.9256052017211915,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 0.83,
+        "confusion": {
+          "tn": 17,
+          "fp": 83,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.888407802581787,
+        "recall": 0.15,
+        "missed_defect_rate": 0.85,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 100,
+          "fp": 0,
+          "fn": 85,
+          "tp": 15
+        }
+      },
+      "fit_seconds": 9.361301521999849,
+      "vram_peak_bytes": 67268096,
+      "process_rss_high_water_bytes": 1710919680,
+      "artifact_size_bytes": 12436306,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 8.317369593726198,
+          "p50_ms": 8.118440999169252,
+          "p95_ms": 9.050967999701243,
+          "p99_ms": 11.243070400159926
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 21.114692062553786,
+          "p50_ms": 20.77781549996871,
+          "p95_ms": 24.150437000389502,
+          "p99_ms": 26.68080139008453
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb1/Data/Images/Normal/0900.JPG",
+          "mask": null,
+          "score": 2.0176141262054443
+        },
+        "tp": {
+          "image": "pcb1/Data/Images/Anomaly/046.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/046.png",
+          "score": 4.120155334472656
+        },
+        "fn": {
+          "image": "pcb1/Data/Images/Anomaly/082.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/082.png",
+          "score": 2.1237668991088867
+        },
+        "fp": {
+          "image": "pcb1/Data/Images/Normal/0306.JPG",
+          "mask": null,
+          "score": 2.6716744899749756
+        }
+      }
+    },
+    {
+      "class": "pcb1",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.01251220703125,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb1",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 813,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 832512,
+        "candidate_patches": 65536
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.8707,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 2.017885684967041,
+          "p95": 2.1529181122779844
+        },
+        "anomaly": {
+          "p50": 2.1771055459976196,
+          "p95": 3.5401297926902764
+        }
+      },
+      "pixel_auroc": 0.9899837063476168,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 7656
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8113207547169812,
+        "threshold": 2.0559022426605225
+      },
+      "normal_calibration": {
+        "threshold": 2.1525614261627197,
+        "recall": 0.58,
+        "missed_defect_rate": 0.42000000000000004,
+        "false_reject_rate": 0.05,
+        "confusion": {
+          "tn": 95,
+          "fp": 5,
+          "fn": 42,
+          "tp": 58
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.9974033832550049,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.6,
+        "confusion": {
+          "tn": 40,
+          "fp": 60,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.722049140930176,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.5830737113952638,
+        "recall": 0.26,
+        "missed_defect_rate": 0.74,
+        "false_reject_rate": 0.02,
+        "confusion": {
+          "tn": 98,
+          "fp": 2,
+          "fn": 74,
+          "tp": 26
+        }
+      },
+      "fit_seconds": 9.591783624999152,
+      "vram_peak_bytes": 167122432,
+      "process_rss_high_water_bytes": 1710919680,
+      "artifact_size_bytes": 12436306,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 8.915630406420405,
+          "p50_ms": 8.759059000112757,
+          "p95_ms": 9.566320849626209,
+          "p99_ms": 11.343271809746515
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 22.940531750236914,
+          "p50_ms": 22.53246400050557,
+          "p95_ms": 26.419475199963927,
+          "p99_ms": 27.836036080861962
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb1/Data/Images/Normal/0648.JPG",
+          "mask": null,
+          "score": 2.011043071746826
+        },
+        "tp": {
+          "image": "pcb1/Data/Images/Anomaly/046.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/046.png",
+          "score": 4.128436088562012
+        },
+        "fn": {
+          "image": "pcb1/Data/Images/Anomaly/094.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/094.png",
+          "score": 1.9369525909423828
+        },
+        "fp": {
+          "image": "pcb1/Data/Images/Normal/0306.JPG",
+          "mask": null,
+          "score": 2.7749319076538086
+        }
+      }
+    },
+    {
+      "class": "pcb1",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1279296875,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb1",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 813,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 832512,
+        "candidate_patches": 65536
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.9062,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.6632200479507446,
+          "p95": 1.9121729135513306
+        },
+        "anomaly": {
+          "p50": 1.9710501432418823,
+          "p95": 3.422137725353241
+        }
+      },
+      "pixel_auroc": 0.9948454786641071,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 7656
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8476190476190476,
+        "threshold": 1.7528173923492432
+      },
+      "normal_calibration": {
+        "threshold": 1.8895821571350098,
+        "recall": 0.59,
+        "missed_defect_rate": 0.41000000000000003,
+        "false_reject_rate": 0.06,
+        "confusion": {
+          "tn": 94,
+          "fp": 6,
+          "fn": 41,
+          "tp": 59
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.7189592123031616,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.34,
+        "confusion": {
+          "tn": 66,
+          "fp": 34,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.511665725708008,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 0.93,
+        "confusion": {
+          "tn": 7,
+          "fp": 93,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.267498588562012,
+        "recall": 0.31,
+        "missed_defect_rate": 0.69,
+        "false_reject_rate": 0.03,
+        "confusion": {
+          "tn": 97,
+          "fp": 3,
+          "fn": 69,
+          "tp": 31
+        }
+      },
+      "fit_seconds": 10.992248440001276,
+      "vram_peak_bytes": 167182848,
+      "process_rss_high_water_bytes": 1710919680,
+      "artifact_size_bytes": 24054610,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 15.162184187602179,
+          "p50_ms": 15.29771549940051,
+          "p95_ms": 19.641170500381122,
+          "p99_ms": 21.45043042000907
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 57.6850577812138,
+          "p50_ms": 55.67409800005407,
+          "p95_ms": 71.48454989965103,
+          "p99_ms": 76.57752937029727
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb1/Data/Images/Normal/0654.JPG",
+          "mask": null,
+          "score": 1.6505651473999023
+        },
+        "tp": {
+          "image": "pcb1/Data/Images/Anomaly/046.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/046.png",
+          "score": 3.964693784713745
+        },
+        "fn": {
+          "image": "pcb1/Data/Images/Anomaly/033.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/033.png",
+          "score": 1.6150784492492676
+        },
+        "fp": {
+          "image": "pcb1/Data/Images/Normal/0306.JPG",
+          "mask": null,
+          "score": 2.605302572250366
+        }
+      }
+    },
+    {
+      "class": "pcb1",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.0031280517578125,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb1",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 813,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 832512,
+        "candidate_patches": 262144
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.8698,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 2.0500245094299316,
+          "p95": 2.1724002242088316
+        },
+        "anomaly": {
+          "p50": 2.2305941581726074,
+          "p95": 3.515530979633331
+        }
+      },
+      "pixel_auroc": 0.9873793768452355,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 7656
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8122270742358079,
+        "threshold": 2.072342872619629
+      },
+      "normal_calibration": {
+        "threshold": 2.15762460231781,
+        "recall": 0.6,
+        "missed_defect_rate": 0.4,
+        "false_reject_rate": 0.09,
+        "confusion": {
+          "tn": 91,
+          "fp": 9,
+          "fn": 40,
+          "tp": 60
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 2.02352237701416,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.66,
+        "confusion": {
+          "tn": 34,
+          "fp": 66,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.7260996818542482,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.589149522781372,
+        "recall": 0.28,
+        "missed_defect_rate": 0.72,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 100,
+          "fp": 0,
+          "fn": 72,
+          "tp": 28
+        }
+      },
+      "fit_seconds": 9.820000268999138,
+      "vram_peak_bytes": 630475776,
+      "process_rss_high_water_bytes": 1710919680,
+      "artifact_size_bytes": 12436306,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 8.858564500087596,
+          "p50_ms": 8.418283499850077,
+          "p95_ms": 11.529106199577654,
+          "p99_ms": 13.679014060453486
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 20.89797518715386,
+          "p50_ms": 20.4671444998894,
+          "p95_ms": 23.491802000444295,
+          "p99_ms": 23.676228839340183
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb1/Data/Images/Normal/0952.JPG",
+          "mask": null,
+          "score": 2.040083646774292
+        },
+        "tp": {
+          "image": "pcb1/Data/Images/Anomaly/046.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/046.png",
+          "score": 4.158197402954102
+        },
+        "fn": {
+          "image": "pcb1/Data/Images/Anomaly/076.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/076.png",
+          "score": 1.9863944053649902
+        },
+        "fp": {
+          "image": "pcb1/Data/Images/Normal/0306.JPG",
+          "mask": null,
+          "score": 2.5572948455810547
+        }
+      }
+    },
+    {
+      "class": "pcb1",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.031982421875,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb1",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 813,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 832512,
+        "candidate_patches": 262144
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.9309,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.6072628498077393,
+          "p95": 1.8369924426078796
+        },
+        "anomaly": {
+          "p50": 1.948432981967926,
+          "p95": 3.328025925159454
+        }
+      },
+      "pixel_auroc": 0.9957522916961837,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 7656
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8712871287128713,
+        "threshold": 1.6940321922302246
+      },
+      "normal_calibration": {
+        "threshold": 1.7222922444343567,
+        "recall": 0.82,
+        "missed_defect_rate": 0.18000000000000005,
+        "false_reject_rate": 0.11,
+        "confusion": {
+          "tn": 89,
+          "fp": 11,
+          "fn": 18,
+          "tp": 82
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.657976508140564,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.28,
+        "confusion": {
+          "tn": 72,
+          "fp": 28,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.3778337955474855,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.066750693321228,
+        "recall": 0.38,
+        "missed_defect_rate": 0.62,
+        "false_reject_rate": 0.02,
+        "confusion": {
+          "tn": 98,
+          "fp": 2,
+          "fn": 62,
+          "tp": 38
+        }
+      },
+      "fit_seconds": 13.465494269999908,
+      "vram_peak_bytes": 630536192,
+      "process_rss_high_water_bytes": 1710919680,
+      "artifact_size_bytes": 24054610,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 11.232117968688726,
+          "p50_ms": 11.064966999583703,
+          "p95_ms": 11.862661850045697,
+          "p99_ms": 12.052869300132443
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 53.189228843791625,
+          "p50_ms": 53.20439850038383,
+          "p95_ms": 55.31813395000427,
+          "p99_ms": 56.0186337394407
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb1/Data/Images/Normal/0107.JPG",
+          "mask": null,
+          "score": 1.597458004951477
+        },
+        "tp": {
+          "image": "pcb1/Data/Images/Anomaly/046.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/046.png",
+          "score": 4.058373928070068
+        },
+        "fn": {
+          "image": "pcb1/Data/Images/Anomaly/033.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/033.png",
+          "score": 1.5978878736495972
+        },
+        "fp": {
+          "image": "pcb1/Data/Images/Normal/0694.JPG",
+          "mask": null,
+          "score": 2.4447858333587646
+        }
+      }
+    },
+    {
+      "class": "pcb1",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1,
+        "candidate_limit": 8192
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb1",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 813,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 832512,
+        "candidate_patches": 8192
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.9082,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 15.705905437469482,
+          "p95": 17.89554567337036
+        },
+        "anomaly": {
+          "p50": 18.399255752563477,
+          "p95": 26.795320224761962
+        }
+      },
+      "pixel_auroc": 0.9927860508872178,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 7656
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8482142857142857,
+        "threshold": 16.48678207397461
+      },
+      "normal_calibration": {
+        "threshold": 18.31301975250244,
+        "recall": 0.51,
+        "missed_defect_rate": 0.49,
+        "false_reject_rate": 0.04,
+        "confusion": {
+          "tn": 96,
+          "fp": 4,
+          "fn": 49,
+          "tp": 51
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 16.48678207397461,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.29,
+        "confusion": {
+          "tn": 71,
+          "fp": 29,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 14.650415802001953,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 0.93,
+        "confusion": {
+          "tn": 7,
+          "fp": 93,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 21.975623703002928,
+        "recall": 0.2,
+        "missed_defect_rate": 0.8,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 100,
+          "fp": 0,
+          "fn": 80,
+          "tp": 20
+        }
+      },
+      "fit_seconds": 13.38878820500031,
+      "vram_peak_bytes": 241852416,
+      "process_rss_high_water_bytes": 1755643904,
+      "artifact_size_bytes": 104724153,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 16.69897671877152,
+          "p50_ms": 16.4250739999261,
+          "p95_ms": 17.80448654999418,
+          "p99_ms": 18.898157980020187
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 128.7438333752675,
+          "p50_ms": 119.2286139994394,
+          "p95_ms": 178.47637690074407,
+          "p99_ms": 193.08839568067924
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb1/Data/Images/Normal/0659.JPG",
+          "mask": null,
+          "score": 15.595699310302734
+        },
+        "tp": {
+          "image": "pcb1/Data/Images/Anomaly/046.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/046.png",
+          "score": 29.801193237304688
+        },
+        "fn": {
+          "image": "pcb1/Data/Images/Anomaly/060.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/060.png",
+          "score": 15.792801856994629
+        },
+        "fp": {
+          "image": "pcb1/Data/Images/Normal/0730.JPG",
+          "mask": null,
+          "score": 20.156150817871094
+        }
+      }
+    },
+    {
+      "class": "pcb1",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.01251220703125,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb1",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 813,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 832512,
+        "candidate_patches": 65536
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.8982,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 15.570911407470703,
+          "p95": 17.463687896728516
+        },
+        "anomaly": {
+          "p50": 18.126548767089844,
+          "p95": 27.2282356262207
+        }
+      },
+      "pixel_auroc": 0.9928093281845478,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 7656
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8401826484018264,
+        "threshold": 15.972013473510742
+      },
+      "normal_calibration": {
+        "threshold": 16.834260940551758,
+        "recall": 0.64,
+        "missed_defect_rate": 0.36,
+        "false_reject_rate": 0.09,
+        "confusion": {
+          "tn": 91,
+          "fp": 9,
+          "fn": 36,
+          "tp": 64
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 15.652678489685059,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.44,
+        "confusion": {
+          "tn": 56,
+          "fp": 44,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 13.467408752441408,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 20.201113128662108,
+        "recall": 0.29,
+        "missed_defect_rate": 0.71,
+        "false_reject_rate": 0.01,
+        "confusion": {
+          "tn": 99,
+          "fp": 1,
+          "fn": 71,
+          "tp": 29
+        }
+      },
+      "fit_seconds": 14.277951647000009,
+      "vram_peak_bytes": 596591616,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 104724153,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 17.82861987510387,
+          "p50_ms": 17.620566999539733,
+          "p95_ms": 18.755713200880564,
+          "p99_ms": 20.402019590856074
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 115.65674996859343,
+          "p50_ms": 117.42064299869526,
+          "p95_ms": 121.78751849878608,
+          "p99_ms": 123.200383379899
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb1/Data/Images/Normal/0615.JPG",
+          "mask": null,
+          "score": 15.525015830993652
+        },
+        "tp": {
+          "image": "pcb1/Data/Images/Anomaly/046.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/046.png",
+          "score": 29.905975341796875
+        },
+        "fn": {
+          "image": "pcb1/Data/Images/Anomaly/060.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/060.png",
+          "score": 15.120217323303223
+        },
+        "fp": {
+          "image": "pcb1/Data/Images/Normal/0920.JPG",
+          "mask": null,
+          "score": 20.9320125579834
+        }
+      }
+    },
+    {
+      "class": "pcb1",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1279296875,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb1",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 813,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 832512,
+        "candidate_patches": 65536
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.9193,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 12.885735988616943,
+          "p95": 15.253776168823242
+        },
+        "anomaly": {
+          "p50": 16.566200256347656,
+          "p95": 26.251377010345458
+        }
+      },
+      "pixel_auroc": 0.9965468219739472,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 7656
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8472906403940886,
+        "threshold": 14.070509910583496
+      },
+      "normal_calibration": {
+        "threshold": 14.54449462890625,
+        "recall": 0.78,
+        "missed_defect_rate": 0.21999999999999997,
+        "false_reject_rate": 0.1,
+        "confusion": {
+          "tn": 90,
+          "fp": 10,
+          "fn": 22,
+          "tp": 78
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 13.24307918548584,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.38,
+        "confusion": {
+          "tn": 62,
+          "fp": 38,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 11.635595703125,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 0.98,
+        "confusion": {
+          "tn": 2,
+          "fp": 98,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 17.453393554687498,
+        "recall": 0.44,
+        "missed_defect_rate": 0.56,
+        "false_reject_rate": 0.03,
+        "confusion": {
+          "tn": 97,
+          "fp": 3,
+          "fn": 56,
+          "tp": 44
+        }
+      },
+      "fit_seconds": 15.140740443999675,
+      "vram_peak_bytes": 596591616,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 151197369,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 25.481946531272115,
+          "p50_ms": 25.431754500459647,
+          "p95_ms": 26.46998824966431,
+          "p99_ms": 26.942472220234777
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 225.7984887501152,
+          "p50_ms": 224.14506149925728,
+          "p95_ms": 258.7131640005282,
+          "p99_ms": 278.0204737198801
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb1/Data/Images/Normal/0016.JPG",
+          "mask": null,
+          "score": 12.82934284210205
+        },
+        "tp": {
+          "image": "pcb1/Data/Images/Anomaly/046.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/046.png",
+          "score": 29.505685806274414
+        },
+        "fn": {
+          "image": "pcb1/Data/Images/Anomaly/015.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/015.png",
+          "score": 12.829524040222168
+        },
+        "fp": {
+          "image": "pcb1/Data/Images/Normal/0306.JPG",
+          "mask": null,
+          "score": 18.90336036682129
+        }
+      }
+    },
+    {
+      "class": "pcb1",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.0031280517578125,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb1",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 813,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 832512,
+        "candidate_patches": 262144
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.9032,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 15.788538932800293,
+          "p95": 16.82991666793823
+        },
+        "anomaly": {
+          "p50": 18.3732271194458,
+          "p95": 27.48836793899536
+        }
+      },
+      "pixel_auroc": 0.9939176703574976,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 7656
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8415841584158416,
+        "threshold": 16.35848617553711
+      },
+      "normal_calibration": {
+        "threshold": 16.73160743713379,
+        "recall": 0.71,
+        "missed_defect_rate": 0.29000000000000004,
+        "false_reject_rate": 0.07,
+        "confusion": {
+          "tn": 93,
+          "fp": 7,
+          "fn": 29,
+          "tp": 71
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 15.831024169921875,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.49,
+        "confusion": {
+          "tn": 51,
+          "fp": 49,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 13.385285949707033,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 20.077928924560545,
+        "recall": 0.29,
+        "missed_defect_rate": 0.71,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 100,
+          "fp": 0,
+          "fn": 71,
+          "tp": 29
+        }
+      },
+      "fit_seconds": 13.661608233000152,
+      "vram_peak_bytes": 1933505536,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 104724153,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 16.258688843890923,
+          "p50_ms": 16.18965850047971,
+          "p95_ms": 17.086053799721412,
+          "p99_ms": 17.133368700287974
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 111.38740593753482,
+          "p50_ms": 110.84834099983709,
+          "p95_ms": 114.28816365014427,
+          "p99_ms": 115.72718557046755
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb1/Data/Images/Normal/0800.JPG",
+          "mask": null,
+          "score": 15.7611722946167
+        },
+        "tp": {
+          "image": "pcb1/Data/Images/Anomaly/046.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/046.png",
+          "score": 30.23758316040039
+        },
+        "fn": {
+          "image": "pcb1/Data/Images/Anomaly/076.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/076.png",
+          "score": 15.326803207397461
+        },
+        "fp": {
+          "image": "pcb1/Data/Images/Normal/0694.JPG",
+          "mask": null,
+          "score": 18.709823608398438
+        }
+      }
+    },
+    {
+      "class": "pcb1",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.031982421875,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb1",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 813,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 832512,
+        "candidate_patches": 262144
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.9416,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 12.738261699676514,
+          "p95": 14.757559251785278
+        },
+        "anomaly": {
+          "p50": 16.772111892700195,
+          "p95": 26.138929939270017
+        }
+      },
+      "pixel_auroc": 0.9961083977853912,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 7656
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8761904761904762,
+        "threshold": 13.446626663208008
+      },
+      "normal_calibration": {
+        "threshold": 13.767385005950928,
+        "recall": 0.87,
+        "missed_defect_rate": 0.13,
+        "false_reject_rate": 0.15,
+        "confusion": {
+          "tn": 85,
+          "fp": 15,
+          "fn": 13,
+          "tp": 87
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 13.221418380737305,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.24,
+        "confusion": {
+          "tn": 76,
+          "fp": 24,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 11.013908004760744,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 16.520862007141112,
+        "recall": 0.52,
+        "missed_defect_rate": 0.48,
+        "false_reject_rate": 0.01,
+        "confusion": {
+          "tn": 99,
+          "fp": 1,
+          "fn": 48,
+          "tp": 52
+        }
+      },
+      "fit_seconds": 16.581357852999645,
+      "vram_peak_bytes": 1933565952,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 151197369,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 24.747924343955674,
+          "p50_ms": 24.624297500849934,
+          "p95_ms": 25.874745600685856,
+          "p99_ms": 26.18757491985889
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 209.20540500014795,
+          "p50_ms": 208.63902000019152,
+          "p95_ms": 220.88238035003087,
+          "p99_ms": 225.41287960913905
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb1/Data/Images/Normal/0952.JPG",
+          "mask": null,
+          "score": 12.6900634765625
+        },
+        "tp": {
+          "image": "pcb1/Data/Images/Anomaly/046.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/046.png",
+          "score": 29.48615074157715
+        },
+        "fn": {
+          "image": "pcb1/Data/Images/Anomaly/076.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/076.png",
+          "score": 12.444947242736816
+        },
+        "fp": {
+          "image": "pcb1/Data/Images/Normal/0694.JPG",
+          "mask": null,
+          "score": 17.602365493774414
+        }
+      }
+    },
+    {
+      "class": "pcb2",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1,
+        "candidate_limit": 8192
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb2",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 810,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 829440,
+        "candidate_patches": 8192
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.8377,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.7968149781227112,
+          "p95": 1.9316834092140196
+        },
+        "anomaly": {
+          "p50": 2.04429292678833,
+          "p95": 2.8565353035926817
+        }
+      },
+      "pixel_auroc": 0.9788936337159606,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 3408
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.7897435897435897,
+        "threshold": 1.866655707359314
+      },
+      "normal_calibration": {
+        "threshold": 1.9299084544181824,
+        "recall": 0.6,
+        "missed_defect_rate": 0.4,
+        "false_reject_rate": 0.05,
+        "confusion": {
+          "tn": 95,
+          "fp": 5,
+          "fn": 40,
+          "tp": 60
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.7481313943862915,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.72,
+        "confusion": {
+          "tn": 28,
+          "fp": 72,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.543926763534546,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.3158901453018186,
+        "recall": 0.3,
+        "missed_defect_rate": 0.7,
+        "false_reject_rate": 0.02,
+        "confusion": {
+          "tn": 98,
+          "fp": 2,
+          "fn": 70,
+          "tp": 30
+        }
+      },
+      "fit_seconds": 9.238501645000724,
+      "vram_peak_bytes": 67268096,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 12436306,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 9.055430687624266,
+          "p50_ms": 8.825026999147667,
+          "p95_ms": 10.553743000218672,
+          "p99_ms": 12.263941560649984
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 21.597093218645114,
+          "p50_ms": 21.523775999412464,
+          "p95_ms": 22.613588799868012,
+          "p99_ms": 22.929791739552456
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb2/Data/Images/Normal/0377.JPG",
+          "mask": null,
+          "score": 1.7906018495559692
+        },
+        "tp": {
+          "image": "pcb2/Data/Images/Anomaly/013.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/013.png",
+          "score": 3.5508193969726562
+        },
+        "fn": {
+          "image": "pcb2/Data/Images/Anomaly/050.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/050.png",
+          "score": 1.7010104656219482
+        },
+        "fp": {
+          "image": "pcb2/Data/Images/Normal/0011.JPG",
+          "mask": null,
+          "score": 2.7222750186920166
+        }
+      }
+    },
+    {
+      "class": "pcb2",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.01251220703125,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb2",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 810,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 829440,
+        "candidate_patches": 65536
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.8629,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.7873181104660034,
+          "p95": 1.9481170535087586
+        },
+        "anomaly": {
+          "p50": 2.0187515020370483,
+          "p95": 2.8664629817008973
+        }
+      },
+      "pixel_auroc": 0.9772291106147923,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 3408
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.7934782608695652,
+        "threshold": 1.8696110248565674
+      },
+      "normal_calibration": {
+        "threshold": 1.9052660465240479,
+        "recall": 0.66,
+        "missed_defect_rate": 0.33999999999999997,
+        "false_reject_rate": 0.07,
+        "confusion": {
+          "tn": 93,
+          "fp": 7,
+          "fn": 34,
+          "tp": 66
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.77686607837677,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.55,
+        "confusion": {
+          "tn": 45,
+          "fp": 55,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.5242128372192383,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.2863192558288574,
+        "recall": 0.3,
+        "missed_defect_rate": 0.7,
+        "false_reject_rate": 0.02,
+        "confusion": {
+          "tn": 98,
+          "fp": 2,
+          "fn": 70,
+          "tp": 30
+        }
+      },
+      "fit_seconds": 8.886975163999523,
+      "vram_peak_bytes": 168704000,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 12436306,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 8.805694812735965,
+          "p50_ms": 8.521836999534571,
+          "p95_ms": 10.53328500011048,
+          "p99_ms": 12.134790279942536
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 21.002835406250142,
+          "p50_ms": 20.940276000146696,
+          "p95_ms": 21.8627072502386,
+          "p99_ms": 22.927013619864738
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb2/Data/Images/Normal/0751.JPG",
+          "mask": null,
+          "score": 1.7791146039962769
+        },
+        "tp": {
+          "image": "pcb2/Data/Images/Anomaly/013.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/013.png",
+          "score": 3.5623626708984375
+        },
+        "fn": {
+          "image": "pcb2/Data/Images/Anomaly/050.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/050.png",
+          "score": 1.7483289241790771
+        },
+        "fp": {
+          "image": "pcb2/Data/Images/Normal/0011.JPG",
+          "mask": null,
+          "score": 2.7563023567199707
+        }
+      }
+    },
+    {
+      "class": "pcb2",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1279296875,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb2",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 810,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 829440,
+        "candidate_patches": 65536
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.9312,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.475024163722992,
+          "p95": 1.7126263201236724
+        },
+        "anomaly": {
+          "p50": 1.8514539003372192,
+          "p95": 2.7927430272102356
+        }
+      },
+      "pixel_auroc": 0.9842118679294567,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 3408
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8855721393034826,
+        "threshold": 1.5641196966171265
+      },
+      "normal_calibration": {
+        "threshold": 1.6971253156661987,
+        "recall": 0.72,
+        "missed_defect_rate": 0.28,
+        "false_reject_rate": 0.06,
+        "confusion": {
+          "tn": 94,
+          "fp": 6,
+          "fn": 28,
+          "tp": 72
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.5045921802520752,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.39,
+        "confusion": {
+          "tn": 61,
+          "fp": 39,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.3577002525329591,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.0365503787994386,
+        "recall": 0.33,
+        "missed_defect_rate": 0.6699999999999999,
+        "false_reject_rate": 0.02,
+        "confusion": {
+          "tn": 98,
+          "fp": 2,
+          "fn": 67,
+          "tp": 33
+        }
+      },
+      "fit_seconds": 9.648719831000562,
+      "vram_peak_bytes": 168764416,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 24054610,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 11.774917906052451,
+          "p50_ms": 11.57844999943336,
+          "p95_ms": 12.395985599232517,
+          "p99_ms": 14.426731240691883
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 46.611101030919144,
+          "p50_ms": 46.77096999967034,
+          "p95_ms": 48.334895849802706,
+          "p99_ms": 48.97519452975757
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb2/Data/Images/Normal/0172.JPG",
+          "mask": null,
+          "score": 1.471962809562683
+        },
+        "tp": {
+          "image": "pcb2/Data/Images/Anomaly/013.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/013.png",
+          "score": 3.459601402282715
+        },
+        "fn": {
+          "image": "pcb2/Data/Images/Anomaly/035.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/035.png",
+          "score": 1.4564380645751953
+        },
+        "fp": {
+          "image": "pcb2/Data/Images/Normal/0011.JPG",
+          "mask": null,
+          "score": 2.690582752227783
+        }
+      }
+    },
+    {
+      "class": "pcb2",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.0031280517578125,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb2",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 810,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 829440,
+        "candidate_patches": 262144
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.8652,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.8071987628936768,
+          "p95": 1.939700311422348
+        },
+        "anomaly": {
+          "p50": 2.0576000213623047,
+          "p95": 2.8755491495132444
+        }
+      },
+      "pixel_auroc": 0.9789137926242341,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 3408
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8235294117647058,
+        "threshold": 1.8780492544174194
+      },
+      "normal_calibration": {
+        "threshold": 1.9244579672813416,
+        "recall": 0.7,
+        "missed_defect_rate": 0.30000000000000004,
+        "false_reject_rate": 0.06,
+        "confusion": {
+          "tn": 94,
+          "fp": 6,
+          "fn": 30,
+          "tp": 70
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.785078763961792,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.7,
+        "confusion": {
+          "tn": 30,
+          "fp": 70,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.5395663738250733,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.3093495607376098,
+        "recall": 0.3,
+        "missed_defect_rate": 0.7,
+        "false_reject_rate": 0.02,
+        "confusion": {
+          "tn": 98,
+          "fp": 2,
+          "fn": 70,
+          "tp": 30
+        }
+      },
+      "fit_seconds": 9.130848083999808,
+      "vram_peak_bytes": 631539712,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 12436306,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 8.909150593922277,
+          "p50_ms": 8.6460549991898,
+          "p95_ms": 10.724715049582299,
+          "p99_ms": 13.260838289934329
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 20.147479093793663,
+          "p50_ms": 20.051794500432152,
+          "p95_ms": 21.12620505013183,
+          "p99_ms": 21.60888058018827
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb2/Data/Images/Normal/0674.JPG",
+          "mask": null,
+          "score": 1.8022910356521606
+        },
+        "tp": {
+          "image": "pcb2/Data/Images/Anomaly/013.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/013.png",
+          "score": 3.557145595550537
+        },
+        "fn": {
+          "image": "pcb2/Data/Images/Anomaly/080.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/080.png",
+          "score": 1.737987756729126
+        },
+        "fp": {
+          "image": "pcb2/Data/Images/Normal/0011.JPG",
+          "mask": null,
+          "score": 2.609550714492798
+        }
+      }
+    },
+    {
+      "class": "pcb2",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.031982421875,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb2",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 810,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 829440,
+        "candidate_patches": 262144
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.9193,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.4747724533081055,
+          "p95": 1.6944813847541809
+        },
+        "anomaly": {
+          "p50": 1.8483797311782837,
+          "p95": 2.7842504143714906
+        }
+      },
+      "pixel_auroc": 0.9845515824995954,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 3408
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8602150537634409,
+        "threshold": 1.5986229181289673
+      },
+      "normal_calibration": {
+        "threshold": 1.6589015126228333,
+        "recall": 0.76,
+        "missed_defect_rate": 0.24,
+        "false_reject_rate": 0.06,
+        "confusion": {
+          "tn": 94,
+          "fp": 6,
+          "fn": 24,
+          "tp": 76
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.4860312938690186,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.4,
+        "confusion": {
+          "tn": 60,
+          "fp": 40,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.3271212100982668,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 1.9906818151473997,
+        "recall": 0.41,
+        "missed_defect_rate": 0.5900000000000001,
+        "false_reject_rate": 0.02,
+        "confusion": {
+          "tn": 98,
+          "fp": 2,
+          "fn": 59,
+          "tp": 41
+        }
+      },
+      "fit_seconds": 12.334450250998998,
+      "vram_peak_bytes": 631600128,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 24054610,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 11.861925062589762,
+          "p50_ms": 11.7827309995846,
+          "p95_ms": 12.39757479970649,
+          "p99_ms": 13.289820280733695
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 49.32493071873978,
+          "p50_ms": 49.07896750046348,
+          "p95_ms": 51.506677200086415,
+          "p99_ms": 52.6476575500601
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb2/Data/Images/Normal/0457.JPG",
+          "mask": null,
+          "score": 1.4736567735671997
+        },
+        "tp": {
+          "image": "pcb2/Data/Images/Anomaly/013.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/013.png",
+          "score": 3.487006187438965
+        },
+        "fn": {
+          "image": "pcb2/Data/Images/Anomaly/051.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/051.png",
+          "score": 1.4565297365188599
+        },
+        "fp": {
+          "image": "pcb2/Data/Images/Normal/0011.JPG",
+          "mask": null,
+          "score": 2.4335641860961914
+        }
+      }
+    },
+    {
+      "class": "pcb2",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1,
+        "candidate_limit": 8192
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb2",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 810,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 829440,
+        "candidate_patches": 8192
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.8253,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 14.750139713287354,
+          "p95": 17.07885456085205
+        },
+        "anomaly": {
+          "p50": 17.45347785949707,
+          "p95": 23.792337131500243
+        }
+      },
+      "pixel_auroc": 0.9756998760752575,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 3408
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.7830188679245284,
+        "threshold": 15.093491554260254
+      },
+      "normal_calibration": {
+        "threshold": 16.384675979614258,
+        "recall": 0.63,
+        "missed_defect_rate": 0.37,
+        "false_reject_rate": 0.17,
+        "confusion": {
+          "tn": 83,
+          "fp": 17,
+          "fn": 37,
+          "tp": 63
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 14.440382957458496,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.67,
+        "confusion": {
+          "tn": 33,
+          "fp": 67,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 13.107740783691407,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 19.661611175537107,
+        "recall": 0.28,
+        "missed_defect_rate": 0.72,
+        "false_reject_rate": 0.02,
+        "confusion": {
+          "tn": 98,
+          "fp": 2,
+          "fn": 72,
+          "tp": 28
+        }
+      },
+      "fit_seconds": 12.99970399599988,
+      "vram_peak_bytes": 241852416,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 104724153,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 16.435950406332722,
+          "p50_ms": 16.34017399919685,
+          "p95_ms": 16.994529400290048,
+          "p99_ms": 17.091895880275843
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 116.67176499992138,
+          "p50_ms": 116.33166199862899,
+          "p95_ms": 121.06395195069126,
+          "p99_ms": 122.2043218001636
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb2/Data/Images/Normal/0631.JPG",
+          "mask": null,
+          "score": 14.594293594360352
+        },
+        "tp": {
+          "image": "pcb2/Data/Images/Anomaly/013.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/013.png",
+          "score": 28.434249877929688
+        },
+        "fn": {
+          "image": "pcb2/Data/Images/Anomaly/022.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/022.png",
+          "score": 13.979913711547852
+        },
+        "fp": {
+          "image": "pcb2/Data/Images/Normal/0024.JPG",
+          "mask": null,
+          "score": 21.725723266601562
+        }
+      }
+    },
+    {
+      "class": "pcb2",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.01251220703125,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb2",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 810,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 829440,
+        "candidate_patches": 65536
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.8419,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 14.709476947784424,
+          "p95": 16.377003955841065
+        },
+        "anomaly": {
+          "p50": 17.33968162536621,
+          "p95": 23.477903175354005
+        }
+      },
+      "pixel_auroc": 0.9747093140218263,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 3408
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8021978021978022,
+        "threshold": 15.79051399230957
+      },
+      "normal_calibration": {
+        "threshold": 16.28873920440674,
+        "recall": 0.63,
+        "missed_defect_rate": 0.37,
+        "false_reject_rate": 0.06,
+        "confusion": {
+          "tn": 94,
+          "fp": 6,
+          "fn": 37,
+          "tp": 63
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 14.325108528137207,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.85,
+        "confusion": {
+          "tn": 15,
+          "fp": 85,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 13.030991363525391,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 19.546487045288085,
+        "recall": 0.28,
+        "missed_defect_rate": 0.72,
+        "false_reject_rate": 0.02,
+        "confusion": {
+          "tn": 98,
+          "fp": 2,
+          "fn": 72,
+          "tp": 28
+        }
+      },
+      "fit_seconds": 13.43513303600048,
+      "vram_peak_bytes": 596591616,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 104724153,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 16.559417750102057,
+          "p50_ms": 16.464090500448947,
+          "p95_ms": 17.07666255069853,
+          "p99_ms": 17.426220870675024
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 108.66387468735184,
+          "p50_ms": 108.38477099969168,
+          "p95_ms": 110.70751389979705,
+          "p99_ms": 113.03465391034479
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb2/Data/Images/Normal/0427.JPG",
+          "mask": null,
+          "score": 14.665550231933594
+        },
+        "tp": {
+          "image": "pcb2/Data/Images/Anomaly/013.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/013.png",
+          "score": 28.23188018798828
+        },
+        "fn": {
+          "image": "pcb2/Data/Images/Anomaly/057.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/057.png",
+          "score": 14.14846134185791
+        },
+        "fp": {
+          "image": "pcb2/Data/Images/Normal/0011.JPG",
+          "mask": null,
+          "score": 21.565242767333984
+        }
+      }
+    },
+    {
+      "class": "pcb2",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1279296875,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb2",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 810,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 829440,
+        "candidate_patches": 65536
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.8936,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 12.573286056518555,
+          "p95": 14.362850427627562
+        },
+        "anomaly": {
+          "p50": 16.070746421813965,
+          "p95": 22.774153900146484
+        }
+      },
+      "pixel_auroc": 0.9823392206315257,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 3408
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8216216216216217,
+        "threshold": 13.98598575592041
+      },
+      "normal_calibration": {
+        "threshold": 14.485488891601562,
+        "recall": 0.68,
+        "missed_defect_rate": 0.31999999999999995,
+        "false_reject_rate": 0.05,
+        "confusion": {
+          "tn": 95,
+          "fp": 5,
+          "fn": 32,
+          "tp": 68
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 12.483230590820312,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.51,
+        "confusion": {
+          "tn": 49,
+          "fp": 51,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 11.58839111328125,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 0.99,
+        "confusion": {
+          "tn": 1,
+          "fp": 99,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 17.382586669921874,
+        "recall": 0.34,
+        "missed_defect_rate": 0.6599999999999999,
+        "false_reject_rate": 0.02,
+        "confusion": {
+          "tn": 98,
+          "fp": 2,
+          "fn": 66,
+          "tp": 34
+        }
+      },
+      "fit_seconds": 13.729295604000072,
+      "vram_peak_bytes": 596591616,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 151197369,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 24.976653218857336,
+          "p50_ms": 24.82080850040802,
+          "p95_ms": 26.031003150183096,
+          "p99_ms": 26.125318499689456
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 202.95732290645674,
+          "p50_ms": 202.53449350002484,
+          "p95_ms": 206.74462160031908,
+          "p99_ms": 212.74023961073908
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb2/Data/Images/Normal/0178.JPG",
+          "mask": null,
+          "score": 12.432154655456543
+        },
+        "tp": {
+          "image": "pcb2/Data/Images/Anomaly/013.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/013.png",
+          "score": 27.836299896240234
+        },
+        "fn": {
+          "image": "pcb2/Data/Images/Anomaly/057.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/057.png",
+          "score": 12.029078483581543
+        },
+        "fp": {
+          "image": "pcb2/Data/Images/Normal/0024.JPG",
+          "mask": null,
+          "score": 21.478893280029297
+        }
+      }
+    },
+    {
+      "class": "pcb2",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.0031280517578125,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb2",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 810,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 829440,
+        "candidate_patches": 262144
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.8543,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 14.93750524520874,
+          "p95": 16.101988410949705
+        },
+        "anomaly": {
+          "p50": 17.208317756652832,
+          "p95": 23.462810039520264
+        }
+      },
+      "pixel_auroc": 0.9705446154628785,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 3408
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.7821229050279329,
+        "threshold": 15.866862297058105
+      },
+      "normal_calibration": {
+        "threshold": 15.95980453491211,
+        "recall": 0.68,
+        "missed_defect_rate": 0.31999999999999995,
+        "false_reject_rate": 0.07,
+        "confusion": {
+          "tn": 93,
+          "fp": 7,
+          "fn": 32,
+          "tp": 68
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 14.768823623657227,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.68,
+        "confusion": {
+          "tn": 32,
+          "fp": 68,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 12.767843627929688,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 19.15176544189453,
+        "recall": 0.28,
+        "missed_defect_rate": 0.72,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 100,
+          "fp": 0,
+          "fn": 72,
+          "tp": 28
+        }
+      },
+      "fit_seconds": 13.183613605999199,
+      "vram_peak_bytes": 1939819520,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 104724153,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 16.200024812519587,
+          "p50_ms": 16.033211500143807,
+          "p95_ms": 16.877183550877817,
+          "p99_ms": 17.015257879011187
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 109.74268943772358,
+          "p50_ms": 109.58350100008829,
+          "p95_ms": 113.07620495053925,
+          "p99_ms": 114.18425450043287
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb2/Data/Images/Normal/0688.JPG",
+          "mask": null,
+          "score": 14.89563274383545
+        },
+        "tp": {
+          "image": "pcb2/Data/Images/Anomaly/013.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/013.png",
+          "score": 28.623823165893555
+        },
+        "fn": {
+          "image": "pcb2/Data/Images/Anomaly/033.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/033.png",
+          "score": 14.20815658569336
+        },
+        "fp": {
+          "image": "pcb2/Data/Images/Normal/0024.JPG",
+          "mask": null,
+          "score": 18.834081649780273
+        }
+      }
+    },
+    {
+      "class": "pcb2",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.031982421875,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb2",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 810,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 829440,
+        "candidate_patches": 262144
+      },
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "image_auroc": 0.9016,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 12.528139591217041,
+          "p95": 14.240063381195068
+        },
+        "anomaly": {
+          "p50": 16.08169460296631,
+          "p95": 22.724604320526122
+        }
+      },
+      "pixel_auroc": 0.9824896896848034,
+      "pixel_counts": {
+        "sampled": 1638400,
+        "positive": 3408
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8097560975609757,
+        "threshold": 13.109785079956055
+      },
+      "normal_calibration": {
+        "threshold": 14.121500968933105,
+        "recall": 0.72,
+        "missed_defect_rate": 0.28,
+        "false_reject_rate": 0.07,
+        "confusion": {
+          "tn": 93,
+          "fp": 7,
+          "fn": 28,
+          "tp": 72
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 12.552166938781738,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.49,
+        "confusion": {
+          "tn": 51,
+          "fp": 49,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 11.297200775146486,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 16.945801162719725,
+        "recall": 0.36,
+        "missed_defect_rate": 0.64,
+        "false_reject_rate": 0.02,
+        "confusion": {
+          "tn": 98,
+          "fp": 2,
+          "fn": 64,
+          "tp": 36
+        }
+      },
+      "fit_seconds": 16.62538614299956,
+      "vram_peak_bytes": 1939879936,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 151197369,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 24.78499949978641,
+          "p50_ms": 24.584699000115506,
+          "p95_ms": 25.810225600162084,
+          "p99_ms": 25.878604329882364
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 216.38940931262596,
+          "p50_ms": 211.76140399984433,
+          "p95_ms": 228.02549965017533,
+          "p99_ms": 250.69010940993397
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb2/Data/Images/Normal/0923.JPG",
+          "mask": null,
+          "score": 12.4265718460083
+        },
+        "tp": {
+          "image": "pcb2/Data/Images/Anomaly/013.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/013.png",
+          "score": 27.58648109436035
+        },
+        "fn": {
+          "image": "pcb2/Data/Images/Anomaly/057.JPG",
+          "mask": "pcb2/Data/Masks/Anomaly/057.png",
+          "score": 12.453585624694824
+        },
+        "fp": {
+          "image": "pcb2/Data/Images/Normal/0024.JPG",
+          "mask": null,
+          "score": 18.83407211303711
+        }
+      }
+    },
+    {
+      "class": "pcb3",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1,
+        "candidate_limit": 8192
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb3",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 814,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 833536,
+        "candidate_patches": 8192
+      },
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "image_auroc": 0.8286138613861386,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.852332353591919,
+          "p95": 2.1094658374786377
+        },
+        "anomaly": {
+          "p50": 2.0533483028411865,
+          "p95": 3.17512241601944
+        }
+      },
+      "pixel_auroc": 0.9815821755237903,
+      "pixel_counts": {
+        "sampled": 1646592,
+        "positive": 4245
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.7657657657657657,
+        "threshold": 1.8888713121414185
+      },
+      "normal_calibration": {
+        "threshold": 2.0726808309555054,
+        "recall": 0.48,
+        "missed_defect_rate": 0.52,
+        "false_reject_rate": 0.09900990099009901,
+        "confusion": {
+          "tn": 91,
+          "fp": 10,
+          "fn": 52,
+          "tp": 48
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.8324612379074097,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.5445544554455446,
+        "confusion": {
+          "tn": 46,
+          "fp": 55,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.6581446647644045,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 101,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.4872169971466063,
+        "recall": 0.23,
+        "missed_defect_rate": 0.77,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 101,
+          "fp": 0,
+          "fn": 77,
+          "tp": 23
+        }
+      },
+      "fit_seconds": 8.874831621998965,
+      "vram_peak_bytes": 67268096,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 12436306,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 9.283439125056248,
+          "p50_ms": 8.991026999865426,
+          "p95_ms": 12.062577200140367,
+          "p99_ms": 12.28603303010459
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 22.815923843552355,
+          "p50_ms": 22.53691549958603,
+          "p95_ms": 26.00228999990577,
+          "p99_ms": 28.196986679995465
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb3/Data/Images/Normal/0423.JPG",
+          "mask": null,
+          "score": 1.8318781852722168
+        },
+        "tp": {
+          "image": "pcb3/Data/Images/Anomaly/053.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/053.png",
+          "score": 3.522508144378662
+        },
+        "fn": {
+          "image": "pcb3/Data/Images/Anomaly/022.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/022.png",
+          "score": 1.7078807353973389
+        },
+        "fp": {
+          "image": "pcb3/Data/Images/Normal/0363.JPG",
+          "mask": null,
+          "score": 2.3364882469177246
+        }
+      }
+    },
+    {
+      "class": "pcb3",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.01251220703125,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb3",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 814,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 833536,
+        "candidate_patches": 65536
+      },
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "image_auroc": 0.8507920792079208,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.8625988960266113,
+          "p95": 2.058283805847168
+        },
+        "anomaly": {
+          "p50": 2.042046070098877,
+          "p95": 3.2124555468559266
+        }
+      },
+      "pixel_auroc": 0.9829519142798918,
+      "pixel_counts": {
+        "sampled": 1646592,
+        "positive": 4245
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.7962085308056872,
+        "threshold": 1.9125691652297974
+      },
+      "normal_calibration": {
+        "threshold": 2.0503510236740112,
+        "recall": 0.48,
+        "missed_defect_rate": 0.52,
+        "false_reject_rate": 0.06930693069306931,
+        "confusion": {
+          "tn": 94,
+          "fp": 7,
+          "fn": 52,
+          "tp": 48
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.845583200454712,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.5841584158415841,
+        "confusion": {
+          "tn": 42,
+          "fp": 59,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.640280818939209,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 101,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.4604212284088134,
+        "recall": 0.23,
+        "missed_defect_rate": 0.77,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 101,
+          "fp": 0,
+          "fn": 77,
+          "tp": 23
+        }
+      },
+      "fit_seconds": 7.678812817999642,
+      "vram_peak_bytes": 168704000,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 12436306,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 8.534298843699162,
+          "p50_ms": 8.235379999860015,
+          "p95_ms": 10.405975949925049,
+          "p99_ms": 12.46789490009178
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 21.224131875158037,
+          "p50_ms": 21.00171500023862,
+          "p95_ms": 22.840529600125592,
+          "p99_ms": 23.512597540193383
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb3/Data/Images/Normal/0684.JPG",
+          "mask": null,
+          "score": 1.8565765619277954
+        },
+        "tp": {
+          "image": "pcb3/Data/Images/Anomaly/053.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/053.png",
+          "score": 3.568337917327881
+        },
+        "fn": {
+          "image": "pcb3/Data/Images/Anomaly/060.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/060.png",
+          "score": 1.8128856420516968
+        },
+        "fp": {
+          "image": "pcb3/Data/Images/Normal/0363.JPG",
+          "mask": null,
+          "score": 2.3004395961761475
+        }
+      }
+    },
+    {
+      "class": "pcb3",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1279296875,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb3",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 814,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 833536,
+        "candidate_patches": 65536
+      },
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "image_auroc": 0.861980198019802,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.5701484680175781,
+          "p95": 1.8914152383804321
+        },
+        "anomaly": {
+          "p50": 1.8346247673034668,
+          "p95": 3.107020890712738
+        }
+      },
+      "pixel_auroc": 0.9856408167798285,
+      "pixel_counts": {
+        "sampled": 1646592,
+        "positive": 4245
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.7963800904977375,
+        "threshold": 1.6178089380264282
+      },
+      "normal_calibration": {
+        "threshold": 1.829099714756012,
+        "recall": 0.51,
+        "missed_defect_rate": 0.49,
+        "false_reject_rate": 0.06930693069306931,
+        "confusion": {
+          "tn": 94,
+          "fp": 7,
+          "fn": 49,
+          "tp": 51
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.5540212392807007,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.594059405940594,
+        "confusion": {
+          "tn": 41,
+          "fp": 60,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.4632797718048096,
+        "recall": 0.99,
+        "missed_defect_rate": 0.010000000000000009,
+        "false_reject_rate": 0.9405940594059405,
+        "confusion": {
+          "tn": 6,
+          "fp": 95,
+          "fn": 1,
+          "tp": 99
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.194919657707214,
+        "recall": 0.26,
+        "missed_defect_rate": 0.74,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 101,
+          "fp": 0,
+          "fn": 74,
+          "tp": 26
+        }
+      },
+      "fit_seconds": 8.751601553,
+      "vram_peak_bytes": 168764416,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 24054610,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 11.184224718704172,
+          "p50_ms": 10.946190000140632,
+          "p95_ms": 12.993913349964714,
+          "p99_ms": 13.866198339419498
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 49.68938259384004,
+          "p50_ms": 49.62849850016937,
+          "p95_ms": 53.71455079966836,
+          "p99_ms": 55.39919814940731
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb3/Data/Images/Normal/0974.JPG",
+          "mask": null,
+          "score": 1.5659958124160767
+        },
+        "tp": {
+          "image": "pcb3/Data/Images/Anomaly/053.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/053.png",
+          "score": 3.4489245414733887
+        },
+        "fn": {
+          "image": "pcb3/Data/Images/Anomaly/022.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/022.png",
+          "score": 1.4629669189453125
+        },
+        "fp": {
+          "image": "pcb3/Data/Images/Normal/0363.JPG",
+          "mask": null,
+          "score": 2.1931140422821045
+        }
+      }
+    },
+    {
+      "class": "pcb3",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.0031280517578125,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb3",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 814,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 833536,
+        "candidate_patches": 262144
+      },
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "image_auroc": 0.8534653465346534,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.8739126920700073,
+          "p95": 2.0606043338775635
+        },
+        "anomaly": {
+          "p50": 2.0588622093200684,
+          "p95": 3.1515665769577024
+        }
+      },
+      "pixel_auroc": 0.9793434843969664,
+      "pixel_counts": {
+        "sampled": 1646592,
+        "positive": 4245
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8141592920353983,
+        "threshold": 1.9028420448303223
+      },
+      "normal_calibration": {
+        "threshold": 2.026443362236023,
+        "recall": 0.52,
+        "missed_defect_rate": 0.48,
+        "false_reject_rate": 0.0891089108910891,
+        "confusion": {
+          "tn": 92,
+          "fp": 9,
+          "fn": 48,
+          "tp": 52
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.859329342842102,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.6336633663366337,
+        "confusion": {
+          "tn": 37,
+          "fp": 64,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.6211546897888185,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 101,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.4317320346832276,
+        "recall": 0.26,
+        "missed_defect_rate": 0.74,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 101,
+          "fp": 0,
+          "fn": 74,
+          "tp": 26
+        }
+      },
+      "fit_seconds": 7.733292573999279,
+      "vram_peak_bytes": 631537664,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 12436306,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 8.309765781177703,
+          "p50_ms": 8.077934000539244,
+          "p95_ms": 9.980786850155708,
+          "p99_ms": 11.49296186018546
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 21.16092678085124,
+          "p50_ms": 21.046471499175823,
+          "p95_ms": 22.923695150711865,
+          "p99_ms": 24.559975879583366
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb3/Data/Images/Normal/0545.JPG",
+          "mask": null,
+          "score": 1.871027946472168
+        },
+        "tp": {
+          "image": "pcb3/Data/Images/Anomaly/053.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/053.png",
+          "score": 3.5317845344543457
+        },
+        "fn": {
+          "image": "pcb3/Data/Images/Anomaly/022.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/022.png",
+          "score": 1.8094440698623657
+        },
+        "fp": {
+          "image": "pcb3/Data/Images/Normal/0363.JPG",
+          "mask": null,
+          "score": 2.1763956546783447
+        }
+      }
+    },
+    {
+      "class": "pcb3",
+      "method": "patchcore",
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.031982421875,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb3",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 814,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 833536,
+        "candidate_patches": 262144
+      },
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "image_auroc": 0.9062376237623763,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 1.554274559020996,
+          "p95": 1.7702447175979614
+        },
+        "anomaly": {
+          "p50": 1.81119042634964,
+          "p95": 3.032203459739685
+        }
+      },
+      "pixel_auroc": 0.986565620876888,
+      "pixel_counts": {
+        "sampled": 1646592,
+        "positive": 4245
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8530805687203792,
+        "threshold": 1.6298675537109375
+      },
+      "normal_calibration": {
+        "threshold": 1.7600266933441162,
+        "recall": 0.6,
+        "missed_defect_rate": 0.4,
+        "false_reject_rate": 0.0594059405940594,
+        "confusion": {
+          "tn": 95,
+          "fp": 6,
+          "fn": 40,
+          "tp": 60
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 1.5720763206481934,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.43564356435643564,
+        "confusion": {
+          "tn": 57,
+          "fp": 44,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 1.408021354675293,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 0.9900990099009901,
+        "confusion": {
+          "tn": 1,
+          "fp": 100,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 2.1120320320129395,
+        "recall": 0.28,
+        "missed_defect_rate": 0.72,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 101,
+          "fp": 0,
+          "fn": 72,
+          "tp": 28
+        }
+      },
+      "fit_seconds": 11.320389440999861,
+      "vram_peak_bytes": 631598080,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 24054610,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 10.911139749964605,
+          "p50_ms": 10.695257499719446,
+          "p95_ms": 11.367334149872477,
+          "p99_ms": 12.920557009383632
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 49.137756343725414,
+          "p50_ms": 49.04529400027968,
+          "p95_ms": 50.875050150170864,
+          "p99_ms": 52.08169004035881
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb3/Data/Images/Normal/0974.JPG",
+          "mask": null,
+          "score": 1.5441852807998657
+        },
+        "tp": {
+          "image": "pcb3/Data/Images/Anomaly/053.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/053.png",
+          "score": 3.442518711090088
+        },
+        "fn": {
+          "image": "pcb3/Data/Images/Anomaly/022.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/022.png",
+          "score": 1.4830509424209595
+        },
+        "fp": {
+          "image": "pcb3/Data/Images/Normal/0804.JPG",
+          "mask": null,
+          "score": 1.8710540533065796
+        }
+      }
+    },
+    {
+      "class": "pcb3",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1,
+        "candidate_limit": 8192
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb3",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 814,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 833536,
+        "candidate_patches": 8192
+      },
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "image_auroc": 0.8713861386138614,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 15.324947357177734,
+          "p95": 17.14311408996582
+        },
+        "anomaly": {
+          "p50": 17.276618003845215,
+          "p95": 25.36812171936035
+        }
+      },
+      "pixel_auroc": 0.9783709745762206,
+      "pixel_counts": {
+        "sampled": 1646592,
+        "positive": 4245
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.7897435897435897,
+        "threshold": 16.08467674255371
+      },
+      "normal_calibration": {
+        "threshold": 17.05479621887207,
+        "recall": 0.53,
+        "missed_defect_rate": 0.47,
+        "false_reject_rate": 0.0594059405940594,
+        "confusion": {
+          "tn": 95,
+          "fp": 6,
+          "fn": 47,
+          "tp": 53
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 15.225975036621094,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.5247524752475248,
+        "confusion": {
+          "tn": 48,
+          "fp": 53,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 13.643836975097656,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 101,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 20.465755462646484,
+        "recall": 0.26,
+        "missed_defect_rate": 0.74,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 101,
+          "fp": 0,
+          "fn": 74,
+          "tp": 26
+        }
+      },
+      "fit_seconds": 11.777562377999857,
+      "vram_peak_bytes": 241852416,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 104724153,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 15.915092125112551,
+          "p50_ms": 15.83605850009917,
+          "p95_ms": 16.487300049357145,
+          "p99_ms": 16.694287530244765
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 116.25969312495954,
+          "p50_ms": 116.02634999962902,
+          "p95_ms": 119.62884290023794,
+          "p99_ms": 120.3597359192463
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb3/Data/Images/Normal/0972.JPG",
+          "mask": null,
+          "score": 15.224115371704102
+        },
+        "tp": {
+          "image": "pcb3/Data/Images/Anomaly/001.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/001.png",
+          "score": 28.227983474731445
+        },
+        "fn": {
+          "image": "pcb3/Data/Images/Anomaly/068.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/068.png",
+          "score": 14.500934600830078
+        },
+        "fp": {
+          "image": "pcb3/Data/Images/Normal/0958.JPG",
+          "mask": null,
+          "score": 17.784273147583008
+        }
+      }
+    },
+    {
+      "class": "pcb3",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.01251220703125,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb3",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 814,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 833536,
+        "candidate_patches": 65536
+      },
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "image_auroc": 0.9052475247524753,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 15.416975021362305,
+          "p95": 16.49591636657715
+        },
+        "anomaly": {
+          "p50": 17.45905113220215,
+          "p95": 25.388668346405026
+        }
+      },
+      "pixel_auroc": 0.9792065462942303,
+      "pixel_counts": {
+        "sampled": 1646592,
+        "positive": 4245
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.822429906542056,
+        "threshold": 15.770285606384277
+      },
+      "normal_calibration": {
+        "threshold": 16.838029861450195,
+        "recall": 0.62,
+        "missed_defect_rate": 0.38,
+        "false_reject_rate": 0.019801980198019802,
+        "confusion": {
+          "tn": 99,
+          "fp": 2,
+          "fn": 38,
+          "tp": 62
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 15.459688186645508,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.48514851485148514,
+        "confusion": {
+          "tn": 52,
+          "fp": 49,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 13.470423889160157,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 101,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 20.205635833740235,
+        "recall": 0.27,
+        "missed_defect_rate": 0.73,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 101,
+          "fp": 0,
+          "fn": 73,
+          "tp": 27
+        }
+      },
+      "fit_seconds": 12.379888323999694,
+      "vram_peak_bytes": 596591616,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 104724153,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 16.259575874926213,
+          "p50_ms": 16.11316100024851,
+          "p95_ms": 16.89173645017945,
+          "p99_ms": 17.218860600369226
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 115.78630440635607,
+          "p50_ms": 115.23877550007455,
+          "p95_ms": 119.15665399947102,
+          "p99_ms": 129.85127183013904
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb3/Data/Images/Normal/0735.JPG",
+          "mask": null,
+          "score": 15.416934967041016
+        },
+        "tp": {
+          "image": "pcb3/Data/Images/Anomaly/001.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/001.png",
+          "score": 29.251985549926758
+        },
+        "fn": {
+          "image": "pcb3/Data/Images/Anomaly/060.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/060.png",
+          "score": 15.129212379455566
+        },
+        "fp": {
+          "image": "pcb3/Data/Images/Normal/0363.JPG",
+          "mask": null,
+          "score": 17.465389251708984
+        }
+      }
+    },
+    {
+      "class": "pcb3",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.1279296875,
+        "candidate_limit": 65536
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb3",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 814,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 833536,
+        "candidate_patches": 65536
+      },
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "image_auroc": 0.9154455445544555,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 13.186380386352539,
+          "p95": 15.046956062316895
+        },
+        "anomaly": {
+          "p50": 16.04443883895874,
+          "p95": 24.64313173294067
+        }
+      },
+      "pixel_auroc": 0.9847260546907732,
+      "pixel_counts": {
+        "sampled": 1646592,
+        "positive": 4245
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8317757009345794,
+        "threshold": 13.795096397399902
+      },
+      "normal_calibration": {
+        "threshold": 14.864748001098633,
+        "recall": 0.71,
+        "missed_defect_rate": 0.29000000000000004,
+        "false_reject_rate": 0.06930693069306931,
+        "confusion": {
+          "tn": 94,
+          "fp": 7,
+          "fn": 29,
+          "tp": 71
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 13.489506721496582,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.40594059405940597,
+        "confusion": {
+          "tn": 60,
+          "fp": 41,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 11.891798400878907,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 101,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 17.837697601318357,
+        "recall": 0.3,
+        "missed_defect_rate": 0.7,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 101,
+          "fp": 0,
+          "fn": 70,
+          "tp": 30
+        }
+      },
+      "fit_seconds": 13.424559045999558,
+      "vram_peak_bytes": 596591616,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 151197369,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 25.129275281074115,
+          "p50_ms": 24.998768500154256,
+          "p95_ms": 26.232201699804136,
+          "p99_ms": 26.36126028977742
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 216.2477114375747,
+          "p50_ms": 215.1150689996939,
+          "p95_ms": 226.1341161497512,
+          "p99_ms": 230.94403776975014
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb3/Data/Images/Normal/0423.JPG",
+          "mask": null,
+          "score": 13.159562110900879
+        },
+        "tp": {
+          "image": "pcb3/Data/Images/Anomaly/001.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/001.png",
+          "score": 28.227954864501953
+        },
+        "fn": {
+          "image": "pcb3/Data/Images/Anomaly/021.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/021.png",
+          "score": 12.95263957977295
+        },
+        "fp": {
+          "image": "pcb3/Data/Images/Normal/0363.JPG",
+          "mask": null,
+          "score": 16.329097747802734
+        }
+      }
+    },
+    {
+      "class": "pcb3",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.0031280517578125,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb3",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 814,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 833536,
+        "candidate_patches": 262144
+      },
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "image_auroc": 0.8955445544554456,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 15.677482604980469,
+          "p95": 16.579910278320312
+        },
+        "anomaly": {
+          "p50": 17.41901969909668,
+          "p95": 25.250765609741208
+        }
+      },
+      "pixel_auroc": 0.970345484197443,
+      "pixel_counts": {
+        "sampled": 1646592,
+        "positive": 4245
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8148148148148148,
+        "threshold": 16.31476402282715
+      },
+      "normal_calibration": {
+        "threshold": 16.683401107788086,
+        "recall": 0.62,
+        "missed_defect_rate": 0.38,
+        "false_reject_rate": 0.0297029702970297,
+        "confusion": {
+          "tn": 98,
+          "fp": 3,
+          "fn": 38,
+          "tp": 62
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 15.645369529724121,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.5247524752475248,
+        "confusion": {
+          "tn": 48,
+          "fp": 53,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 13.34672088623047,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 101,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 20.020081329345704,
+        "recall": 0.27,
+        "missed_defect_rate": 0.73,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 101,
+          "fp": 0,
+          "fn": 73,
+          "tp": 27
+        }
+      },
+      "fit_seconds": 12.689820199000678,
+      "vram_peak_bytes": 1939802112,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 104724153,
+      "coreset_patches": 820,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 16.244398687376815,
+          "p50_ms": 16.09724049922079,
+          "p95_ms": 16.753270550816524,
+          "p99_ms": 16.90851826027938
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 109.7666810624105,
+          "p50_ms": 108.6877554998864,
+          "p95_ms": 114.6732123496804,
+          "p99_ms": 116.18529147044683
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb3/Data/Images/Normal/0320.JPG",
+          "mask": null,
+          "score": 15.659773826599121
+        },
+        "tp": {
+          "image": "pcb3/Data/Images/Anomaly/001.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/001.png",
+          "score": 28.9384765625
+        },
+        "fn": {
+          "image": "pcb3/Data/Images/Anomaly/097.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/097.png",
+          "score": 15.15478801727295
+        },
+        "fp": {
+          "image": "pcb3/Data/Images/Normal/0363.JPG",
+          "mask": null,
+          "score": 17.465389251708984
+        }
+      }
+    },
+    {
+      "class": "pcb3",
+      "method": "patchcore",
+      "backbone": "wide_resnet50_2",
+      "weights": "IMAGENET1K_V2",
+      "method_settings": {
+        "k": 1,
+        "coreset_ratio": 0.031982421875,
+        "candidate_limit": 262144
+      },
+      "train": {
+        "dataset": "VisA",
+        "class": "pcb3",
+        "split": "split_csv/1cls.csv",
+        "fit_normal": 814,
+        "calibration_normal": 91,
+        "limit": null,
+        "seed": 42,
+        "fit_patches": 833536,
+        "candidate_patches": 262144
+      },
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "image_auroc": 0.9354455445544555,
+      "test_image_score_quantiles": {
+        "normal": {
+          "p50": 13.101972579956055,
+          "p95": 14.562835693359375
+        },
+        "anomaly": {
+          "p50": 15.79744815826416,
+          "p95": 24.448981857299803
+        }
+      },
+      "pixel_auroc": 0.9840063528751486,
+      "pixel_counts": {
+        "sampled": 1646592,
+        "positive": 4245
+      },
+      "f1_max_selected_on_test": {
+        "f1": 0.8823529411764706,
+        "threshold": 14.043519973754883
+      },
+      "normal_calibration": {
+        "threshold": 14.735636234283447,
+        "recall": 0.72,
+        "missed_defect_rate": 0.28,
+        "false_reject_rate": 0.0297029702970297,
+        "confusion": {
+          "tn": 98,
+          "fp": 3,
+          "fn": 28,
+          "tp": 72
+        }
+      },
+      "recall_95_selected_on_test": {
+        "threshold": 13.391358375549316,
+        "recall": 0.95,
+        "missed_defect_rate": 0.050000000000000044,
+        "false_reject_rate": 0.3564356435643564,
+        "confusion": {
+          "tn": 65,
+          "fp": 36,
+          "fn": 5,
+          "tp": 95
+        }
+      },
+      "recipe_image_review_or_fail": {
+        "threshold": 11.78850898742676,
+        "recall": 1.0,
+        "missed_defect_rate": 0.0,
+        "false_reject_rate": 1.0,
+        "confusion": {
+          "tn": 0,
+          "fp": 101,
+          "fn": 0,
+          "tp": 100
+        }
+      },
+      "recipe_image_fail": {
+        "threshold": 17.682763481140135,
+        "recall": 0.32,
+        "missed_defect_rate": 0.6799999999999999,
+        "false_reject_rate": 0.0,
+        "confusion": {
+          "tn": 101,
+          "fp": 0,
+          "fn": 68,
+          "tp": 32
+        }
+      },
+      "fit_seconds": 16.20448345099976,
+      "vram_peak_bytes": 1939862528,
+      "process_rss_high_water_bytes": 1831915520,
+      "artifact_size_bytes": 151197369,
+      "coreset_patches": 8384,
+      "latency_batch_1": {
+        "cuda": {
+          "sample_count": 32,
+          "mean_ms": 25.085563843504133,
+          "p50_ms": 25.070085499464767,
+          "p95_ms": 25.890084349703102,
+          "p99_ms": 26.37393489905662
+        },
+        "cpu": {
+          "sample_count": 32,
+          "mean_ms": 214.19270778159216,
+          "p50_ms": 213.90765400064993,
+          "p95_ms": 218.73308709964476,
+          "p99_ms": 219.92207085977498
+        }
+      },
+      "examples": {
+        "tn": {
+          "image": "pcb3/Data/Images/Normal/0972.JPG",
+          "mask": null,
+          "score": 13.065658569335938
+        },
+        "tp": {
+          "image": "pcb3/Data/Images/Anomaly/001.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/001.png",
+          "score": 27.64019203186035
+        },
+        "fn": {
+          "image": "pcb3/Data/Images/Anomaly/022.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/022.png",
+          "score": 12.508980751037598
+        },
+        "fp": {
+          "image": "pcb3/Data/Images/Normal/0363.JPG",
+          "mask": null,
+          "score": 15.727359771728516
+        }
+      }
+    }
+  ],
+  "selected_artifacts": {},
+  "skipped": [],
+  "ablation_settings": [
+    {
+      "candidate_limit": 8192,
+      "target_bank_patches": 820
+    },
+    {
+      "candidate_limit": 65536,
+      "target_bank_patches": 820
+    },
+    {
+      "candidate_limit": 65536,
+      "target_bank_patches": 8384
+    },
+    {
+      "candidate_limit": 262144,
+      "target_bank_patches": 820
+    },
+    {
+      "candidate_limit": 262144,
+      "target_bank_patches": 8384
+    }
+  ],
+  "elapsed_seconds": 660.4080392780015
+}

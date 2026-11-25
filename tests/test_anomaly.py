@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import csv
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from pathlib import Path
 
 import cv2
@@ -73,6 +73,29 @@ def test_synthetic_localization_and_batch(
     assert 36 <= y < 61 and 40 <= x < 74, (y, x)
     assert fitted_model.predict(blob)[0] == pytest.approx(blob_score, rel=1e-5)
     assert fitted_model.predict_batch([]) == []
+
+
+def test_patchcore_reservoir_matches_global_priority_sample(monkeypatch: pytest.MonkeyPatch) -> None:
+    backbone = FeatureBackbone(weights=None, device="cpu")
+
+    def features(images: Sequence[np.ndarray], _image_size: int) -> torch.Tensor:
+        starts = torch.tensor([int(image[0, 0, 0]) for image in images])
+        ids = starts[:, None] + torch.arange(4)
+        return ids.reshape(-1, 1, 2, 2).expand(-1, backbone.channels, -1, -1).float()
+
+    monkeypatch.setattr(backbone, "forward", features)
+    model = PatchCore(backbone, image_size=16, candidate_limit=7, batch_size=2, coreset_ratio=1)
+    images = [np.full((16, 16, 3), i * 4, np.uint8) for i in range(5)]
+    model.fit(iter(images))
+
+    generator = torch.Generator().manual_seed(model.seed)
+    priorities = torch.cat(
+        [torch.rand(count, generator=generator, dtype=torch.float64) for count in (8, 8, 4)]
+    )
+    assert model.memory_bank is not None
+    selected_ids = model.memory_bank[:, 0].sort().values
+    expected_ids = priorities.topk(model.candidate_limit).indices.sort().values
+    torch.testing.assert_close(selected_ids, expected_ids.float())
 
 
 def test_calibration_and_ties() -> None:
