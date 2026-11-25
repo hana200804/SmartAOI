@@ -1,13 +1,14 @@
 """Application settings and station shift selection."""
 
 import os
-from datetime import datetime, time
+from datetime import datetime, time, timedelta
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import yaml
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 _DEFAULT_PATH = Path(__file__).resolve().parents[1] / "configs" / "app.yaml"
 
@@ -62,12 +63,22 @@ class AppConfig(BaseModel):
     images: ImageRetention = Field(default_factory=ImageRetention)
     language: Literal["vi", "en"] = "vi"
     theme: Literal["dark", "light"] = "dark"
+    timezone: str = "Asia/Ho_Chi_Minh"
     line_name: str = "LINE-SIM-01"
     station_name: str = "AOI-01"
     shifts: list[Shift] = Field(default_factory=_default_shifts, min_length=1)
     active_recipe: str = "deeppcb_demo"
     camera: CameraConfig = Field(default_factory=CameraConfig)
     plc: PlcConfig = Field(default_factory=PlcConfig)
+
+    @field_validator("timezone")
+    @classmethod
+    def _validate_timezone(cls, value: str) -> str:
+        try:
+            ZoneInfo(value)
+        except (ValueError, ZoneInfoNotFoundError):
+            raise ValueError("Use a valid IANA time zone") from None
+        return value
 
     @model_validator(mode="after")
     def _check_shifts(self) -> "AppConfig":
@@ -85,18 +96,34 @@ class AppConfig(BaseModel):
         return self
 
     def shift_for(self, when: datetime) -> str:
-        return shift_for(when, self.shifts)
+        """Return the factory shift for an instant, accepting host-local naive times."""
+        return self.shift_period(when)[1]
+
+    @property
+    def factory_zone(self) -> ZoneInfo:
+        return ZoneInfo(self.timezone)
+
+    def shift_period(self, when: datetime) -> tuple[datetime, str]:
+        """Return the configured local start and code of the shift covering an instant."""
+        local = when.astimezone(self.factory_zone)
+        shift = _shift_at(local.time(), self.shifts)
+        day = local.date() - timedelta(days=int(local.time() < shift.start))
+        return datetime.combine(day, shift.start, self.factory_zone), shift.code
 
 
 def shift_for(when: datetime, shifts: list[Shift] | None = None) -> str:
     """Choose a shift from the wall time represented by the supplied datetime."""
     schedule = _default_shifts() if shifts is None else shifts
-    current = when.time()
-    return max(
+    return _shift_at(when.time(), schedule).code
+
+
+def _shift_at(current: time, schedule: list[Shift]) -> Shift:
+    selected = max(
         (shift for shift in schedule if shift.start <= current),
         key=lambda shift: shift.start,
-        default=max(schedule, key=lambda shift: shift.start),
-    ).code
+        default=None,
+    )
+    return selected if selected is not None else max(schedule, key=lambda shift: shift.start)
 
 
 def load_config(path: Path | None = None) -> AppConfig:

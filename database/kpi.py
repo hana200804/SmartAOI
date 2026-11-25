@@ -1,11 +1,12 @@
 """Reporting aggregates over the history filters."""
 
+from collections import Counter, defaultdict
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime, timedelta
 from math import ceil, floor
 from typing import Literal
 
-from sqlalchemy import Date, String, Time, case, cast, func, select
+from sqlalchemy import case, func, select
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -27,7 +28,7 @@ class KpiSummary:
     review_rate: float
     mean_total_ms: float
     p95_total_ms: float
-    throughput: float
+    throughput: float | None
     fpy: float | None
 
 
@@ -39,12 +40,13 @@ def _verdict_counts() -> tuple[ColumnElement[int], ColumnElement[int], ColumnEle
     )
 
 
+_MIN_THROUGHPUT_SPAN = timedelta(minutes=10)
+
+
 class KpiCalculator:
     def __init__(self, db: Database, *, config: AppConfig | None = None) -> None:
         self.db = db
-        self._shifts = sorted(
-            (AppConfig() if config is None else config).shifts, key=lambda shift: shift.start
-        )
+        self._config = AppConfig() if config is None else config
 
     def summary(self, filters: HistoryFilter = ALL_HISTORY) -> KpiSummary:
         conditions = history_conditions(filters)
@@ -82,7 +84,7 @@ class KpiCalculator:
                 summary
             ).one()
             if not total:
-                return KpiSummary(0, 0, 0, 0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, None)
+                return KpiSummary(0, 0, 0, 0, 0.0, 0.0, 0.0, 0.0, 0.0, None, None)
             serial_count, first_passes = session.execute(fpy_counts).one()
             p95 = 0.0
             if measured:
@@ -97,7 +99,7 @@ class KpiCalculator:
                 ).all()
                 p95 = values[0] + (values[-1] - values[0]) * (index - lower)
 
-        hours = (as_utc(filters.end or last) - as_utc(filters.start or first)).total_seconds() / 3600
+        span = as_utc(filters.end or last) - as_utc(filters.start or first)
         return KpiSummary(
             total=total,
             pass_count=passed,
@@ -108,7 +110,7 @@ class KpiCalculator:
             review_rate=reviewed / total,
             mean_total_ms=mean if mean is not None else 0.0,
             p95_total_ms=p95,
-            throughput=total / hours if hours > 0 else 0.0,
+            throughput=total * 3600 / span.total_seconds() if span >= _MIN_THROUGHPUT_SPAN else None,
             fpy=first_passes / serial_count if serial_count else None,
         )
 
@@ -136,62 +138,32 @@ class KpiCalculator:
     def trend(
         self, filters: HistoryFilter = ALL_HISTORY, bucket: Literal["hour", "day", "shift"] = "hour"
     ) -> list[tuple[datetime, int, int, int, int]]:
-        conditions = history_conditions(filters)
-        counts = (func.count(Inspection.id), *_verdict_counts())
-        sqlite = self.db.engine.dialect.name == "sqlite"
-        timestamp = (
-            cast(Inspection.started_at, String) if sqlite else func.timezone("UTC", Inspection.started_at)
-        )
-        if bucket in ("hour", "day"):
-            if sqlite:
-                period = func.substr(timestamp, 1, 13 if bucket == "hour" else 10)
-            else:
-                period = func.date_trunc(bucket, timestamp)
-            statement = select(period, *counts).where(*conditions).group_by(period).order_by(period)
-            with self.db.session() as session:
-                return [
-                    (
-                        as_utc(datetime.fromisoformat(start) if isinstance(start, str) else start),
-                        total,
-                        passed,
-                        failed,
-                        reviewed,
-                    )
-                    for start, total, passed, failed, reviewed in session.execute(statement)
-                ]
-        if bucket != "shift":
+        """Count verdicts by local hour, calendar day, or configured shift start."""
+        if bucket not in ("hour", "day", "shift"):
             raise ValueError(f"Unsupported trend bucket: {bucket!r}")
 
-        if sqlite:
-            wall_date = func.substr(timestamp, 1, 10)
-            previous_date = func.date(wall_date, "-1 day")
-            wall_time = func.substr(timestamp, 12, 15)
-            starts = [shift.start.isoformat(timespec="microseconds") for shift in self._shifts]
-        else:
-            wall_date = cast(timestamp, Date)
-            previous_date = wall_date - 1
-            wall_time = cast(timestamp, Time)
-            starts = [shift.start for shift in self._shifts]
-        period_date = case((wall_time < starts[0], previous_date), else_=wall_date)
-        shift_index = case(
-            *((wall_time >= starts[index], index) for index in reversed(range(len(starts)))),
-            else_=len(starts) - 1,
-        )
-        statement = (
-            select(period_date, shift_index, *counts).where(*conditions).group_by(period_date, shift_index)
-        )
+        zone = self._config.factory_zone
+        statement = select(Inspection.started_at, Inspection.verdict).where(*history_conditions(filters))
+        counts: dict[datetime, Counter[Verdict]] = defaultdict(Counter)
         with self.db.session() as session:
-            return sorted(
-                (
-                    datetime.combine(
-                        date.fromisoformat(day) if isinstance(day, str) else day,
-                        self._shifts[index].start,
-                        UTC,
-                    ),
-                    total,
-                    passed,
-                    failed,
-                    reviewed,
-                )
-                for day, index, total, passed, failed, reviewed in session.execute(statement)
+            for timestamp, verdict in session.execute(statement.execution_options(yield_per=1000)):
+                local = as_utc(timestamp).astimezone(zone)
+                if bucket == "hour":
+                    start = local.replace(minute=0, second=0, microsecond=0)
+                elif bucket == "day":
+                    start = local.replace(hour=0, minute=0, second=0, microsecond=0, fold=0)
+                else:
+                    start, _ = self._config.shift_period(local)
+                # Distinguish the two occurrences of an hour when clocks turn back.
+                counts[start.astimezone(UTC)][verdict] += 1
+
+        return [
+            (
+                start.astimezone(zone),
+                values.total(),
+                values[Verdict.PASS],
+                values[Verdict.FAIL],
+                values[Verdict.REVIEW],
             )
+            for start, values in sorted(counts.items())
+        ]

@@ -21,7 +21,7 @@ from core.config import PlcConfig
 from core.errors import ErrorCode
 from core.models import InspectionResult, Verdict
 from industrial.plc.client import PlcClient
-from industrial.plc.register_map import REGISTER_COUNT, PlcAlarm, Reg, ResultCode, StatusBits, join_u32
+from industrial.plc.register_map import REGISTER_COUNT, PlcAlarm, Reg, ResultCode, StatusBits
 from industrial.plc.station import StationEvent
 
 register(
@@ -316,21 +316,20 @@ class PlcPage(BasePage):
         self._registers = registers
         self.register_status.setText(tr("ops.error", detail=str(error)) if error else "")
         self._draw_registers()
-        if registers is not None and registers[Reg.PLC_RESULT_ACK] and self._parts:
-            part_id = join_u32(registers[Reg.PART_ID_LO], registers[Reg.PART_ID_HI])
-            if part_id in self._parts:
-                timestamp, _, verdict = self._parts[part_id]
-                self._parts[part_id] = timestamp, "plc.ack", verdict
-                self._draw_timeline()
 
     @Slot(object, object)
     def _on_station_event(self, runner: object, event: StationEvent) -> None:
         if self.bridge.runner is not runner or event["part_id"] is None:
             return
         part = event["part_id"]
-        stage = {"BUSY": "plc.trigger", "READY": "plc.published"}.get(event["state"])
-        if event["code"] == ErrorCode.DUPLICATE_TRIGGER:
+        if event.get("kind") == "result_acknowledged":
+            stage = "plc.ack"
+        elif event["code"] == ErrorCode.DUPLICATE_TRIGGER:
             stage = "plc.duplicate"
+        elif event["code"] == ErrorCode.NONE:
+            stage = {"BUSY": "plc.trigger", "READY": "plc.published"}.get(event["state"])
+        else:
+            stage = None
         if stage is not None:
             self._record_part(part, event["timestamp"], stage)
 

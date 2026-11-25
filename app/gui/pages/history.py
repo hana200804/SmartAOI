@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import tzinfo
 from functools import partial
 from pathlib import Path
 
@@ -81,9 +82,9 @@ _PAGE_SIZE = 100
 _HEADERS = ("data.time", "data.serial", "data.verdict", "data.defects", "data.duration", "data.mode")
 
 
-def _cells(row: InspectionRow) -> tuple[str, str, Verdict, int, str, str]:
+def _cells(row: InspectionRow, zone: tzinfo) -> tuple[str, str, Verdict, int, str, str]:
     return (
-        local_time(row.started_at),
+        local_time(row.started_at, zone),
         row.serial_number or "—",
         row.verdict,
         row.defect_count,
@@ -238,7 +239,7 @@ class HistoryPage(BasePage):
         selected = self.selected.inspection_id if self.selected else None
         index = next((i for i, row in enumerate(self.rows) if row.inspection_id == selected), 0)
         with QSignalBlocker(self.table.selectionModel()):
-            self.table.set_rows(_cells(row) for row in self.rows)
+            self.table.set_rows(_cells(row, self.filters.zone) for row in self.rows)
             if self.rows:
                 self.table.selectRow(index)
         if choose:
@@ -327,7 +328,7 @@ class HistoryPage(BasePage):
         if row.verdict == Verdict.REVIEW:
             items.extend(("", tr("history.reviews")))
             items.extend(
-                f"{local_time(review.ts)} · {review.operator} · "
+                f"{local_time(review.ts, self.filters.zone)} · {review.operator} · "
                 f"{tr(f'verdict.{review.final_verdict.value}')} · {review.comment}"
                 for review in self.reviews
             )
@@ -347,7 +348,7 @@ class HistoryPage(BasePage):
         dialog.resize(760, 350)
         layout = QVBoxLayout(dialog)
         table = DataTable(_HEADERS, stretch=1)
-        table.set_rows(_cells(row) for row in rows)
+        table.set_rows(_cells(row, self.filters.zone) for row in rows)
         layout.addWidget(table)
         button = QPushButton(tr("history.trace_open"), enabled=bool(rows))
         layout.addWidget(button)

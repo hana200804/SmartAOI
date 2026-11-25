@@ -208,7 +208,7 @@ class LogsPage(BasePage):
             self.events = rows
         self.events_table.set_rows(
             (
-                local_time(row.ts),
+                local_time(row.ts, self.ctx.config.factory_zone),
                 tr(f"logs.level_{row.level}")
                 if row.level
                 in {
@@ -234,7 +234,7 @@ class LogsPage(BasePage):
         self.audits = rows
         self.audit_table.set_rows(
             (
-                local_time(row.ts),
+                local_time(row.ts, self.ctx.config.factory_zone),
                 row.actor,
                 tr(f"logs.action_{row.action}") if row.action in {"review", "save", "delete"} else row.action,
                 tr(f"logs.entity_{row.entity}")
