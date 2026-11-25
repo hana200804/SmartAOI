@@ -56,6 +56,7 @@ PLC TRIGGER(part_id) ─► StationController ─► chống trùng(part_id) ─
 | Điều kiện | Kết quả |
 |-----------|---------|
 | Có inspector `ok=False` (lỗi camera/model/căn chỉnh/IO) | `rules.on_system_error` (mặc định REVIEW, không bao giờ PASS) |
+| Điểm số không hợp lệ: anomaly score hoặc confidence là NaN/±inf, confidence ngoài [0,1], anomaly score < 0 (`INVALID_SCORE`) | `rules.on_system_error` — phát hiện khi review: trước đó NaN lọt thành PASS |
 | Thiếu inspector bắt buộc | `rules.on_missing_inspector` |
 | Lỗi thuộc loại nghiêm trọng hoặc nằm trong ROI nghiêm trọng, conf ≥ `fail_confidence` | FAIL |
 | Một lỗi có diện tích > `max_defect_area_px` | FAIL |

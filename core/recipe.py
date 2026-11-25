@@ -24,6 +24,10 @@ class ROI(BaseModel):
     diff_threshold: int = Field(40, ge=1, le=255, description="abs-diff gray level threshold")
     ssim_threshold: float = Field(0.80, ge=0, le=1, description="ROI SSIM below this => finding")
     min_defect_area_px: int = Field(20, ge=1)
+    # Tolerance band for residual misregistration: a pixel is a defect only if the test image is
+    # brighter than max_filter(golden, k) or darker than min_filter(golden, k), k = 2*tol+1.
+    # 0 = strict pixel-wise comparison.
+    edge_tolerance_px: int = Field(2, ge=0, le=10)
     critical: bool = False  # any finding in a critical ROI => FAIL
     enabled: bool = True
 

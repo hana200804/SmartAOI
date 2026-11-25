@@ -66,7 +66,7 @@ biến các `InspectorOutput` thành `PASS/FAIL/REVIEW` theo `Recipe.rules` → 
 
 | Mảng | Đường dẫn | Người sở hữu |
 |------|-----------|--------------|
-| Hợp đồng, pipeline, tích hợp | `core/models.py`, `core/errors.py`, `core/interfaces.py`, `core/recipe.py`, `core/inspection_pipeline.py`, `app/cli.py`, `tests/conftest.py` | coordinator (Claude) |
+| Hợp đồng, pipeline, tích hợp | `core/models.py`, `core/errors.py`, `core/interfaces.py`, `core/recipe.py`, `core/inspection_pipeline.py`, `app/services/inspection_service.py`, `app/services/inspector_factory.py`, `app/cli.py`, `tests/conftest.py`, `tests/test_pipeline.py` | coordinator (Claude) |
 | Golden sample / CV truyền thống | `vision/preprocessing/`, `vision/alignment/`, `vision/golden/`, `evaluation/golden_*`, `tests/test_golden*`, `tests/test_alignment*`, `tests/test_preprocessing*` | Codex W1 |
 | Decision, recipe, database, báo cáo | `core/decision_engine.py`, `core/recipe_manager.py`, `core/config.py`, `configs/app.yaml`, `database/`, `configs/recipes/`, `tests/test_config*`, `tests/test_decision*`, `tests/test_recipe*`, `tests/test_database*` | Codex W2 |
 | Camera, PLC, simulator | `industrial/` (trừ file bị khóa), `tests/test_camera*`, `tests/test_plc*`, `tests/test_station*` | Codex W3 |
