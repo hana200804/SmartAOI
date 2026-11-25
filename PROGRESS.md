@@ -1,50 +1,82 @@
 # PROGRESS — Tiến độ
 
-Ký hiệu: ✅ xong & đã kiểm chứng · 🟡 đang làm · ⬜ chưa bắt đầu · ❌ bị chặn (ghi lý do)
+Ký hiệu: ✅ xong & đã kiểm chứng · 🟡 làm một phần · ⬜ chưa làm · ❌ bị chặn (ghi lý do)
 
-## Giai đoạn 1 — Môi trường, nghiên cứu, kiến trúc ✅
+Trạng thái chốt ngày 2026-11-26 (nhánh `feat/phase7-8-polish-docs`).
+Kiểm chứng cuối của coordinator: `QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q` → **331 passed**;
+`ruff check .` và `ruff format --check .` sạch; ~21.500 dòng Python, 260 file trong git.
 
-Môi trường (đo ngày 2026-11-25):
-- Ubuntu 22.04.5, Intel i5-11400H (6 nhân/12 luồng), RAM 15 GiB (~5 GiB trống khi đang mở app desktop), không có swap
-- NVIDIA RTX 3050 Laptop 4 GB, driver 580, CUDA 13.0
-- Đĩa: **còn ~7 GB** (ràng buộc chính) → không dùng PaddlePaddle; VisA chỉ lấy pcb1–pcb4
-- venv Python 3.12 bằng `uv` (hardlink từ cache): torch 2.15.0+cu132 (CUDA chạy được), torchvision 0.29.2,
-  ultralytics 8.4.218, onnxruntime 1.32.0, OpenCV 4.14.0 (có sẵn QR + barcode), PySide6 6.12.0,
-  pymodbus 3.16.2, SQLAlchemy 2.1.9, rapidocr-onnxruntime
+## Môi trường (đo 2026-11-25)
+Ubuntu 22.04.5 · i5-11400H (6C/12T) · RAM 15 GiB · RTX 3050 Laptop 4 GB (CUDA 13.0) · đĩa còn ~4,5 GB (ràng buộc chính).
+Python 3.12 (uv, hardlink từ cache): torch 2.15.0+cu132, ultralytics 8.4.218, onnxruntime 1.32.0, OpenCV 4.14.0, PySide6 6.12.0, pymodbus 3.16.2, SQLAlchemy 2.1.9, rapidocr-onnxruntime.
 
-Quyết định kỹ thuật: xem `docs/ARCHITECTURE.md` §5.
+## Trạng thái theo giai đoạn
 
-Dataset:
-- DeepPCB đã tải (`datasets/raw/deeppcb`, 134 MB, MIT). 1.500 cặp ảnh mẫu/ảnh kiểm tra, 640×640, 6 lớp.
-  Lưu ý của tác giả: phần lớn lỗi được **thêm nhân tạo** lên ảnh scan thật.
-- VisA PCB1–4: giao cho W4.
-- SolDef_AI (mối hàn SMT, gần nhất với AOI sau reflow): cần tài khoản Kaggle/Roboflow → làm trong notebook Colab.
-- Colab: người dùng có từ ngày 2026-11-26; hôm nay chỉ huấn luyện thử trên GPU máy.
+| GĐ | Nội dung | Trạng thái | Bằng chứng |
+|---:|---|---|---|
+| 1 | Khảo sát, kiến trúc, hợp đồng interface | ✅ | `docs/ARCHITECTURE.md`, `AGENTS.md`, `core/models.py` |
+| 2 | Golden sample (OpenCV), Decision Engine, recipe, DB | ✅ | `docs/reports/GOLDEN_EVAL.md`, `docs/DATABASE.md` |
+| 3 | DeepPCB → YOLO, script huấn luyện, notebook Colab, ONNX | 🟡 | pipeline chạy đầu-cuối; **chỉ huấn luyện thử 4 epoch** — huấn luyện đầy đủ chờ Colab |
+| 4 | Anomaly (PatchCore/PaDiM, VisA PCB1–4), OCR | ✅ | `docs/reports/ANOMALY_EVAL.md`, `docs/OCR.md` |
+| 5 | GUI HMI 11 màn hình, dashboard, lịch sử, xuất báo cáo | ✅ | `assets/screenshots/` (22 ảnh chụp từ app thật, VI/EN) |
+| 6 | Camera adapter, PLC simulator Modbus TCP, station, dây chuyền demo | ✅ | `docs/PLC_INTERFACE.md`, test tích hợp đầu-cuối |
+| 7 | Benchmark, soak test, sửa lỗi | ✅ | `docs/reports/BENCHMARK.md` |
+| 8 | Tài liệu, README EN/VI, portfolio, phỏng vấn | ✅ | `README.md`, `docs/PROJECT_EXPLAINED.md`, `docs/INTERVIEW_QA.md`, `docs/CV_PORTFOLIO.md` |
 
-## Giai đoạn 2–8 (đang thực hiện theo đợt)
+## Kết quả đo chính (nguồn: file JSON; kiểm toán bằng `scripts/check_doc_numbers.py`)
 
-| Module | Worker | Trạng thái | Kiểm chứng của coordinator |
-|---|---|---|---|
-| Pipeline, InspectionService, AppContext, LineRunner, CLI, inspector factory | Claude | ✅ | 18 test (gồm 3 test tích hợp toàn dây chuyền) |
-| Decision Engine, Recipe, Config, DB, KPI, xuất báo cáo | W2 | ✅ | 162 test |
-| Camera, FrameGrabber, PLC simulator, Station (+ sửa 2 lỗi an toàn) | W3 | ✅ | 47 test (gồm tích hợp) |
-| Golden sample (OpenCV) + đánh giá DeepPCB | W1 | ✅ | 27 test; F1 theo quy ước nhãn 92,8% (ORB, tập test); loại nhầm bo tốt mô phỏng 3/100 |
-| Khung GUI (main window, i18n, theme, QtBridge, ImageViewer) | Claude | ✅ | chạy offscreen, chụp được 11 trang |
-| Anomaly PatchCore/PaDiM (VisA) | W4 | 🟡 | — |
-| YOLO + Colab + ONNX + benchmark | W5 | 🟡 | — |
-| OCR / truy xuất | W6 | 🟡 | — |
-| GUI trang dữ liệu (tổng quan, lịch sử, phân tích, recipe, log, cài đặt) | W2 | 🟡 | — |
-| GUI trang vận hành (trực tiếp, hàng loạt, model, camera, PLC) | W3 | 🟡 | — |
-| So sánh golden truyền thống vs PatchCore trên VisA | W1 | 🟡 | — |
+| Hạng mục | Kết quả | Nguồn |
+|---|---|---|
+| Golden sample trên DeepPCB (tập test, ORB, chấm theo quy ước khung nhãn) | F1 92,8% | `evaluation/reports/golden_deeppcb.json` |
+| Golden: loại nhầm bo tốt (template + nhiễu **tổng hợp**) | 3/100 | như trên |
+| PatchCore WRN50 trên VisA (AUROC ảnh) | PCB1 0,942 · PCB2 0,919 · PCB3 0,935 · PCB4 0,991 | `evaluation/reports/anomaly_visa.json` |
+| Ablation memory bank PatchCore | AUROC ảnh trung bình 0,858 → 0,923 | `anomaly_visa_ablation.json` |
+| Điểm vận hành cấp dây chuyền VisA (DecisionEngine thật) | tỷ lệ lọt lỗi PCB1–4: 12% / 20% / 22% / 2% | `anomaly_line_operating_point.json` |
+| YOLO11n **chạy thử 4 epoch** (ONNX, DeepPCB test) | mAP50 0,887 · recall 0,878 · **loại oan 52,4%** template tốt | `detection_deeppcb_smoke.json` |
+| OCR trên nhãn **tổng hợp** | QR 80,3% · EAN-13 57,5% · serial OCR 89,6% | `ocr_synthetic.json` |
+| Soak 10 phút (DeepPCB, VisA CUDA) + 5 phút tiêm lỗi | 745/744/372 part khớp PLC = station = DB; 0 timeout; 0 PASS khi lỗi camera; không thấy RSS tăng sau khởi động | `benchmarks/reports/soak_*.json` |
+| Độ trễ trigger → PLC nhận (P95) | ~207 ms (golden CPU / PatchCore CUDA) — **chưa đạt** < 100 ms | `benchmarks/reports/e2e_latency.json` |
 
-Demo dây chuyền mô phỏng (đo 2026-11-26, `python -m app.cli demo --line deeppcb --units 20 --cycle 0.4`): 20/20 sản phẩm kết luận khớp nhãn (13 bo tốt mô phỏng → PASS, 7 bo lỗi thật → FAIL), 0 timeout PLC. Mẫu nhỏ — chỉ chứng minh hệ thống chạy đúng, không phải chỉ số chất lượng.
+## Đối chiếu tiêu chí nghiệm thu (mục 16 của yêu cầu)
 
-**Hạn chế đã biết:** căn chỉnh ảnh trả về phép biến đổi sai > 1,5 px trong 9/100 phép thử tổng hợp (tối đa 6,9 px) mà không phát hiện được → có thể gây loại nhầm (sai về phía an toàn).
+| Tiêu chí | Trạng thái | Ghi chú |
+|---|---|---|
+| Cài từ môi trường sạch theo tài liệu | ✅ | clone sạch → `uv venv` → cài → 321 passed + demo; tải dataset qua mạng chưa chạy lại toàn bộ (dùng symlink vì đĩa hẹp) — `docs/INSTALL.md` |
+| Phần mềm khởi động | ✅ | `python -m app.gui.main`, `python -m app.cli demo …` |
+| Pipeline kiểm tra ảnh thật hoạt động | ✅ | golden + anomaly + OCR + detector ONNX |
+| Phát hiện / định vị lỗi | ✅ | bounding box, heatmap, contour |
+| Kết quả đánh giá từ dữ liệu phù hợp | ✅ | DeepPCB, VisA (công khai); YOLO mới smoke |
+| Decision Engine đúng | ✅ | test theo bảng quyết định + fail-safe NaN |
+| Nguồn ảnh mô phỏng | ✅ | `DatasetConveyorSource`, có tiêm lỗi |
+| PLC Simulator | ✅ | Modbus TCP, handshake, heartbeat, chống trùng theo phiên |
+| DB lưu & truy xuất | ✅ | SQLite, truy xuất theo serial, audit log |
+| Dashboard dữ liệu thật | ✅ | KPI, FPY, Pareto, xu hướng theo giờ VN |
+| Test cốt lõi qua | ✅ | 331 passed |
+| Chế độ demo dễ dùng | ✅ | `scripts/setup.sh`, `app.cli demo`, GUI `--start-line` |
+| Tài liệu kỹ thuật | ✅ | 17 tài liệu + 6 báo cáo đánh giá |
+| Ghi rõ phần chưa xong | ✅ | mục dưới + `docs/LIMITATIONS.md` |
 
-### Lỗi tìm ra khi review (ghi lại để học)
-1. **DeepPCB điểm thấp (W1):** không phải lỗi thuật toán. (a) Khung nhãn DeepPCB rộng ~35×33 px quanh lỗi vài px → khung blob sát lỗi có IoU < 0,33 dù 98,9% nhãn chứa blob; (b) lệch mép 0,5–2 px giữa ảnh mẫu/ảnh kiểm tra → cần dải dung sai (min/max filter). Đã thêm `ROI.edge_tolerance_px`.
-2. **Fail-safe (W2):** anomaly score `NaN` → PASS (mọi so sánh với NaN đều sai). Sửa: điểm số không hợp lệ = lỗi hệ thống (`INVALID_SCORE`).
-3. **Truy xuất (W2 tự phát hiện):** confidence `NaN` bị SQLite từ chối → bản ghi REVIEW mất khỏi lịch sử. Đã sửa (lưu NULL + giữ repr trong JSON).
-4. **Fail-open (security review, W3):** PLC khởi động lại → part id đếm lại từ 1 → cache chống trùng trả PASS cũ cho sản phẩm mới chưa kiểm tra. Đã sửa bằng session epoch.
-5. **Lộ mật khẩu RTSP (security review, W3):** `rtsp://user:pass@host` có thể vào log/DB. Đã sửa bằng `redact_uri`; còn token trong query string → đang sửa.
-6. **Cổng golden quá chặt (tích hợp):** ROI toàn bo + ảnh lệch 1–3 px → mọi sản phẩm thành lỗi hệ thống. Sửa: loại vùng không phủ khỏi phép so sánh, chỉ báo lỗi khi độ phủ < 90%.
+## Chưa hoàn thành / hạn chế quan trọng
+- ⬜ **Huấn luyện YOLO đầy đủ** (DeepPCB, SolDef_AI) trên Colab — notebook `training/colab/SmartAOI_Train_Colab.ipynb` đã sẵn; SolDef_AI cần tài khoản Kaggle (tải ẩn danh trả 404).
+- ⬜ Camera công nghiệp, PLC thật, MES/OPC UA, PostgreSQL chạy thật: chưa thử (chỉ có adapter/khung).
+- ⬜ Data Matrix chưa hỗ trợ; barcode EAN-13 yếu (57,5% trên nhãn tổng hợp).
+- 🟡 Tỷ lệ lọt lỗi anomaly 12–22% (PCB1–3) → chưa đủ để PASS tự động; cần dữ liệu dây chuyền có nhãn.
+- 🟡 Độ trễ P95 ~207 ms trên máy này; khâu nặng nhất là căn chỉnh golden trên CPU.
+- 🟡 Căn chỉnh trả về biến đổi sai > 1,5 px mà không phát hiện trong 9/100 phép thử tổng hợp.
+- Windows chưa thử. Chi tiết: `docs/LIMITATIONS.md`.
+
+## Lỗi tìm ra khi review/kiểm chứng (đã sửa, có test)
+1. **DeepPCB điểm thấp:** không phải lỗi thuật toán — khung nhãn DeepPCB rộng ~35×33 px quanh lỗi vài px + lệch mép 0,5–2 px → thêm dải dung sai, chấm 3 cách tách bạch. F1 3,6% → 92,8%.
+2. **Fail-safe:** anomaly score `NaN` → PASS. Sửa: điểm không hợp lệ = lỗi hệ thống (`INVALID_SCORE`).
+3. **Truy xuất:** confidence `NaN` bị SQLite từ chối → bản ghi REVIEW mất. Sửa: lưu NULL + giữ repr trong JSON.
+4. **Fail-open (security review):** PLC khởi động lại → part id đếm lại → cache trả PASS cũ cho sản phẩm chưa kiểm tra. Sửa: cache theo phiên (epoch).
+5. **Lộ thông tin camera (security review, 3 lần):** userinfo trong RTSP, token trong query, URI thô trên trang Cài đặt. Sửa: `redact_uri`, ẩn trên GUI.
+6. **Cổng độ phủ golden quá chặt:** mọi sản phẩm lệch 1–3 px thành lỗi hệ thống. Sửa: loại vùng không phủ, chỉ lỗi khi độ phủ < 90%.
+7. **PatchCore memory bank ~819 patch:** giả thuyết từ review, xác nhận bằng ablation 30 lượt → AUROC ảnh TB 0,858 → 0,923.
+8. **Điểm anomaly bị nén:** 15/16 sản phẩm thành REVIEW → hiệu chỉnh theo phân tán của mẫu tốt hiệu chỉnh.
+9. **Race khi dừng dây chuyền:** sản phẩm hoàn tất sau `stop()` (test flaky) → `stop()` chờ sản phẩm đang xử lý.
+10. **KPI:** lượt/giờ ngoại suy từ 9 giây; xu hướng theo UTC → chỉ tính khi ≥ 10 phút; giờ địa phương cấu hình được.
+11. **Test flaky float32:** batch vs đơn lệch 1e-5 do kernel → dung sai 1e-4 có ghi chú.
+
+## Phiên làm việc sau
+Đọc `AGENTS.md` (luật + phân công), `ROADMAP.md` (việc tiếp theo), mục "Chưa hoàn thành" ở trên. PR #1 (GĐ 2–6) chờ người dùng merge; GĐ 7–8 trên nhánh `feat/phase7-8-polish-docs`.
