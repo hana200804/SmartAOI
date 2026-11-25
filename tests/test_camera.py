@@ -111,6 +111,8 @@ def test_video_file_then_eof_or_loop(tmp_path: Path) -> None:
         ("rtsps://user@host/stream", "rtsps://***@host/stream"),
         ("http://user:secret@[::1]:8080/x", "http://***@[::1]:8080/x"),
         ("https://[::1]/stream", "https://[::1]/stream"),
+        ("rtsp://host/stream?token=sensitive#fragment", "rtsp://host/stream"),
+        ("rtsps://user:secret@host/x?auth=sensitive", "rtsps://***@host/x"),
         ("/videos/user@local.avi", "/videos/user@local.avi"),
     ],
 )
@@ -136,7 +138,7 @@ def test_opencv_debug_logs_do_not_expose_credentials() -> None:
             sys.executable,
             "-c",
             "from industrial.camera.video_source import VideoSource; "
-            "VideoSource('rtsp://user:secret@127.0.0.1:1/x').open()",
+            "VideoSource('rtsp://127.0.0.1:1/x?token=secret#secret').open()",
         ],
         env={**os.environ, "OPENCV_VIDEOIO_DEBUG": "1", "OPENCV_LOG_LEVEL": "DEBUG"},
         capture_output=True,
@@ -159,6 +161,27 @@ def test_backend_error_message_does_not_expose_credentials(monkeypatch: pytest.M
         VideoSource(uri).open()
     assert "secret" not in str(error.value)
     assert error.value.__cause__ is None
+
+
+def test_query_credentials_are_private(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    raw_uri = "rtsp://127.0.0.1:1/x?token=private-value#private-fragment"
+    capture = _Capture()
+    calls = []
+
+    def open_private(uri: str, _: int) -> _Capture:
+        calls.append(uri)
+        return capture
+
+    monkeypatch.setattr(video_source, "PrivateVideoCapture", open_private)
+    source = VideoSource(raw_uri, max_reconnect_attempts=0, read_failure_threshold=1)
+    with source, pytest.raises(CameraError) as error:
+        source.grab()
+    assert calls == [raw_uri]
+    assert source.info.source_id == "rtsp://127.0.0.1:1/x"
+    assert "Camera connection interrupted" in caplog.text
+    assert all("private-" not in value for value in [repr(source.info), str(error.value), caplog.text])
 
 
 @pytest.mark.parametrize("uri", ["http://host/stream", "rtsps://host/x", "custom://host/x", 0])
@@ -194,6 +217,10 @@ class _Capture:
 
     def release(self) -> None:
         self.released.set()
+
+    def interrupt(self) -> None:
+        if self.release_read is not None:
+            self.release_read.set()
 
 
 def test_network_video_is_live_and_keeps_raw_uri_in_capture_only() -> None:
@@ -275,7 +302,7 @@ def test_live_video_reconnects_after_consecutive_read_failures(
             continue_retry.wait(1)
         return capture
 
-    monkeypatch.setattr(cv2, "VideoCapture", new_capture)
+    monkeypatch.setattr(video_source, "PrivateVideoCapture", new_capture)
     with VideoSource(
         "rtsp://camera/stream",
         read_failure_threshold=2,

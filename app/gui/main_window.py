@@ -143,6 +143,12 @@ class MainWindow(QMainWindow):
 
     def retranslate(self) -> None:
         self.setWindowTitle(tr("app.title"))
+        # keep the sidebar selector in sync when the language is changed elsewhere (Settings page)
+        want = 0 if i18n.language() == "vi" else 1
+        if self.lang.currentIndex() != want:
+            self.lang.blockSignals(True)
+            self.lang.setCurrentIndex(want)
+            self.lang.blockSignals(False)
         for b in self.nav_buttons:
             b.setText(tr(b.property("nav_key")))
         self.title.setText(tr(PAGES[self.stack.currentIndex()][0]))

@@ -1,4 +1,4 @@
-"""Keep native video diagnostics for authenticated URLs out of application logs."""
+"""Keep native video diagnostics for network URLs out of application logs."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class PrivateVideoCapture:
-    """Proxy a credentialed FFmpeg capture over pipes to a trusted child."""
+    """Proxy a network FFmpeg capture over pipes to a trusted child."""
 
     def __init__(self, uri: str, timeout_ms: int) -> None:
         # Send credentials over stdin so they also stay out of the process command line.

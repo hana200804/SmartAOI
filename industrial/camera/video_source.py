@@ -34,14 +34,16 @@ def _split_uri(uri: str) -> SplitResult | None:
 
 
 def redact_uri(uri: str) -> str:
-    """Replace userinfo with a placeholder while keeping the host and path."""
+    """Keep only the scheme, redacted authority and path of a URI."""
     try:
         parts = _split_uri(uri)
     except ValueError:
         return "<invalid camera URI>"
-    if parts is not None and "@" in parts.netloc:
-        return parts._replace(netloc=f"***@{parts.netloc.rsplit('@', 1)[1]}").geturl()
-    return uri
+    if parts is None:
+        return uri
+    _, separator, host = parts.netloc.rpartition("@")
+    authority = f"***@{host}" if separator else host
+    return f"{parts.scheme}://{authority}{parts.path}"
 
 
 class VideoSource(CameraSource):
@@ -62,7 +64,6 @@ class VideoSource(CameraSource):
             raise ValueError("Invalid video retry counts")
         if not 0 < reconnect_initial_s <= reconnect_max_s or not open_timeout_s > 0:
             raise ValueError("Invalid video timeout or reconnect backoff")
-        self._has_userinfo = False
         if isinstance(uri, int) or (isinstance(uri, str) and uri.isdecimal()):
             self._uri = int(uri)
             kind, source_id = "webcam", str(self._uri)
@@ -72,7 +73,6 @@ class VideoSource(CameraSource):
                 parts.scheme != "file" or parts.netloc.lower() not in {"", "localhost"}
             ):
                 self._uri = uri
-                self._has_userinfo = "@" in parts.netloc
                 kind, source_id = "rtsp", redact_uri(uri)
             else:
                 source_id = url2pathname(parts.path) if parts is not None else str(uri)
@@ -168,18 +168,11 @@ class VideoSource(CameraSource):
     def _capture(self) -> cv2.VideoCapture | PrivateVideoCapture | None:
         if self._info.kind == "rtsp":
             timeout_ms = max(1, int(self._open_timeout * 1000))
-            if self._has_userinfo:
-                capture = PrivateVideoCapture(str(self._uri), timeout_ms)
-                with self._cv:
-                    self._private_capture = capture
-                    if self._stop.is_set():
-                        capture.interrupt()
-            else:
-                capture = cv2.VideoCapture(
-                    self._uri,
-                    cv2.CAP_FFMPEG,
-                    [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, timeout_ms, cv2.CAP_PROP_READ_TIMEOUT_MSEC, timeout_ms],
-                )
+            capture = PrivateVideoCapture(str(self._uri), timeout_ms)
+            with self._cv:
+                self._private_capture = capture
+                if self._stop.is_set():
+                    capture.interrupt()
         else:
             capture = cv2.VideoCapture(self._uri)
         if capture.isOpened():
