@@ -104,6 +104,9 @@ class InspectionContext:
     shift_code: str = "A"
     operator: str = "operator"
     part_id: int | None = None  # PLC sequence id (used for de-duplication)
+    # Field-of-view id. Real AOI machines image a board as several FOVs and keep one golden
+    # image per FOV; the golden inspector looks the golden up by this id (see Recipe.golden_library).
+    fov_id: str | None = None
     simulated: bool = True  # True unless the frame came from real hardware
 
 

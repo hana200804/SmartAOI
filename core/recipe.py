@@ -81,7 +81,10 @@ class Recipe(BaseModel):
     version: str = "1.0.0"
     description: str = ""
     board_type: Literal["bare_pcb", "assembled_pcba"] = "bare_pcb"
-    golden_image: str | None = None  # path relative to project root
+    golden_image: str | None = None  # default golden, path relative to project root
+    # Optional directory of per-FOV golden images: <golden_library>/<fov_id>.(png|jpg|bmp).
+    # Used when InspectionContext.fov_id is set; falls back to golden_image otherwise.
+    golden_library: str | None = None
     image_width: int | None = None  # expected acquisition size (None = no check)
     image_height: int | None = None
     alignment: Literal["none", "orb", "akaze", "ecc"] = "orb"
