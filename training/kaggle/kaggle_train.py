@@ -67,30 +67,47 @@ def step(name: str, fn) -> bool:
     return ok
 
 
+def _is_smartaoi(pyproject_text: str) -> bool:
+    return 'name = "smartaoi"' in pyproject_text
+
+
 def find_code() -> Path:
-    """Return the pinned code archive; never pick up code from other attached datasets."""
-    hits = [
-        p
+    """Return the pinned code source; never pick up code from other attached datasets.
+
+    Only the dataset folder named CODE_DATASET is searched. Kaggle may keep the uploaded
+    archive or extract it (to the dataset root or to a folder named after the archive).
+    """
+    roots = [
+        d
         for depth in ("*", "*/*", "*/*/*")  # Kaggle mounts as <slug>/ or datasets/<owner>/<slug>/
-        for p in INPUT.glob(f"{depth}/{CODE_ARCHIVE}")
-        if p.parent.name == CODE_DATASET
+        for d in INPUT.glob(depth)
+        if d.is_dir() and d.name == CODE_DATASET
     ]
-    if len(hits) != 1:
-        raise FileNotFoundError(
-            f"expected exactly one {CODE_DATASET}/{CODE_ARCHIVE} under {INPUT}, got {hits}"
-        )
-    with zipfile.ZipFile(hits[0]) as zf:
-        if 'name = "smartaoi"' not in zf.read("pyproject.toml").decode(errors="ignore"):
-            raise ValueError(f"{hits[0]} is not the SmartAOI source archive")
-    return hits[0]
+    if len(roots) != 1:
+        raise FileNotFoundError(f"expected exactly one {CODE_DATASET}/ dataset under {INPUT}, got {roots}")
+    root = roots[0]
+    archive = root / CODE_ARCHIVE
+    if archive.is_file():
+        with zipfile.ZipFile(archive) as zf:
+            if not _is_smartaoi(zf.read("pyproject.toml").decode(errors="ignore")):
+                raise ValueError(f"{archive} is not the SmartAOI source archive")
+        return archive
+    for folder in (root, root / Path(CODE_ARCHIVE).stem):
+        pyproject = folder / "pyproject.toml"
+        if pyproject.is_file() and _is_smartaoi(pyproject.read_text(errors="ignore")):
+            return folder
+    raise FileNotFoundError(f"no SmartAOI source (archive or extracted) in {root}")
 
 
 def setup() -> None:
     src = find_code()
     if REPO.exists():
         shutil.rmtree(REPO)
-    with zipfile.ZipFile(src) as zf:
-        zf.extractall(REPO)  # zipfile drops absolute and ".." member paths
+    if src.is_file():
+        with zipfile.ZipFile(src) as zf:
+            zf.extractall(REPO)  # zipfile drops absolute and ".." member paths
+    else:
+        shutil.copytree(src, REPO)
     subprocess.run(["nvidia-smi"], check=False)
     log(f"python {sys.version.split()[0]}")
     # Keep Kaggle's CUDA torch; install only what is missing, then the project without deps.
