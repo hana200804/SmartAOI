@@ -11,7 +11,6 @@ rois:
 inspectors:
   golden: true
   detector: false
-  detector_model: models/deeppcb_yolo.onnx  # Enable after training and exporting the model on Colab.
 rules:
   critical_defect_types: [short, open, extra_material, missing_material]
   ignore_below: 0.25  # Drop low-confidence noise.

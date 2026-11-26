@@ -1,0 +1,638 @@
+{
+  "command": [
+    "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/.venv/bin/python",
+    "-m",
+    "evaluation.detection_eval",
+    "--data",
+    "datasets/processed/deeppcb_yolo/official/data.yaml",
+    "--onnx",
+    "models/deeppcb_yolo11n_official.onnx",
+    "--pt",
+    "models/deeppcb_yolo11n_official.pt",
+    "--cuda-inspector",
+    "--output",
+    "evaluation/reports/detection_deeppcb_yolo11n_official_cuda.json"
+  ],
+  "data": "datasets/processed/deeppcb_yolo/official/data.yaml",
+  "dataset": {
+    "protocol": "official",
+    "input_mode": "test",
+    "seed": 1234
+  },
+  "training_run": null,
+  "test_images": 500,
+  "arguments": {
+    "imgsz": 640,
+    "operating_conf": 0.25,
+    "ap_min_conf": 0.001,
+    "nms_iou": 0.5,
+    "operating_match_iou_min": 0.5,
+    "tile": null,
+    "threads": 2
+  },
+  "environment": {
+    "python": "3.12.15",
+    "onnxruntime": "1.32.0"
+  },
+  "onnx_inspector": {
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "model": "deeppcb_yolo11n_official.onnx+029de0c0e675 (onnxruntime/cpu)",
+    "backend": "onnxruntime",
+    "device": "cpu",
+    "ap": {
+      "map50": 0.9674212051126289,
+      "map50_95": 0.7633738853291286,
+      "per_class": {
+        "open": {
+          "instances": 659,
+          "ap50": 0.9737466815120198,
+          "ap50_95": 0.6752248375042802
+        },
+        "short": {
+          "instances": 478,
+          "ap50": 0.9171656319621319,
+          "ap50_95": 0.637513455747568
+        },
+        "mousebite": {
+          "instances": 586,
+          "ap50": 0.9775166043586472,
+          "ap50_95": 0.7546010831924989
+        },
+        "spur": {
+          "instances": 483,
+          "ap50": 0.9727535459942589,
+          "ap50_95": 0.7397391041949595
+        },
+        "spurious_copper": {
+          "instances": 464,
+          "ap50": 0.9803864010503157,
+          "ap50_95": 0.8927880617058512
+        },
+        "pin_hole": {
+          "instances": 470,
+          "ap50": 0.9829583657983997,
+          "ap50_95": 0.8803767696296143
+        }
+      }
+    },
+    "operating": {
+      "tp": 3020,
+      "fp": 334,
+      "fn": 120,
+      "precision": 0.900417412045319,
+      "recall": 0.9617834394904459,
+      "f1": 0.9300893132121959,
+      "per_class": {
+        "open": {
+          "tp": 639,
+          "fp": 40,
+          "fn": 20,
+          "precision": 0.9410898379970545,
+          "recall": 0.9696509863429439,
+          "f1": 0.9551569506726457
+        },
+        "short": {
+          "tp": 434,
+          "fp": 92,
+          "fn": 44,
+          "precision": 0.8250950570342205,
+          "recall": 0.9079497907949791,
+          "f1": 0.8645418326693227
+        },
+        "mousebite": {
+          "tp": 569,
+          "fp": 20,
+          "fn": 17,
+          "precision": 0.966044142614601,
+          "recall": 0.9709897610921502,
+          "f1": 0.9685106382978723
+        },
+        "spur": {
+          "tp": 457,
+          "fp": 16,
+          "fn": 26,
+          "precision": 0.9661733615221987,
+          "recall": 0.9461697722567288,
+          "f1": 0.9560669456066946
+        },
+        "spurious_copper": {
+          "tp": 456,
+          "fp": 62,
+          "fn": 8,
+          "precision": 0.8803088803088803,
+          "recall": 0.9827586206896551,
+          "f1": 0.9287169042769857
+        },
+        "pin_hole": {
+          "tp": 465,
+          "fp": 104,
+          "fn": 5,
+          "precision": 0.8172231985940246,
+          "recall": 0.9893617021276596,
+          "f1": 0.8950914340712224
+        }
+      },
+      "golden_comparison_localization": {
+        "strict_iou_above": 0.33,
+        "tp": 3044,
+        "fp": 310,
+        "fn": 96,
+        "precision": 0.9075730471079309,
+        "recall": 0.9694267515923567,
+        "f1": 0.9374807514628888,
+        "localized_images": 500,
+        "localized_image_rate": 1.0
+      },
+      "confusion_matrix": {
+        "rows": "truth",
+        "columns": "prediction",
+        "labels": [
+          "open",
+          "short",
+          "mousebite",
+          "spur",
+          "spurious_copper",
+          "pin_hole",
+          "background"
+        ],
+        "values": [
+          [
+            638,
+            0,
+            4,
+            1,
+            0,
+            0,
+            16
+          ],
+          [
+            1,
+            433,
+            0,
+            1,
+            1,
+            1,
+            41
+          ],
+          [
+            4,
+            0,
+            565,
+            0,
+            0,
+            1,
+            16
+          ],
+          [
+            0,
+            2,
+            0,
+            456,
+            3,
+            0,
+            22
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            456,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            465,
+            5
+          ],
+          [
+            36,
+            91,
+            20,
+            14,
+            58,
+            102,
+            0
+          ]
+        ]
+      },
+      "image_level": {
+        "defective_images": 500,
+        "images_with_correct_detection": 500,
+        "images_with_any_prediction": 500,
+        "detection_rate": 1.0,
+        "missed_image_rate": 0.0,
+        "missed_defect_rate": 0.03821656050955414
+      },
+      "error_examples": {
+        "missed_images": [],
+        "class_substitutions": [
+          {
+            "image": "group12100_12100002",
+            "expected": "mousebite",
+            "predicted": "open",
+            "iou": 0.8511904761904762,
+            "confidence": 0.2658739686012268
+          },
+          {
+            "image": "group12100_12100035",
+            "expected": "open",
+            "predicted": "spur",
+            "iou": 0.6422454804947669,
+            "confidence": 0.6435238122940063
+          },
+          {
+            "image": "group12100_12100157",
+            "expected": "short",
+            "predicted": "spurious_copper",
+            "iou": 1.0,
+            "confidence": 0.8510082960128784
+          },
+          {
+            "image": "group12100_12100168",
+            "expected": "spur",
+            "predicted": "spurious_copper",
+            "iou": 0.9491525423728814,
+            "confidence": 0.672625720500946
+          },
+          {
+            "image": "group12100_12100179",
+            "expected": "short",
+            "predicted": "pin_hole",
+            "iou": 0.8260869565217391,
+            "confidence": 0.6274878978729248
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "image": "group00041_00041209",
+            "class": "spurious_copper",
+            "confidence": 0.42716193199157715
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.7923563122749329
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.7434960603713989
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.7348472476005554
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.5880047678947449
+          }
+        ]
+      }
+    },
+    "negative_templates": {
+      "images": 500,
+      "rejected": 150,
+      "false_reject_rate": 0.3,
+      "examples": [
+        {
+          "image": "group00041_00041208",
+          "prediction": "spurious_copper",
+          "confidence": 0.48164477944374084
+        },
+        {
+          "image": "group00041_00041216",
+          "prediction": "spurious_copper",
+          "confidence": 0.8561850786209106
+        },
+        {
+          "image": "group12000_12000001",
+          "prediction": "pin_hole",
+          "confidence": 0.8075858950614929
+        },
+        {
+          "image": "group12000_12000017",
+          "prediction": "pin_hole",
+          "confidence": 0.6439793705940247
+        },
+        {
+          "image": "group12000_12000068",
+          "prediction": "pin_hole",
+          "confidence": 0.7444697022438049
+        }
+      ]
+    }
+  },
+  "cuda_inspector": {
+    "weights": "models/deeppcb_yolo11n_official.pt",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.218",
+    "model": "deeppcb_yolo11n_official.pt+df099fdfec61 (pytorch/cuda:0)",
+    "backend": "pytorch",
+    "device": "cuda:0",
+    "ap": {
+      "map50": 0.967438200142106,
+      "map50_95": 0.7635368136728692,
+      "per_class": {
+        "open": {
+          "instances": 659,
+          "ap50": 0.9737283314958396,
+          "ap50_95": 0.6752725837279254
+        },
+        "short": {
+          "instances": 478,
+          "ap50": 0.9172719107692301,
+          "ap50_95": 0.6374334993382493
+        },
+        "mousebite": {
+          "instances": 586,
+          "ap50": 0.9775162165433136,
+          "ap50_95": 0.7543439957178115
+        },
+        "spur": {
+          "instances": 483,
+          "ap50": 0.972728421851067,
+          "ap50_95": 0.739916039586562
+        },
+        "spurious_copper": {
+          "instances": 464,
+          "ap50": 0.9804188941961673,
+          "ap50_95": 0.8933906089139929
+        },
+        "pin_hole": {
+          "instances": 470,
+          "ap50": 0.982965425997018,
+          "ap50_95": 0.8808641547526737
+        }
+      }
+    },
+    "operating": {
+      "tp": 3020,
+      "fp": 336,
+      "fn": 120,
+      "precision": 0.899880810488677,
+      "recall": 0.9617834394904459,
+      "f1": 0.9298029556650246,
+      "per_class": {
+        "open": {
+          "tp": 639,
+          "fp": 40,
+          "fn": 20,
+          "precision": 0.9410898379970545,
+          "recall": 0.9696509863429439,
+          "f1": 0.9551569506726457
+        },
+        "short": {
+          "tp": 434,
+          "fp": 92,
+          "fn": 44,
+          "precision": 0.8250950570342205,
+          "recall": 0.9079497907949791,
+          "f1": 0.8645418326693227
+        },
+        "mousebite": {
+          "tp": 569,
+          "fp": 20,
+          "fn": 17,
+          "precision": 0.966044142614601,
+          "recall": 0.9709897610921502,
+          "f1": 0.9685106382978723
+        },
+        "spur": {
+          "tp": 457,
+          "fp": 16,
+          "fn": 26,
+          "precision": 0.9661733615221987,
+          "recall": 0.9461697722567288,
+          "f1": 0.9560669456066946
+        },
+        "spurious_copper": {
+          "tp": 456,
+          "fp": 63,
+          "fn": 8,
+          "precision": 0.8786127167630058,
+          "recall": 0.9827586206896551,
+          "f1": 0.9277721261444557
+        },
+        "pin_hole": {
+          "tp": 465,
+          "fp": 105,
+          "fn": 5,
+          "precision": 0.8157894736842105,
+          "recall": 0.9893617021276596,
+          "f1": 0.8942307692307693
+        }
+      },
+      "golden_comparison_localization": {
+        "strict_iou_above": 0.33,
+        "tp": 3044,
+        "fp": 312,
+        "fn": 96,
+        "precision": 0.9070321811680572,
+        "recall": 0.9694267515923567,
+        "f1": 0.937192118226601,
+        "localized_images": 500,
+        "localized_image_rate": 1.0
+      },
+      "confusion_matrix": {
+        "rows": "truth",
+        "columns": "prediction",
+        "labels": [
+          "open",
+          "short",
+          "mousebite",
+          "spur",
+          "spurious_copper",
+          "pin_hole",
+          "background"
+        ],
+        "values": [
+          [
+            638,
+            0,
+            4,
+            1,
+            0,
+            0,
+            16
+          ],
+          [
+            1,
+            433,
+            0,
+            1,
+            1,
+            1,
+            41
+          ],
+          [
+            4,
+            0,
+            565,
+            0,
+            0,
+            1,
+            16
+          ],
+          [
+            0,
+            2,
+            0,
+            456,
+            3,
+            0,
+            22
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            456,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            465,
+            5
+          ],
+          [
+            36,
+            91,
+            20,
+            14,
+            59,
+            103,
+            0
+          ]
+        ]
+      },
+      "image_level": {
+        "defective_images": 500,
+        "images_with_correct_detection": 500,
+        "images_with_any_prediction": 500,
+        "detection_rate": 1.0,
+        "missed_image_rate": 0.0,
+        "missed_defect_rate": 0.03821656050955414
+      },
+      "error_examples": {
+        "missed_images": [],
+        "class_substitutions": [
+          {
+            "image": "group12100_12100002",
+            "expected": "mousebite",
+            "predicted": "open",
+            "iou": 0.8511904761904762,
+            "confidence": 0.2681134343147278
+          },
+          {
+            "image": "group12100_12100035",
+            "expected": "open",
+            "predicted": "spur",
+            "iou": 0.6422454804947669,
+            "confidence": 0.6427229046821594
+          },
+          {
+            "image": "group12100_12100157",
+            "expected": "short",
+            "predicted": "spurious_copper",
+            "iou": 1.0,
+            "confidence": 0.8503804206848145
+          },
+          {
+            "image": "group12100_12100168",
+            "expected": "spur",
+            "predicted": "spurious_copper",
+            "iou": 0.9491525423728814,
+            "confidence": 0.6735113263130188
+          },
+          {
+            "image": "group12100_12100179",
+            "expected": "short",
+            "predicted": "pin_hole",
+            "iou": 0.8260869565217391,
+            "confidence": 0.6276757717132568
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "image": "group00041_00041209",
+            "class": "spurious_copper",
+            "confidence": 0.43318355083465576
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.7928711175918579
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.7439985871315002
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.7348050475120544
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.5899586081504822
+          }
+        ]
+      }
+    },
+    "negative_templates": {
+      "images": 500,
+      "rejected": 149,
+      "false_reject_rate": 0.298,
+      "examples": [
+        {
+          "image": "group00041_00041208",
+          "prediction": "spurious_copper",
+          "confidence": 0.48347097635269165
+        },
+        {
+          "image": "group00041_00041216",
+          "prediction": "spurious_copper",
+          "confidence": 0.8567121028900146
+        },
+        {
+          "image": "group12000_12000001",
+          "prediction": "pin_hole",
+          "confidence": 0.8081843256950378
+        },
+        {
+          "image": "group12000_12000017",
+          "prediction": "pin_hole",
+          "confidence": 0.6435800790786743
+        },
+        {
+          "image": "group12000_12000068",
+          "prediction": "pin_hole",
+          "confidence": 0.744798481464386
+        }
+      ]
+    }
+  },
+  "cuda_minus_onnx": {
+    "map50": 1.6995029477162582e-05,
+    "map50_95": 0.00016292834374054266
+  }
+}

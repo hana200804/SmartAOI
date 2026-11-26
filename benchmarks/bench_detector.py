@@ -23,6 +23,7 @@ from typing import Any
 import cv2
 import psutil
 
+from core.models import InspectionContext
 from evaluation.common_metrics import distribution
 from evaluation.detection_eval import (
     ImageResult,
@@ -33,6 +34,7 @@ from evaluation.detection_eval import (
 )
 from training.torch_comparison import TorchComparisonDetector
 from training.train_yolo import data_info
+from vision.detection.inspector import DetectorInspector, load_detector
 from vision.detection.yolo_onnx import YoloOnnxDetector, decode_yolo, letterbox
 from vision.preprocessing.image_io import load_image
 
@@ -48,11 +50,14 @@ class Case:
     threads: int
     conf: float
     iou: float
+    inspector_checkpoint: Path | None = None
 
 
 def measure(case: Case) -> dict[str, Any]:
     """Measure each variant in a fresh process, after dependency imports."""
     cv2.setNumThreads(1)
+    if case.backend.startswith("inspector_"):
+        return measure_inspector(case)
     is_torch = case.backend.startswith("torch")
     cuda = is_torch and "cuda" in case.backend
     if is_torch:
@@ -125,6 +130,52 @@ def measure(case: Case) -> dict[str, Any]:
         "peak_vram_allocated_bytes": torch.cuda.max_memory_allocated() if cuda else None,
         "peak_vram_reserved_bytes": torch.cuda.max_memory_reserved() if cuda else None,
         "gpu": torch.cuda.get_device_name() if cuda else None,
+    }
+
+
+def measure_inspector(case: Case) -> dict[str, Any]:
+    cuda = case.backend == "inspector_cuda"
+    if cuda:
+        import torch
+
+        torch.set_num_threads(case.threads)
+    detector = load_detector(
+        case.model,
+        backend="cuda" if cuda else "onnx",
+        checkpoint=case.inspector_checkpoint,
+        imgsz=case.size,
+        conf=case.conf,
+        iou=case.iou,
+        threads=case.threads,
+    )
+    if cuda and (detector.backend != "pytorch" or not detector.device.startswith("cuda:")):
+        raise RuntimeError("CUDA benchmark requires an active CUDA inspector")
+    inspector = DetectorInspector(detector)
+    context = InspectionContext("detector-benchmark")
+    images = [load_image(path) for path in case.images]
+    if cuda:
+        torch.cuda.reset_peak_memory_stats(detector.device)
+    measurements = []
+    for index in range(case.warmup + case.runs):
+        image = images[index % len(images)]
+        start = perf_counter()
+        output = inspector.inspect(image, context)
+        elapsed_ms = (perf_counter() - start) * 1000
+        if not output.ok:
+            raise RuntimeError(f"Inspector error {output.error_code}: {output.error}")
+        if index >= case.warmup:
+            measurements.append(elapsed_ms)
+    latency = distribution(measurements)
+    return {
+        "backend": detector.backend,
+        "device": detector.device,
+        "imgsz": detector.imgsz,
+        "model": inspector.version,
+        "entry_point": "DetectorInspector.inspect",
+        "latency_ms": {"total": latency},
+        "fps": 1000 / latency["mean"],
+        "peak_vram_allocated_bytes": torch.cuda.max_memory_allocated(detector.device) if cuda else None,
+        "gpu": torch.cuda.get_device_name(detector.device) if cuda else None,
     }
 
 
@@ -205,14 +256,21 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=1234)
     parser.add_argument("--cpu-only", action="store_true")
     parser.add_argument(
+        "--inspector", action="store_true", help="Measure DetectorInspector.inspect at 640 pixels"
+    )
+    parser.add_argument(
         "--int8", action="store_true", help="Benchmark dynamic INT8 only after matched 100-image AP"
     )
     args = parser.parse_args()
     if args.runs < 200 or args.warmup < 1 or args.threads < 1:
         parser.error("Use at least 200 runs, one warmup and one CPU thread")
+    if args.inspector and (args.sizes != [640] or args.int8):
+        parser.error("Use --sizes 640 and omit --int8 with --inspector")
     cv2.setNumThreads(1)
     root, directory, names = data_paths(args.data)
     info = data_info(args.data)
+    if args.inspector and info["input_mode"] != "test":
+        parser.error("--inspector requires a dataset with test-image input mode")
     paths = image_files(directory)
     if not paths or (args.int8 and len(paths) < 100):
         parser.error("Need test images, with at least 100 for --int8")
@@ -242,9 +300,14 @@ def main() -> None:
                         check=True,
                     )
                     fp32_model = staged.with_suffix(".onnx")
-                cases = {"torch_cpu_fp32": args.pt, "ort_cpu_fp32": fp32_model}
-                if not args.cpu_only:
-                    cases.update(torch_cuda_fp32=args.pt, torch_cuda_fp16=args.pt)
+                if args.inspector:
+                    cases = {"inspector_onnx": fp32_model}
+                    if not args.cpu_only:
+                        cases["inspector_cuda"] = fp32_model
+                else:
+                    cases = {"torch_cpu_fp32": args.pt, "ort_cpu_fp32": fp32_model}
+                    if not args.cpu_only:
+                        cases.update(torch_cuda_fp32=args.pt, torch_cuda_fp16=args.pt)
                 if args.int8:
                     quantized = work / f"{args.pt.stem}_{size}_dynamic_int8.onnx"
                     result = compare_int8(fp32_model, quantized, size, args, paths[:100], root, names)
@@ -262,6 +325,7 @@ def main() -> None:
                         args.threads,
                         args.conf,
                         args.iou,
+                        inspector_checkpoint=args.pt if backend == "inspector_cuda" else None,
                     )
                     result = pool.submit(measure, case).result()
                     logging.info("%s %d %s", backend, size, result.get("latency_ms", result.get("skipped")))

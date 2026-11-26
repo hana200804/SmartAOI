@@ -268,6 +268,7 @@ def evaluate(pairs: list[DeepPCBPair], config: Parameters, minimum: int, dataset
     totals: Counter[int] = Counter()
     centers = {"none": Counter(), "orb": Counter()}
     detected_boards: Counter[str] = Counter()
+    escaped_boards: Counter[str] = Counter()
     positive_boards = 0
     elapsed_ms = []
     orb_elapsed_ms = []
@@ -294,6 +295,7 @@ def evaluate(pairs: list[DeepPCBPair], config: Parameters, minimum: int, dataset
             findings = output.defects
             boxes = [finding.bbox for finding in findings]
             detected_boards[mode] += bool(truth and boxes)
+            escaped_boards[mode] += bool(truth and output.ok and not boxes)
             matches = strict[mode].add(boxes, findings, truth)
             convention[mode].add([expand_box(box, minimum) for box in boxes], findings, truth)
             hit_gt, hit_predictions = center_hits(boxes, expected)
@@ -322,6 +324,7 @@ def evaluate(pairs: list[DeepPCBPair], config: Parameters, minimum: int, dataset
             },
             "defect_boards": positive_boards,
             "predicted_defect_boards": detected_boards[mode],
+            "defect_boards_cleared_without_findings": escaped_boards[mode],
             "board_detected_rate": detected_boards[mode] / positive_boards if positive_boards else None,
             "alignment_methods": dict(methods) if mode == "orb" else {"none": len(pairs)},
             "alignment_rejections": alignment_rejections.total() if mode == "orb" else 0,
@@ -353,6 +356,7 @@ def synthetic_probes(pairs: list[DeepPCBPair], config: Parameters) -> tuple[dict
     methods: Counter[str] = Counter()
     successes_by_method: Counter[str] = Counter()
     errors: Counter[str] = Counter()
+    observations = []
     alignment_rejected = 0
     good_configs = {"selected": config, "no_edge_tolerance": replace(config, edge_tolerance_px=0)}
     good_findings: Counter[str] = Counter()
@@ -363,6 +367,7 @@ def synthetic_probes(pairs: list[DeepPCBPair], config: Parameters) -> tuple[dict
         library = GoldenLibrary(pairs[idx].golden)
         golden = library.get(None)
         warped, corners, warped_corners = _shifted(golden, rng, 2.0, 15.0, 0.02)
+        observation: dict[str, Any] = {"test_index": int(idx), "image": pairs[idx].image.name}
         try:
             result = align(warped, golden)
             recovered = cv2.perspectiveTransform(warped_corners, result.homography)
@@ -371,9 +376,12 @@ def synthetic_probes(pairs: list[DeepPCBPair], config: Parameters) -> tuple[dict
             max_errors.append(float(corner_errors.max()))
             methods[result.method] += 1
             successes_by_method[result.method] += bool(max_errors[-1] <= CORNER_LIMIT_PX)
+            observation.update(method=result.method, max_corner_error_px=max_errors[-1])
         except AlignmentError as exc:
             alignment_rejected += 1
             errors[str(exc)] += 1
+            observation["error"] = str(exc)
+        observations.append(observation)
         clean_warp, _, _ = _shifted(golden, rng, 1.0, 5.0, 0.01)
         contrast = rng.uniform(0.9, 1.1)
         brightness_offset = rng.uniform(-0.1, 0.1) * 255
@@ -430,6 +438,7 @@ def synthetic_probes(pairs: list[DeepPCBPair], config: Parameters) -> tuple[dict
             "methods": dict(methods),
             "successes_by_method": dict(successes_by_method),
             "rejection_reasons": dict(errors),
+            "observations": observations,
         },
         {
             "label": "synthetic perturbation of defect-free DeepPCB templates",
@@ -447,11 +456,48 @@ def synthetic_probes(pairs: list[DeepPCBPair], config: Parameters) -> tuple[dict
     )
 
 
+def compare_probes(before: dict[str, Any], after: dict[str, Any]) -> dict[str, int]:
+    """Compare the new policy to baseline geometry on exactly the same synthetic inputs."""
+    if before["success_max_corner_error_px"] != after["success_max_corner_error_px"]:
+        raise ValueError("Probe corner limits differ")
+    limit = after["success_max_corner_error_px"]
+    counts = {
+        "baseline_bad": 0,
+        "baseline_good": 0,
+        "baseline_bad_flagged": 0,
+        "baseline_bad_corrected": 0,
+        "baseline_bad_corrected_by_structural_similarity": 0,
+        "baseline_good_falsely_flagged": 0,
+        "baseline_good_now_above_limit": 0,
+    }
+    for old, new in zip(before["observations"], after["observations"], strict=True):
+        if (old["test_index"], old["image"]) != (new["test_index"], new["image"]):
+            raise ValueError("Probe inputs differ")
+        if "error" in old:
+            continue
+        rejected = "error" in new
+        if old["max_corner_error_px"] > limit:
+            counts["baseline_bad"] += 1
+            counts["baseline_bad_flagged"] += rejected
+            corrected = not rejected and new["max_corner_error_px"] <= limit
+            counts["baseline_bad_corrected"] += corrected
+            counts["baseline_bad_corrected_by_structural_similarity"] += corrected and (
+                new["method"] == "similarity"
+            )
+        else:
+            counts["baseline_good"] += 1
+            counts["baseline_good_falsely_flagged"] += rejected
+            counts["baseline_good_now_above_limit"] += not rejected and new["max_corner_error_px"] > limit
+    return counts
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     parser.add_argument("--limit", type=int, help="Use at most N pairs from each split for a quick run.")
     parser.add_argument("--output", type=Path, help="Override the JSON report path.")
+    parser.add_argument("--locked-from", type=Path, help="Use previously tuned detection parameters.")
+    parser.add_argument("--compare-to", type=Path, help="Pair probe outcomes with a previous report.")
     args = parser.parse_args()
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
@@ -462,7 +508,12 @@ def main() -> None:
     started_at = datetime.now(UTC).isoformat()
     start = perf_counter()
     trainval = read_split(args.dataset, "trainval", args.limit)
-    config, minimum, tuning = tune(trainval)
+    if args.locked_from:
+        locked = json.loads(args.locked_from.read_text(encoding="utf-8"))
+        config, minimum = Parameters(**locked["params"]), locked["minimum_box_px"]
+        tuning = {"locked_from": str(args.locked_from)}
+    else:
+        config, minimum, tuning = tune(trainval)
     test = read_split(args.dataset, "test", args.limit)
     test_results = evaluate(test, config, minimum, args.dataset)
     robustness, good = synthetic_probes(test, config)
@@ -490,6 +541,15 @@ def main() -> None:
         "alignment_robustness": robustness,
         "synthetic_good_false_rejects": good,
     }
+    if args.compare_to:
+        before = json.loads(args.compare_to.read_text(encoding="utf-8"))
+        for key in ("dataset", "split_sizes", "seed", "params", "minimum_box_px"):
+            if before[key] != report[key]:
+                raise ValueError(f"Cannot compare reports with different {key}")
+        report["alignment_policy_comparison"] = {
+            "baseline_report": str(args.compare_to),
+            **compare_probes(before["alignment_robustness"], robustness),
+        }
     name = "golden_deeppcb" if args.limit is None else "golden_deeppcb_quick"
     output = args.output or ROOT / "evaluation/reports" / f"{name}.json"
     output.parent.mkdir(parents=True, exist_ok=True)

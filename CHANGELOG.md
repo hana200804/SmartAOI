@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [0.3.0] - 2026-11-26
+
+### Thêm mới
+- Backend PyTorch CUDA cho `DetectorInspector` (`detector_backend: cuda`), tự quay về ONNX CPU có cảnh báo khi không có CUDA.
+- Ngưỡng xác nhận theo nguồn lỗi (`per_source_fail_confidence`) trong `DecisionRules`; recipe `deeppcb_golden_yolo`; đánh giá `evaluation/decision_line_deeppcb.py`.
+- Kiểm tra cấu trúc sau căn chỉnh golden (`vision/alignment/validation.py`), cache đặc trưng golden theo FOV, ECC thu nhỏ.
+- Fusion golden + PatchCore (`vision/anomaly/fusion.py`), recipe `visa_pcb2_fusion_demo`, nghiên cứu `evaluation/anomaly_escape_study.py`.
+- Vòng học chủ động: `training/active_learning/` (export ảnh REVIEW → YOLO/LabelMe, merge nhãn đã duyệt vào train).
+
+### Thay đổi
+- Recipe `deeppcb_demo` giữ golden-only vì YOLO không giảm lọt lỗi trên DeepPCB mà tăng loại oan.
+
 ## [0.2.0] - 2026-11-26
 
 ### Thêm mới

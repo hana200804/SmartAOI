@@ -1,0 +1,1260 @@
+{
+  "started_at_utc": "2026-11-26T09:00:53.125889+00:00",
+  "wall_seconds": 251.53142732299966,
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.12.15",
+    "opencv": "4.14.0",
+    "numpy": "2.2.6",
+    "logical_cpu_count": 12,
+    "opencv_threads": 1,
+    "opencv_opencl": false
+  },
+  "dataset": "/home/hau/Màn hình nền/Quanta/SmartAOI/datasets/raw/deeppcb/PCBData",
+  "split_sizes": {
+    "trainval": 1000,
+    "test": 500
+  },
+  "limit": null,
+  "seed": 1234,
+  "iou_strictly_above": 0.33,
+  "params": {
+    "diff_threshold": 95,
+    "edge_tolerance_px": 2,
+    "min_defect_area_px": 6,
+    "morph_kernel": 3,
+    "ssim_threshold": 0.8
+  },
+  "minimum_box_px": 40,
+  "tuning": {
+    "locked_from": "evaluation/reports/golden_deeppcb.json"
+  },
+  "test": {
+    "none": {
+      "strict": {
+        "class_agnostic": {
+          "tp": 129,
+          "fp": 3596,
+          "fn": 3011,
+          "precision": 0.03463087248322148,
+          "recall": 0.0410828025477707,
+          "f1": 0.03758193736343773
+        },
+        "per_polarity": {
+          "missing_material": {
+            "tp": 0,
+            "fp": 1835,
+            "fn": 1715,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "extra_material": {
+            "tp": 0,
+            "fp": 1890,
+            "fn": 1425,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "per_original_class_localization_recall": {
+          "open": {
+            "matched": 27,
+            "total": 659,
+            "recall": 0.0409711684370258
+          },
+          "short": {
+            "matched": 13,
+            "total": 478,
+            "recall": 0.027196652719665274
+          },
+          "mousebite": {
+            "matched": 6,
+            "total": 586,
+            "recall": 0.010238907849829351
+          },
+          "spur": {
+            "matched": 1,
+            "total": 483,
+            "recall": 0.002070393374741201
+          },
+          "copper": {
+            "matched": 66,
+            "total": 464,
+            "recall": 0.14224137931034483
+          },
+          "pin-hole": {
+            "matched": 16,
+            "total": 470,
+            "recall": 0.03404255319148936
+          }
+        },
+        "localized_defect_boards": 101,
+        "localized_board_rate": 0.202
+      },
+      "convention_matched": {
+        "minimum_box_px": 40,
+        "class_agnostic": {
+          "tp": 2940,
+          "fp": 785,
+          "fn": 200,
+          "precision": 0.789261744966443,
+          "recall": 0.9363057324840764,
+          "f1": 0.8565185724690458
+        },
+        "per_polarity": {
+          "missing_material": {
+            "tp": 1,
+            "fp": 1834,
+            "fn": 1714,
+            "precision": 0.0005449591280653951,
+            "recall": 0.0005830903790087463,
+            "f1": 0.0005633802816901409
+          },
+          "extra_material": {
+            "tp": 4,
+            "fp": 1886,
+            "fn": 1421,
+            "precision": 0.0021164021164021165,
+            "recall": 0.002807017543859649,
+            "f1": 0.0024132730015082957
+          }
+        },
+        "per_original_class_localization_recall": {
+          "open": {
+            "matched": 556,
+            "total": 659,
+            "recall": 0.8437025796661608
+          },
+          "short": {
+            "matched": 429,
+            "total": 478,
+            "recall": 0.897489539748954
+          },
+          "mousebite": {
+            "matched": 553,
+            "total": 586,
+            "recall": 0.9436860068259386
+          },
+          "spur": {
+            "matched": 468,
+            "total": 483,
+            "recall": 0.968944099378882
+          },
+          "copper": {
+            "matched": 464,
+            "total": 464,
+            "recall": 1.0
+          },
+          "pin-hole": {
+            "matched": 470,
+            "total": 470,
+            "recall": 1.0
+          }
+        },
+        "localized_defect_boards": 500,
+        "localized_board_rate": 1.0
+      },
+      "localization_hit_rate": {
+        "gt_hit": 2950,
+        "predictions_hit": 3009,
+        "predictions": 3725,
+        "ground_truth": 3140,
+        "ground_truth_with_detection_center_rate": 0.9394904458598726,
+        "detection_centers_inside_ground_truth_rate": 0.8077852348993289
+      },
+      "defect_boards": 500,
+      "predicted_defect_boards": 500,
+      "defect_boards_cleared_without_findings": 0,
+      "board_detected_rate": 1.0,
+      "alignment_methods": {
+        "none": 500
+      },
+      "alignment_rejections": 0,
+      "alignment_rejection_reasons": {},
+      "inspector_latency_ms": {
+        "mean": 17.896085876105644,
+        "p50": 15.529394002442132,
+        "p95": 36.667834349100296,
+        "p99": 45.884503932029475,
+        "max": 50.88807399806683
+      },
+      "strict_failure_cases": {
+        "missed": {
+          "image": "group90100/90100/90100009_test.jpg",
+          "count": 13,
+          "example": {
+            "label": "open",
+            "box": {
+              "x": 365,
+              "y": 9,
+              "w": 38,
+              "h": 40
+            }
+          },
+          "best_iou": 0.02763157894736842
+        },
+        "false_positives": {
+          "image": "group12300/12300/12300244_test.jpg",
+          "count": 59,
+          "example": {
+            "defect_type": "extra_material",
+            "confidence": 0.8403,
+            "bbox": {
+              "x": 268,
+              "y": 245,
+              "w": 7,
+              "h": 4
+            },
+            "source": "golden",
+            "roi_name": null,
+            "area_px": 11,
+            "extra": {
+              "mean_abs_diff": 201.44444444444443,
+              "mean_signed_diff": 201.44444444444443,
+              "mean_tolerance_diff": 173.83333333333331,
+              "ssim": 0.0011074248185549448
+            }
+          },
+          "best_iou": 0.026923076923076925
+        },
+        "wrong_polarity": {
+          "image": "group44000/44000/44000020_test.jpg",
+          "count": 4,
+          "expected": {
+            "label": "pin-hole",
+            "polarity": "missing_material",
+            "box": {
+              "x": 269,
+              "y": 32,
+              "w": 26,
+              "h": 26
+            }
+          },
+          "prediction": {
+            "defect_type": "extra_material",
+            "confidence": 0.7692,
+            "bbox": {
+              "x": 268,
+              "y": 31,
+              "w": 29,
+              "h": 29
+            },
+            "source": "golden",
+            "roi_name": null,
+            "area_px": 780,
+            "extra": {
+              "mean_abs_diff": 137.44868035190615,
+              "mean_signed_diff": 137.44868035190615,
+              "mean_tolerance_diff": 137.31378299120234,
+              "ssim": 8.123784761499502e-05
+            }
+          },
+          "iou": 0.8038049940546967
+        }
+      }
+    },
+    "orb": {
+      "strict": {
+        "class_agnostic": {
+          "tp": 151,
+          "fp": 2374,
+          "fn": 2989,
+          "precision": 0.0598019801980198,
+          "recall": 0.048089171974522296,
+          "f1": 0.053309796999117386
+        },
+        "per_polarity": {
+          "missing_material": {
+            "tp": 0,
+            "fp": 1187,
+            "fn": 1715,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "extra_material": {
+            "tp": 0,
+            "fp": 1338,
+            "fn": 1425,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "per_original_class_localization_recall": {
+          "open": {
+            "matched": 24,
+            "total": 659,
+            "recall": 0.036418816388467376
+          },
+          "short": {
+            "matched": 14,
+            "total": 478,
+            "recall": 0.029288702928870293
+          },
+          "mousebite": {
+            "matched": 5,
+            "total": 586,
+            "recall": 0.008532423208191127
+          },
+          "spur": {
+            "matched": 1,
+            "total": 483,
+            "recall": 0.002070393374741201
+          },
+          "copper": {
+            "matched": 78,
+            "total": 464,
+            "recall": 0.16810344827586207
+          },
+          "pin-hole": {
+            "matched": 29,
+            "total": 470,
+            "recall": 0.06170212765957447
+          }
+        },
+        "localized_defect_boards": 118,
+        "localized_board_rate": 0.236
+      },
+      "convention_matched": {
+        "minimum_box_px": 40,
+        "class_agnostic": {
+          "tp": 2352,
+          "fp": 173,
+          "fn": 788,
+          "precision": 0.9314851485148515,
+          "recall": 0.7490445859872611,
+          "f1": 0.8303618711385702
+        },
+        "per_polarity": {
+          "missing_material": {
+            "tp": 0,
+            "fp": 1187,
+            "fn": 1715,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "extra_material": {
+            "tp": 2,
+            "fp": 1336,
+            "fn": 1423,
+            "precision": 0.0014947683109118087,
+            "recall": 0.0014035087719298245,
+            "f1": 0.0014477017734346724
+          }
+        },
+        "per_original_class_localization_recall": {
+          "open": {
+            "matched": 442,
+            "total": 659,
+            "recall": 0.6707132018209409
+          },
+          "short": {
+            "matched": 359,
+            "total": 478,
+            "recall": 0.7510460251046025
+          },
+          "mousebite": {
+            "matched": 440,
+            "total": 586,
+            "recall": 0.7508532423208191
+          },
+          "spur": {
+            "matched": 376,
+            "total": 483,
+            "recall": 0.7784679089026915
+          },
+          "copper": {
+            "matched": 368,
+            "total": 464,
+            "recall": 0.7931034482758621
+          },
+          "pin-hole": {
+            "matched": 367,
+            "total": 470,
+            "recall": 0.7808510638297872
+          }
+        },
+        "localized_defect_boards": 393,
+        "localized_board_rate": 0.786
+      },
+      "localization_hit_rate": {
+        "gt_hit": 2355,
+        "predictions_hit": 2402,
+        "predictions": 2525,
+        "ground_truth": 3140,
+        "ground_truth_with_detection_center_rate": 0.75,
+        "detection_centers_inside_ground_truth_rate": 0.9512871287128712
+      },
+      "defect_boards": 500,
+      "predicted_defect_boards": 393,
+      "defect_boards_cleared_without_findings": 0,
+      "board_detected_rate": 0.786,
+      "alignment_methods": {
+        "orb+ecc": 336,
+        "phase+ecc": 5,
+        "template": 33,
+        "orb": 19
+      },
+      "alignment_rejections": 107,
+      "alignment_rejection_reasons": {
+        "Registered structure has excessive residual motion (5.14 px)": 1,
+        "Too few structural anchors to verify perspective (1.80 px)": 1,
+        "orb registration failed: No registration descriptors; template: Insufficient texture for template registration; phase/ECC: Registered image correlation is too low (0.869)": 1,
+        "Too few structural anchors to verify perspective (2.88 px)": 2,
+        "Registered structure has excessive residual motion (2.72 px)": 1,
+        "Too few structural anchors to verify perspective (12.34 px)": 1,
+        "Too few structural anchors to verify perspective (1.29 px)": 1,
+        "Too few structural anchors to verify perspective (2.83 px)": 3,
+        "orb registration failed: Too few registration inliers (5/14); template: Ambiguous template registration peak; phase/ECC: Homography has excessive perspective distortion": 1,
+        "orb registration failed: Too few registration inliers (9/17); template: Ambiguous template registration peak; phase/ECC: Homography flips or excessively distorts the board": 1,
+        "Too few structural anchors to verify perspective (20.88 px)": 1,
+        "Too few structural anchors to verify perspective (16.10 px)": 1,
+        "Too few structural anchors to verify perspective (4.58 px)": 1,
+        "Too few structural anchors to verify perspective (4.52 px)": 1,
+        "orb registration failed: No registration descriptors; template: Ambiguous template registration peak; phase/ECC: Insufficient spatial texture for phase/ECC registration": 1,
+        "Too few structural anchors to verify perspective (7.37 px)": 1,
+        "Too few structural anchors to verify perspective (5.57 px)": 1,
+        "orb registration failed: Only 3 distinct registration matches; template: Ambiguous template registration peak; phase/ECC: Insufficient spatial texture for phase/ECC registration": 1,
+        "orb registration failed: Only 6 distinct registration matches; template: Ambiguous template registration peak; phase/ECC: Homography has excessive perspective distortion": 1,
+        "Too few structural anchors to verify perspective (2.92 px)": 1,
+        "Too few structural anchors to verify perspective (2.52 px)": 1,
+        "Too few structural anchors to verify perspective (1.40 px)": 2,
+        "Too few structural anchors to verify perspective (1.69 px)": 1,
+        "Too few structural anchors to verify perspective (2.00 px)": 1,
+        "Too few structural anchors to verify perspective (1.31 px)": 1,
+        "Too few structural anchors to verify perspective (2.15 px)": 1,
+        "Too few structural anchors to verify perspective (1.99 px)": 1,
+        "Too few structural anchors to verify perspective (4.92 px)": 1,
+        "Too few structural anchors to verify perspective (10.80 px)": 1,
+        "Too few structural anchors to verify perspective (1.30 px)": 2,
+        "Too few structural anchors to verify perspective (7.90 px)": 1,
+        "Too few structural anchors to verify perspective (12.55 px)": 1,
+        "Too few structural anchors to verify perspective (5.49 px)": 1,
+        "Too few structural anchors to verify perspective (13.36 px)": 1,
+        "Too few structural anchors to verify perspective (29.66 px)": 1,
+        "Too few structural anchors to verify perspective (6.40 px)": 2,
+        "Too few structural anchors to verify perspective (3.52 px)": 1,
+        "Too few structural anchors to verify perspective (10.55 px)": 1,
+        "Too few structural anchors to verify perspective (21.48 px)": 1,
+        "Too few structural anchors to verify perspective (9.67 px)": 1,
+        "Too few structural anchors to verify perspective (2.16 px)": 1,
+        "Too few structural anchors to verify perspective (1.13 px)": 2,
+        "Too few structural anchors to verify perspective (14.86 px)": 1,
+        "Too few structural anchors to verify perspective (1.14 px)": 1,
+        "Too few structural anchors to verify perspective (2.24 px)": 1,
+        "Too few structural anchors to verify perspective (2.23 px)": 1,
+        "Too few structural anchors to verify perspective (1.54 px)": 1,
+        "Too few structural anchors to verify perspective (3.00 px)": 1,
+        "Too few structural anchors to verify perspective (2.26 px)": 1,
+        "Too few structural anchors to verify perspective (1.65 px)": 1,
+        "Too few structural anchors to verify perspective (1.77 px)": 1,
+        "Too few structural anchors to verify perspective (3.27 px)": 1,
+        "Too few structural anchors to verify perspective (2.06 px)": 2,
+        "Too few structural anchors to verify perspective (4.21 px)": 1,
+        "Too few structural anchors to verify perspective (11.17 px)": 1,
+        "Too few structural anchors to verify perspective (1.21 px)": 1,
+        "Too few structural anchors to verify perspective (1.04 px)": 1,
+        "Too few structural anchors to verify perspective (3.40 px)": 1,
+        "Too few structural anchors to verify perspective (5.12 px)": 1,
+        "Too few structural anchors to verify perspective (1.36 px)": 1,
+        "Too few structural anchors to verify perspective (1.45 px)": 1,
+        "Too few structural anchors to verify perspective (1.46 px)": 1,
+        "Too few structural anchors to verify perspective (2.78 px)": 2,
+        "Too few structural anchors to verify perspective (1.32 px)": 2,
+        "Too few structural anchors to verify perspective (2.67 px)": 1,
+        "Too few structural anchors to verify perspective (2.14 px)": 1,
+        "Too few structural anchors to verify perspective (3.17 px)": 1,
+        "Too few structural anchors to verify perspective (1.09 px)": 1,
+        "Too few structural anchors to verify perspective (1.59 px)": 1,
+        "Too few structural anchors to verify perspective (1.15 px)": 1,
+        "Too few structural anchors to verify perspective (1.90 px)": 1,
+        "Too few structural anchors to verify perspective (1.68 px)": 1,
+        "Too few structural anchors to verify perspective (7.01 px)": 1,
+        "Too few structural anchors to verify perspective (1.08 px)": 1,
+        "Too few structural anchors to verify perspective (2.32 px)": 2,
+        "Too few structural anchors to verify perspective (1.10 px)": 1,
+        "Too few structural anchors to verify perspective (23.63 px)": 1,
+        "Too few structural anchors to verify perspective (3.97 px)": 1,
+        "Too few structural anchors to verify perspective (1.88 px)": 1,
+        "Too few structural anchors to verify perspective (3.57 px)": 1,
+        "Too few structural anchors to verify perspective (1.85 px)": 1,
+        "Too few structural anchors to verify perspective (1.34 px)": 1,
+        "Too few structural anchors to verify perspective (1.84 px)": 1,
+        "Too few structural anchors to verify perspective (2.21 px)": 1,
+        "Too few structural anchors to verify perspective (3.02 px)": 1,
+        "Too few structural anchors to verify perspective (4.19 px)": 1,
+        "Too few structural anchors to verify perspective (5.98 px)": 1,
+        "Too few structural anchors to verify perspective (2.79 px)": 1,
+        "Too few structural anchors to verify perspective (2.89 px)": 1,
+        "Too few structural anchors to verify perspective (3.21 px)": 2,
+        "Too few structural anchors to verify perspective (1.25 px)": 1,
+        "Too few structural anchors to verify perspective (2.19 px)": 1,
+        "Too few structural anchors to verify perspective (8.64 px)": 1,
+        "Too few structural anchors to verify perspective (14.68 px)": 1,
+        "Too few structural anchors to verify perspective (1.66 px)": 1
+      },
+      "inspector_latency_ms": {
+        "mean": 296.54717718606116,
+        "p50": 255.25531099992804,
+        "p95": 515.97806600148,
+        "p99": 893.5627625810924,
+        "max": 3240.280806996452
+      },
+      "strict_failure_cases": {
+        "missed": {
+          "image": "group90100/90100/90100009_test.jpg",
+          "count": 13,
+          "example": {
+            "label": "open",
+            "box": {
+              "x": 365,
+              "y": 9,
+              "w": 38,
+              "h": 40
+            }
+          },
+          "best_iou": 0.039473684210526314
+        },
+        "false_positives": {
+          "image": "group44000/44000/44000020_test.jpg",
+          "count": 44,
+          "example": {
+            "defect_type": "extra_material",
+            "confidence": 0.7502,
+            "bbox": {
+              "x": 339,
+              "y": 597,
+              "w": 35,
+              "h": 6
+            },
+            "source": "golden",
+            "roi_name": null,
+            "area_px": 72,
+            "extra": {
+              "mean_abs_diff": 127.62037037037037,
+              "mean_signed_diff": 127.62037037037037,
+              "mean_tolerance_diff": 127.62037037037037,
+              "ssim": 1.8685729342164616e-05
+            }
+          },
+          "best_iou": 0.031725049570389956
+        },
+        "wrong_polarity": {
+          "image": "group44000/44000/44000019_test.jpg",
+          "count": 3,
+          "expected": {
+            "label": "short",
+            "polarity": "extra_material",
+            "box": {
+              "x": 73,
+              "y": 291,
+              "w": 63,
+              "h": 67
+            }
+          },
+          "prediction": {
+            "defect_type": "missing_material",
+            "confidence": 0.9532,
+            "bbox": {
+              "x": 83,
+              "y": 301,
+              "w": 45,
+              "h": 45
+            },
+            "source": "golden",
+            "roi_name": null,
+            "area_px": 458,
+            "extra": {
+              "mean_abs_diff": 249.51785714285714,
+              "mean_signed_diff": -249.51785714285714,
+              "mean_tolerance_diff": 231.6051587301587,
+              "ssim": 0.0017889091039076028
+            }
+          },
+          "iou": 0.47974413646055436
+        }
+      }
+    }
+  },
+  "alignment_robustness": {
+    "label": "synthetic perturbation",
+    "samples": 100,
+    "rotation_deg": 2.0,
+    "shift_px_per_axis": 15.0,
+    "scale_delta": 0.02,
+    "success_max_corner_error_px": 1.5,
+    "successes": 88,
+    "success_rate": 0.88,
+    "returned_transforms": 88,
+    "registration_rejections": 12,
+    "returned_above_corner_limit": 0,
+    "mean_corner_error_px": {
+      "mean": 0.28453400693516334,
+      "p50": 0.24650025367736816,
+      "p95": 0.6511901706457135,
+      "p99": 0.8080319237709043,
+      "max": 0.8645769953727722
+    },
+    "max_corner_error_px": {
+      "mean": 0.4955564769228328,
+      "p50": 0.4300284683704376,
+      "p95": 1.1871302008628846,
+      "p99": 1.3458993804454802,
+      "max": 1.3959598541259766
+    },
+    "methods": {
+      "orb+ecc": 84,
+      "orb": 4
+    },
+    "successes_by_method": {
+      "orb+ecc": 84,
+      "orb": 4
+    },
+    "rejection_reasons": {
+      "Registered structure has excessive residual motion (2.28 px)": 1,
+      "Registered structure has excessive residual motion (11.93 px)": 1,
+      "Too few structural anchors to verify perspective (1.81 px)": 1,
+      "Registered structure has excessive residual motion (12.55 px)": 1,
+      "Registered structure has excessive residual motion (1.54 px)": 1,
+      "Too few structural anchors to verify perspective (1.99 px)": 1,
+      "orb registration failed: No registration descriptors; template: Ambiguous template registration peak; phase/ECC: Insufficient spatial texture for phase/ECC registration": 1,
+      "orb registration failed: Registration inliers are confined to a small part of the board; template: Ambiguous template registration peak; phase/ECC: Insufficient spatial texture for phase/ECC registration": 1,
+      "orb registration failed: No registration descriptors; template: Insufficient texture for template registration; phase/ECC: Weak or out-of-range phase estimate (0.023)": 1,
+      "Registered structure has excessive residual motion (2.98 px)": 1,
+      "Registered structure has excessive residual motion (24.10 px)": 1,
+      "Registered structure has excessive residual motion (13.08 px)": 1
+    },
+    "observations": [
+      {
+        "test_index": 86,
+        "image": "92000117_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.3854953348636627
+      },
+      {
+        "test_index": 491,
+        "image": "12000085_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.3044557571411133
+      },
+      {
+        "test_index": 169,
+        "image": "90100001_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 1.3384190797805786
+      },
+      {
+        "test_index": 476,
+        "image": "12300239_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.11722762882709503
+      },
+      {
+        "test_index": 80,
+        "image": "92000111_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.3535265326499939
+      },
+      {
+        "test_index": 220,
+        "image": "90100060_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.2781001925468445
+      },
+      {
+        "test_index": 182,
+        "image": "90100016_test.jpg",
+        "error": "Registered structure has excessive residual motion (2.28 px)"
+      },
+      {
+        "test_index": 319,
+        "image": "12100132_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.3347873091697693
+      },
+      {
+        "test_index": 161,
+        "image": "44000055_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.2855037748813629
+      },
+      {
+        "test_index": 378,
+        "image": "12100191_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.5189592838287354
+      },
+      {
+        "test_index": 303,
+        "image": "12100061_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.5792003870010376
+      },
+      {
+        "test_index": 233,
+        "image": "90100075_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.14441722631454468
+      },
+      {
+        "test_index": 399,
+        "image": "12300071_test.jpg",
+        "error": "Registered structure has excessive residual motion (11.93 px)"
+      },
+      {
+        "test_index": 411,
+        "image": "12300113_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.31169095635414124
+      },
+      {
+        "test_index": 441,
+        "image": "12300144_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.8661627769470215
+      },
+      {
+        "test_index": 412,
+        "image": "12300114_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.16093133389949799
+      },
+      {
+        "test_index": 42,
+        "image": "13000206_test.jpg",
+        "error": "Too few structural anchors to verify perspective (1.81 px)"
+      },
+      {
+        "test_index": 422,
+        "image": "12300124_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.5328290462493896
+      },
+      {
+        "test_index": 212,
+        "image": "90100051_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.08372610807418823
+      },
+      {
+        "test_index": 41,
+        "image": "13000205_test.jpg",
+        "error": "Registered structure has excessive residual motion (12.55 px)"
+      },
+      {
+        "test_index": 404,
+        "image": "12300076_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.7241803407669067
+      },
+      {
+        "test_index": 382,
+        "image": "12100195_test.jpg",
+        "method": "orb",
+        "max_corner_error_px": 0.1961352527141571
+      },
+      {
+        "test_index": 197,
+        "image": "90100033_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.6710476875305176
+      },
+      {
+        "test_index": 369,
+        "image": "12100182_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.7004770040512085
+      },
+      {
+        "test_index": 328,
+        "image": "12100141_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.5246516466140747
+      },
+      {
+        "test_index": 27,
+        "image": "20085318_test.jpg",
+        "error": "Registered structure has excessive residual motion (1.54 px)"
+      },
+      {
+        "test_index": 186,
+        "image": "90100020_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.1908929944038391
+      },
+      {
+        "test_index": 299,
+        "image": "12100057_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.8219518065452576
+      },
+      {
+        "test_index": 447,
+        "image": "12300150_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.5496412515640259
+      },
+      {
+        "test_index": 372,
+        "image": "12100185_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 1.1892800331115723
+      },
+      {
+        "test_index": 207,
+        "image": "90100045_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.2540271580219269
+      },
+      {
+        "test_index": 326,
+        "image": "12100139_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.7016910910606384
+      },
+      {
+        "test_index": 69,
+        "image": "00041217_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 1.2890132665634155
+      },
+      {
+        "test_index": 183,
+        "image": "90100017_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.18819758296012878
+      },
+      {
+        "test_index": 421,
+        "image": "12300123_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.35105398297309875
+      },
+      {
+        "test_index": 246,
+        "image": "12100004_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.598054051399231
+      },
+      {
+        "test_index": 18,
+        "image": "20085309_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.35712680220603943
+      },
+      {
+        "test_index": 465,
+        "image": "12300227_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.21569757163524628
+      },
+      {
+        "test_index": 153,
+        "image": "44000047_test.jpg",
+        "error": "Too few structural anchors to verify perspective (1.99 px)"
+      },
+      {
+        "test_index": 45,
+        "image": "13000209_test.jpg",
+        "error": "orb registration failed: No registration descriptors; template: Ambiguous template registration peak; phase/ECC: Insufficient spatial texture for phase/ECC registration"
+      },
+      {
+        "test_index": 275,
+        "image": "12100033_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.32863450050354004
+      },
+      {
+        "test_index": 113,
+        "image": "50600074_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.18742811679840088
+      },
+      {
+        "test_index": 363,
+        "image": "12100176_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.7346352934837341
+      },
+      {
+        "test_index": 374,
+        "image": "12100187_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.00988265685737133
+      },
+      {
+        "test_index": 56,
+        "image": "00041204_test.jpg",
+        "method": "orb",
+        "max_corner_error_px": 0.6367390155792236
+      },
+      {
+        "test_index": 242,
+        "image": "12100000_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.7731478214263916
+      },
+      {
+        "test_index": 437,
+        "image": "12300139_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.3996254801750183
+      },
+      {
+        "test_index": 342,
+        "image": "12100155_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.8252443671226501
+      },
+      {
+        "test_index": 398,
+        "image": "12300070_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 1.1831376552581787
+      },
+      {
+        "test_index": 115,
+        "image": "50600076_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.11156071722507477
+      },
+      {
+        "test_index": 4,
+        "image": "20085295_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.4783259332180023
+      },
+      {
+        "test_index": 470,
+        "image": "12300232_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.8078032732009888
+      },
+      {
+        "test_index": 100,
+        "image": "50600061_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.1589783877134323
+      },
+      {
+        "test_index": 107,
+        "image": "50600068_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.2679067552089691
+      },
+      {
+        "test_index": 48,
+        "image": "13000212_test.jpg",
+        "error": "orb registration failed: Registration inliers are confined to a small part of the board; template: Ambiguous template registration peak; phase/ECC: Insufficient spatial texture for phase/ECC registration"
+      },
+      {
+        "test_index": 321,
+        "image": "12100134_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.005282979924231768
+      },
+      {
+        "test_index": 392,
+        "image": "12300064_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.9017282128334045
+      },
+      {
+        "test_index": 431,
+        "image": "12300133_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.22001373767852783
+      },
+      {
+        "test_index": 296,
+        "image": "12100054_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.7548519968986511
+      },
+      {
+        "test_index": 75,
+        "image": "77000102_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.78538978099823
+      },
+      {
+        "test_index": 20,
+        "image": "20085311_test.jpg",
+        "error": "orb registration failed: No registration descriptors; template: Insufficient texture for template registration; phase/ECC: Weak or out-of-range phase estimate (0.023)"
+      },
+      {
+        "test_index": 132,
+        "image": "44000025_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.4217280447483063
+      },
+      {
+        "test_index": 373,
+        "image": "12100186_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.19693346321582794
+      },
+      {
+        "test_index": 106,
+        "image": "50600067_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.10582658648490906
+      },
+      {
+        "test_index": 418,
+        "image": "12300120_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.43832889199256897
+      },
+      {
+        "test_index": 273,
+        "image": "12100031_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.4509109854698181
+      },
+      {
+        "test_index": 224,
+        "image": "90100065_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.7489926218986511
+      },
+      {
+        "test_index": 62,
+        "image": "00041210_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 1.0060439109802246
+      },
+      {
+        "test_index": 97,
+        "image": "50600058_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.2701416313648224
+      },
+      {
+        "test_index": 290,
+        "image": "12100048_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.499210387468338
+      },
+      {
+        "test_index": 401,
+        "image": "12300073_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 1.1476167440414429
+      },
+      {
+        "test_index": 402,
+        "image": "12300074_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.507071316242218
+      },
+      {
+        "test_index": 81,
+        "image": "92000112_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.15939444303512573
+      },
+      {
+        "test_index": 1,
+        "image": "20085292_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.44225770235061646
+      },
+      {
+        "test_index": 460,
+        "image": "12300222_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.00901090633124113
+      },
+      {
+        "test_index": 368,
+        "image": "12100181_test.jpg",
+        "error": "Registered structure has excessive residual motion (2.98 px)"
+      },
+      {
+        "test_index": 136,
+        "image": "44000029_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.6285231709480286
+      },
+      {
+        "test_index": 239,
+        "image": "90100083_test.jpg",
+        "error": "Registered structure has excessive residual motion (24.10 px)"
+      },
+      {
+        "test_index": 258,
+        "image": "12100016_test.jpg",
+        "method": "orb",
+        "max_corner_error_px": 0.37547633051872253
+      },
+      {
+        "test_index": 208,
+        "image": "90100046_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.35019493103027344
+      },
+      {
+        "test_index": 72,
+        "image": "00041220_test.jpg",
+        "method": "orb",
+        "max_corner_error_px": 1.3959598541259766
+      },
+      {
+        "test_index": 367,
+        "image": "12100180_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.5701240301132202
+      },
+      {
+        "test_index": 396,
+        "image": "12300068_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.8640927672386169
+      },
+      {
+        "test_index": 88,
+        "image": "92000119_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.4644108712673187
+      },
+      {
+        "test_index": 346,
+        "image": "12100159_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.20609280467033386
+      },
+      {
+        "test_index": 130,
+        "image": "44000023_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.420632928609848
+      },
+      {
+        "test_index": 26,
+        "image": "20085317_test.jpg",
+        "error": "Registered structure has excessive residual motion (13.08 px)"
+      },
+      {
+        "test_index": 381,
+        "image": "12100194_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.7785531878471375
+      },
+      {
+        "test_index": 466,
+        "image": "12300228_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.3152604401111603
+      },
+      {
+        "test_index": 285,
+        "image": "12100043_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.6099853515625
+      },
+      {
+        "test_index": 486,
+        "image": "12000001_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.5293025374412537
+      },
+      {
+        "test_index": 462,
+        "image": "12300224_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.07674933969974518
+      },
+      {
+        "test_index": 222,
+        "image": "90100062_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 1.2992968559265137
+      },
+      {
+        "test_index": 206,
+        "image": "90100044_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.06268930435180664
+      },
+      {
+        "test_index": 71,
+        "image": "00041219_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.8146105408668518
+      },
+      {
+        "test_index": 110,
+        "image": "50600071_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.23059740662574768
+      },
+      {
+        "test_index": 468,
+        "image": "12300230_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.40937668085098267
+      },
+      {
+        "test_index": 330,
+        "image": "12100143_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.6612626910209656
+      },
+      {
+        "test_index": 199,
+        "image": "90100036_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.08626993745565414
+      },
+      {
+        "test_index": 498,
+        "image": "12000204_test.jpg",
+        "method": "orb+ecc",
+        "max_corner_error_px": 0.36717143654823303
+      }
+    ]
+  },
+  "synthetic_good_false_rejects": {
+    "label": "synthetic perturbation of defect-free DeepPCB templates",
+    "samples": 100,
+    "rotation_deg": 1.0,
+    "shift_px_per_axis": 5.0,
+    "scale_delta": 0.01,
+    "contrast_delta": 0.1,
+    "brightness_offset_fraction_of_255": 0.1,
+    "noise_sigma_gray_levels": 3,
+    "edge_tolerance_px": 2,
+    "boards_with_false_findings": 1,
+    "system_errors": 10,
+    "system_error_codes": {
+      "30": 10
+    },
+    "false_rejects": 11,
+    "false_reject_rate": 0.11,
+    "ablation_no_edge_tolerance": {
+      "edge_tolerance_px": 0,
+      "boards_with_false_findings": 1,
+      "system_errors": 10,
+      "system_error_codes": {
+        "30": 10
+      },
+      "false_rejects": 11,
+      "false_reject_rate": 0.11
+    },
+    "false_finding_boards_cleared_by_tolerance": 0
+  },
+  "alignment_policy_comparison": {
+    "baseline_report": "evaluation/reports/golden_deeppcb_before_alignment_guard.json",
+    "baseline_bad": 9,
+    "baseline_good": 88,
+    "baseline_bad_flagged": 8,
+    "baseline_bad_corrected": 1,
+    "baseline_good_falsely_flagged": 1,
+    "baseline_good_now_above_limit": 0
+  }
+}

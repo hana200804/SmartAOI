@@ -45,7 +45,11 @@ def _bump(version: tuple[int, int, int], level: Literal["patch", "minor", "major
 
 
 def config_hash(recipe: Recipe) -> str:
-    canonical = json.dumps(recipe.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+    data = recipe.model_dump(mode="json")
+    if not recipe.rules.per_source_fail_confidence:
+        # Preserve the inspection configuration identity of recipes without overrides.
+        del data["rules"]["per_source_fail_confidence"]
+    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode()).hexdigest()[:12]
 
 

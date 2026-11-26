@@ -232,17 +232,20 @@ def test_analytics_uses_filtered_kpi_and_exports(
             book.close()
 
 
+@pytest.mark.parametrize("recipe_name", ["deeppcb_demo", "deeppcb_golden_yolo"])
 def test_recipe_validates_roi_and_archives_version(
-    app: QApplication, runtime: tuple[AppContext, QtBridge]
+    app: QApplication, runtime: tuple[AppContext, QtBridge], recipe_name: str
 ) -> None:
     ctx, bridge = runtime
-    original = ctx.recipes.load("deeppcb_demo")
+    original = ctx.recipes.load(recipe_name)
     directory = ctx.root / original.golden_library
     directory.mkdir(parents=True)
     save_image(directory / "sample.png", np.full((640, 640, 3), 92, dtype=np.uint8))
     page = RecipesPage(ctx, bridge)
     page.on_show()
     _wait(app, lambda: page.recipe is not None)
+    page.recipe_list.setCurrentRow(ctx.recipes.list().index(recipe_name))
+    _wait(app, lambda: page.recipe is not None and page.recipe.name == recipe_name)
     assert page.roi.image_shape == (640, 640)
     page.general.inputs["description"].setText("Edited from GUI")
     page.tabs.setCurrentIndex(1)
@@ -258,6 +261,7 @@ def test_recipe_validates_roi_and_archives_version(
     _wait(app, lambda: page.recipe.version != original.version)
     saved = ctx.recipes.load(original.name)
     assert saved.description == "Edited from GUI" and saved.version == "1.0.1"
+    assert saved.rules.per_source_fail_confidence == original.rules.per_source_fail_confidence
     assert saved.rois[-1].name == "MARKING" and saved.rois[-1].edge_tolerance_px == 3
     archive = ctx.recipes.recipes_dir / ".history" / original.name / f"{original.version}.yaml"
     assert archive.is_file()

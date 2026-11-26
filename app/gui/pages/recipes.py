@@ -410,9 +410,8 @@ class RecipesPage(BasePage):
             part.strip() for part in rules["critical_defect_types"].split(",") if part.strip()
         ]
         data = recipe.model_dump()
-        data.update(
-            **self.general.values(), inspectors=self.inspectors.values(), rules=rules, rois=self.roi.rois
-        )
+        data["rules"].update(rules)
+        data.update(**self.general.values(), inspectors=self.inspectors.values(), rois=self.roi.rois)
         try:
             candidate = Recipe.model_validate(data)
         except ValidationError as error:

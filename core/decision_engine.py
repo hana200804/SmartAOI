@@ -17,6 +17,11 @@ def defect_threshold(defect: Defect, rules: DecisionRules) -> float:
     return rules.ignore_below
 
 
+def defect_fail_threshold(defect: Defect, rules: DecisionRules) -> float:
+    """Return the confidence needed to confirm a finding from this source."""
+    return rules.per_source_fail_confidence.get(defect.source, rules.fail_confidence)
+
+
 def _invalid_score(output: InspectorOutput) -> str | None:
     score = output.anomaly_score
     if score is not None and (not isfinite(score) or score < 0):
@@ -79,7 +84,7 @@ class DecisionEngine:
                 description = f"{kind} conf={defect.confidence:.2f}"
                 if defect.roi_name is not None:
                     description += f" roi={defect.roi_name}"
-                if defect.confidence < rules.fail_confidence:
+                if defect.confidence < defect_fail_threshold(defect, rules):
                     review.append(f"LOW_CONFIDENCE: {description}")
                     continue
 

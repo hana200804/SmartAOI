@@ -1,0 +1,104 @@
+{
+  "command": [
+    "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/.venv/bin/python",
+    "-m",
+    "benchmarks.bench_detector",
+    "--data",
+    "datasets/processed/deeppcb_yolo/official/data.yaml",
+    "--pt",
+    "models/deeppcb_yolo11n_official.pt",
+    "--onnx",
+    "models/deeppcb_yolo11n_official.onnx",
+    "--inspector",
+    "--sizes",
+    "640",
+    "--output",
+    "benchmarks/reports/detector_benchmark_yolo11n_official_inspector.json"
+  ],
+  "data": "datasets/processed/deeppcb_yolo/official/data.yaml",
+  "dataset": {
+    "protocol": "official",
+    "input_mode": "test",
+    "seed": 1234
+  },
+  "local_short_run_epochs": null,
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logical_cpus": 12,
+    "python": "3.12.15",
+    "opencv": "4.14.0",
+    "numpy": "2.2.6",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.218",
+    "onnxruntime": "1.32.0"
+  },
+  "images": [
+    "group44000_44000012",
+    "group20085_20085307",
+    "group12100_12100057",
+    "group12100_12100128",
+    "group12300_12300075",
+    "group77000_77000102",
+    "group20085_20085317",
+    "group00041_00041214",
+    "group12100_12100034",
+    "group44000_44000052",
+    "group20085_20085306",
+    "group77000_77000106",
+    "group00041_00041205",
+    "group20085_20085296",
+    "group77000_77000104",
+    "group90100_90100026"
+  ],
+  "settings": {
+    "runs": 200,
+    "warmup": 20,
+    "conf": 0.25,
+    "ap_conf": 0.001,
+    "iou": 0.5,
+    "threads": 2,
+    "seed": 1234
+  },
+  "quantized_accuracy": [],
+  "results": [
+    {
+      "backend": "onnxruntime",
+      "device": "cpu",
+      "imgsz": 640,
+      "model": "deeppcb_yolo11n_official.onnx+029de0c0e675 (onnxruntime/cpu)",
+      "entry_point": "DetectorInspector.inspect",
+      "latency_ms": {
+        "total": {
+          "mean": 47.75531098503052,
+          "p50": 47.39404850079154,
+          "p95": 50.74797790039155,
+          "p99": 54.07097000188514,
+          "max": 57.893436001904774
+        }
+      },
+      "fps": 20.940079320464736,
+      "peak_vram_allocated_bytes": null,
+      "gpu": null
+    },
+    {
+      "backend": "pytorch",
+      "device": "cuda:0",
+      "imgsz": 640,
+      "model": "deeppcb_yolo11n_official.pt+df099fdfec61 (pytorch/cuda:0)",
+      "entry_point": "DetectorInspector.inspect",
+      "latency_ms": {
+        "total": {
+          "mean": 7.3201569298908,
+          "p50": 7.205427498774952,
+          "p95": 8.007684702170081,
+          "p99": 8.1288995979412,
+          "max": 8.369980998395476
+        }
+      },
+      "fps": 136.60909316255842,
+      "peak_vram_allocated_bytes": 55804416,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    }
+  ]
+}

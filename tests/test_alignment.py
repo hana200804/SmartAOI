@@ -5,7 +5,7 @@ import pytest
 from core.errors import AlignmentError
 from core.models import BBox
 from vision.alignment import registration
-from vision.alignment.registration import AlignmentMethod, align, map_bbox_to_image
+from vision.alignment.registration import AlignmentMethod, AlignmentReference, align, map_bbox_to_image
 
 
 @pytest.mark.parametrize("method", ["orb", "akaze", "ecc"])
@@ -48,6 +48,64 @@ def test_low_texture_template_fallback() -> None:
     result = align(image, golden)
     assert result.method == "template"
     np.testing.assert_allclose(result.homography, [[1, 0, -8], [0, 1, 5], [0, 0, 1]])
+
+
+def test_exact_alignment_reuses_orb_features_without_ecc(
+    synthetic_board: np.ndarray, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def unexpected_refinement(*args: object) -> np.ndarray:
+        pytest.fail("An exact feature warp does not need ECC")
+
+    monkeypatch.setattr(registration, "_ecc", unexpected_refinement)
+    reference = AlignmentReference(synthetic_board)
+    keypoints, descriptors = reference.features("orb")
+    for _ in range(2):
+        result = align(synthetic_board, reference)
+        assert result.method == "orb"
+        np.testing.assert_array_equal(result.warped, synthetic_board)
+        reused_points, reused_descriptors = reference.features("orb")
+        assert keypoints is reused_points and descriptors is reused_descriptors
+    assert AlignmentReference(synthetic_board).features("orb")[1] is not descriptors
+
+
+def test_coarse_refinement_falls_back_when_structure_cannot_verify_it(
+    synthetic_board: np.ndarray, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    image = cv2.add(synthetic_board, (3, 3, 3, 0))
+    original_verify = registration.validate_structure
+    original_ecc = registration._ecc
+    checks = []
+
+    def coarse(gray: np.ndarray, reference: np.ndarray, matrix: np.ndarray) -> np.ndarray:
+        return matrix
+
+    def verify(
+        warped: np.ndarray,
+        reference: np.ndarray,
+        anchors: np.ndarray | None,
+        matrix: np.ndarray,
+        *,
+        verification_limit_px: float = 1.5,
+    ) -> bool:
+        if verification_limit_px < 1.5:
+            checks.append("inconclusive coarse check")
+            return False
+        return original_verify(warped, reference, anchors, matrix)
+
+    def full_ecc(gray: np.ndarray, reference: np.ndarray, matrix: np.ndarray) -> np.ndarray:
+        checks.append("full ECC")
+        return original_ecc(gray, reference, matrix)
+
+    monkeypatch.setattr(registration, "_coarse_ecc", coarse)
+    monkeypatch.setattr(registration, "validate_structure", verify)
+    monkeypatch.setattr(registration, "_ecc", full_ecc)
+    result = align(image, synthetic_board)
+    assert checks == ["inconclusive coarse check", "full ECC"]
+    assert result.method in ("orb", "orb+ecc")
+    coverage = cv2.warpPerspective(
+        np.full(image.shape[:2], 255, np.uint8), result.homography, image.shape[1::-1]
+    )
+    np.testing.assert_array_equal(result.footprint, cv2.compare(coverage, 255, cv2.CMP_EQ))
 
 
 def test_map_bbox_to_input() -> None:

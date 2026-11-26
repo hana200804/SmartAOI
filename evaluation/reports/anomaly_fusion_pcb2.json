@@ -1,0 +1,47 @@
+{
+  "command": ".venv/bin/python -u -m evaluation.anomaly_fusion_pcb2 --device cpu --build",
+  "device": "cpu",
+  "study": "evaluation/reports/anomaly_escape_study.json",
+  "test_partition": {
+    "normal": 60,
+    "anomalous": 60,
+    "paths_sha256": "bccb70c202b6ccfc979b9ab7e43fbac988939172341107c4a9821d4dc5f4fa53"
+  },
+  "recipe": "visa_pcb2_fusion_demo",
+  "recipe_version": "1.0.0",
+  "artifact": "models/patchcore_visa_pcb2_fusion.pt",
+  "artifact_version": "patchcore-resnet18-656cd7f9ecf5b488",
+  "review_threshold": 0.5,
+  "fail_threshold": 0.9576492264834789,
+  "system_errors": 0,
+  "matches_study": true,
+  "study_confusion": {
+    "good": {
+      "PASS": 54,
+      "FAIL": 0,
+      "REVIEW": 6
+    },
+    "defective": {
+      "PASS": 9,
+      "FAIL": 32,
+      "REVIEW": 19
+    }
+  },
+  "confusion": {
+    "good": {
+      "PASS": 54,
+      "FAIL": 0,
+      "REVIEW": 6
+    },
+    "defective": {
+      "PASS": 9,
+      "FAIL": 32,
+      "REVIEW": 19
+    }
+  },
+  "units": 120,
+  "escape_rate": 0.15,
+  "false_reject_rate": 0.0,
+  "review_rate": 0.20833333333333334,
+  "first_pass_auto_decision_rate": 0.7916666666666666
+}

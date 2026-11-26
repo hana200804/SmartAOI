@@ -10,17 +10,20 @@ from math import ceil, isfinite
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import torch
 from torch import Tensor
 
 from core.errors import InferenceError, ModelNotFoundError
 from vision.anomaly.backbone import FeatureBackbone, resolve_device
 from vision.anomaly.calibration import NormalScoreCalibration
+from vision.anomaly.fusion import GoldenBlobScore, GoldenFusion
 from vision.anomaly.padim import PaDiM
 from vision.anomaly.patchcore import PatchCore
 
 AnomalyModel = PatchCore | PaDiM
 ARTIFACT_VERSION = "1.0.0"
+FUSION_ARTIFACT_VERSION = "1.1.0"
 
 
 @dataclass(frozen=True)
@@ -30,6 +33,7 @@ class LoadedAnomalyArtifact:
     version: str
     calibration: NormalScoreCalibration | None
     train_info: dict[str, Any]
+    fusion: GoldenFusion | None = None
 
 
 def save_artifact(
@@ -40,11 +44,14 @@ def save_artifact(
     normalization_stats: dict[str, float],
     train_info: dict[str, Any],
     calibration: NormalScoreCalibration | None = None,
+    fusion: GoldenFusion | None = None,
 ) -> Path:
     if not isfinite(threshold) or threshold <= 0:
         raise ValueError("Artifact threshold must be positive and finite")
     if calibration is not None and threshold != calibration.review_raw:
         raise ValueError("Artifact threshold must match the normal calibration anchor")
+    if fusion is not None and (not isinstance(model, PatchCore) or calibration is None):
+        raise ValueError("Golden fusion requires calibrated PatchCore scores")
     if isinstance(model, PatchCore):
         method = "patchcore"
         settings = {
@@ -61,7 +68,7 @@ def save_artifact(
         raise ValueError("Cannot save an unfitted anomaly model")
 
     payload = {
-        "version": ARTIFACT_VERSION,
+        "version": FUSION_ARTIFACT_VERSION if fusion is not None else ARTIFACT_VERSION,
         "created_at": datetime.now(UTC).isoformat(),
         "method": method,
         "backbone": model.backbone.name,
@@ -77,6 +84,16 @@ def save_artifact(
     }
     if calibration is not None:
         payload["normal_score_calibration_v1"] = asdict(calibration)
+    if fusion is not None:
+        payload["golden_fusion_v1"] = {
+            "weight": fusion.weight,
+            "golden_calibration": asdict(fusion.golden_calibration),
+            "calibration": asdict(fusion.calibration),
+            **{
+                name: torch.from_numpy(np.ascontiguousarray(getattr(fusion.golden, name)))
+                for name in ("reference", "roi", "lower", "upper")
+            },
+        }
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=destination.parent, delete=False) as stream:
@@ -91,8 +108,6 @@ def save_artifact(
 
 
 def _restore(payload: dict[str, Any]) -> AnomalyModel:
-    if payload["version"] != ARTIFACT_VERSION:
-        raise ValueError(f"Unsupported anomaly artifact version: {payload['version']}")
     backbone = FeatureBackbone(payload["backbone"], weights=None, device="cpu", amp=payload["amp"])
     backbone.load_state_dict(payload["backbone_state"])
     backbone.weights_name = payload["weights"]
@@ -145,6 +160,12 @@ def read_artifact(path: str | Path, device: str | torch.device = "auto") -> Load
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
             stream.seek(0)
             payload = torch.load(stream, map_location="cpu", weights_only=True)
+        version = payload["version"]
+        if version not in {ARTIFACT_VERSION, FUSION_ARTIFACT_VERSION}:
+            raise ValueError(f"Unsupported anomaly artifact version: {version}")
+        is_fusion = version == FUSION_ARTIFACT_VERSION
+        if is_fusion != ("golden_fusion_v1" in payload):
+            raise ValueError("Artifact version and golden fusion configuration disagree")
         threshold = float(payload["threshold"])
         if not isfinite(threshold) or threshold <= 0:
             raise ValueError("Invalid anomaly calibration threshold")
@@ -155,6 +176,23 @@ def read_artifact(path: str | Path, device: str | torch.device = "auto") -> Load
         )
         if calibration is not None and threshold != calibration.review_raw:
             raise ValueError("Artifact threshold does not match the normal calibration anchor")
+        fusion = None
+        if is_fusion:
+            if payload["method"] != "patchcore" or calibration is None:
+                raise ValueError("Golden fusion requires calibrated PatchCore scores")
+            if str(device) not in {"auto", "cpu"}:
+                raise ValueError("This golden fusion artifact is calibrated for CPU inference")
+            device = "cpu"
+            config = payload["golden_fusion_v1"]
+            golden = GoldenBlobScore(
+                *(config[name].numpy() for name in ("reference", "roi", "lower", "upper"))
+            )
+            fusion = GoldenFusion(
+                golden,
+                NormalScoreCalibration(**config["golden_calibration"]),
+                NormalScoreCalibration(**config["calibration"]),
+                float(config["weight"]),
+            )
         model = _restore(payload).eval().to(resolve_device(device))
         return LoadedAnomalyArtifact(
             model,
@@ -162,6 +200,7 @@ def read_artifact(path: str | Path, device: str | torch.device = "auto") -> Load
             f"{payload['method']}-{model.backbone.name}-{digest[:16]}",
             calibration,
             payload.get("train_info", {}),
+            fusion,
         )
     except FileNotFoundError as error:
         raise ModelNotFoundError(f"Anomaly artifact not found: {path}") from error

@@ -1,0 +1,169 @@
+{
+  "command": [
+    "/home/hau/Màn hình nền/Quanta/SmartAOI/.venv/bin/python",
+    "-m",
+    "evaluation.decision_line_deeppcb"
+  ],
+  "dataset": "datasets/raw/deeppcb/PCBData",
+  "split": "official test",
+  "simulated": true,
+  "environment": {
+    "python": "3.12.15",
+    "opencv": "4.14.0",
+    "opencv_threads": 1,
+    "opencv_rng_seed": 1234,
+    "onnxruntime": "1.32.0"
+  },
+  "recipes": {
+    "golden_only": {
+      "name": "deeppcb_demo",
+      "version": "1.0.0",
+      "rules": {
+        "ignore_below": 0.25,
+        "fail_confidence": 0.6,
+        "per_source_fail_confidence": {},
+        "anomaly_review_threshold": 0.4,
+        "anomaly_fail_threshold": 0.6,
+        "critical_defect_types": [
+          "short",
+          "open",
+          "extra_material",
+          "missing_material"
+        ],
+        "max_defect_count": 0,
+        "max_defect_area_px": null,
+        "per_type": {},
+        "require_serial": false,
+        "on_system_error": "REVIEW",
+        "on_missing_inspector": "REVIEW"
+      }
+    },
+    "golden_and_detector": {
+      "name": "deeppcb_golden_yolo",
+      "version": "1.0.0",
+      "rules": {
+        "ignore_below": 0.25,
+        "fail_confidence": 0.6,
+        "per_source_fail_confidence": {
+          "detector": 0.8
+        },
+        "anomaly_review_threshold": 0.4,
+        "anomaly_fail_threshold": 0.6,
+        "critical_defect_types": [
+          "short",
+          "open",
+          "extra_material",
+          "missing_material",
+          "mousebite",
+          "spur",
+          "spurious_copper",
+          "pin_hole"
+        ],
+        "max_defect_count": 0,
+        "max_defect_area_px": null,
+        "per_type": {},
+        "require_serial": false,
+        "on_system_error": "REVIEW",
+        "on_missing_inspector": "REVIEW"
+      }
+    }
+  },
+  "golden_version": "golden-cv-1.3+c4b6198f3cba",
+  "detector": {
+    "artifact": "models/deeppcb_yolo11n_official.onnx",
+    "version": "deeppcb_yolo11n_official.onnx+029de0c0e675 (onnxruntime/cpu)",
+    "review_floor": 0.6,
+    "fail_confidence": 0.8
+  },
+  "pairs": 500,
+  "configurations": {
+    "golden_only": {
+      "counts": {
+        "defective": {
+          "PASS": 0,
+          "FAIL": 490,
+          "REVIEW": 10
+        },
+        "good_templates": {
+          "PASS": 498,
+          "FAIL": 0,
+          "REVIEW": 2
+        }
+      },
+      "escape_rate": 0.0,
+      "false_reject_rate": 0.0,
+      "review_rate": 0.012,
+      "review_rate_by_cohort": {
+        "defective": 0.02,
+        "good_templates": 0.004
+      },
+      "system_error_counts": {
+        "defective": 10,
+        "good_templates": 2
+      },
+      "system_error_counts_by_code": {
+        "defective": {
+          "30": 10
+        },
+        "good_templates": {
+          "30": 2
+        }
+      }
+    },
+    "golden_and_detector": {
+      "counts": {
+        "defective": {
+          "PASS": 0,
+          "FAIL": 490,
+          "REVIEW": 10
+        },
+        "good_templates": {
+          "PASS": 418,
+          "FAIL": 20,
+          "REVIEW": 62
+        }
+      },
+      "escape_rate": 0.0,
+      "false_reject_rate": 0.04,
+      "review_rate": 0.072,
+      "review_rate_by_cohort": {
+        "defective": 0.02,
+        "good_templates": 0.124
+      },
+      "system_error_counts": {
+        "defective": 10,
+        "good_templates": 2
+      },
+      "system_error_counts_by_code": {
+        "defective": {
+          "30": 10
+        },
+        "good_templates": {
+          "30": 2
+        }
+      }
+    }
+  },
+  "paired_transitions": {
+    "defective": {
+      "FAIL->FAIL": 490,
+      "REVIEW->REVIEW": 10
+    },
+    "good_templates": {
+      "PASS->FAIL": 20,
+      "PASS->PASS": 418,
+      "PASS->REVIEW": 60,
+      "REVIEW->REVIEW": 2
+    }
+  },
+  "pass_to_review_from_detector_band": {
+    "defective": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "good_templates": {
+      "count": 60,
+      "rate": 0.12
+    }
+  }
+}

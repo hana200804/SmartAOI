@@ -6,13 +6,14 @@ from pathlib import Path
 import numpy as np
 
 from core.errors import ImageInvalidError
+from vision.alignment.registration import AlignmentReference
 from vision.preprocessing.image_io import load_image
 
 
-def _load_reference(path: Path) -> np.ndarray:
+def _load_reference(path: Path) -> AlignmentReference:
     image = load_image(path)
     image.setflags(write=False)
-    return image
+    return AlignmentReference(image)
 
 
 class GoldenLibrary:
@@ -25,6 +26,10 @@ class GoldenLibrary:
 
     def get(self, fov_id: str | None) -> np.ndarray:
         """Return a read-only golden image, using the default when the FOV is absent."""
+        return self.get_reference(fov_id).image
+
+    def get_reference(self, fov_id: str | None) -> AlignmentReference:
+        """Return the cached reference and its lazily prepared alignment data."""
         if fov_id and self.library_dir is not None:
             if fov_id in (".", "..") or any(char in fov_id for char in ("/", "\\", "\0")):
                 raise ImageInvalidError(f"Invalid golden FOV ID: {fov_id!r}")

@@ -71,7 +71,7 @@ class GoldenSampleInspector(Inspector):
             [roi.model_dump() for roi in self._rois],
         )
         digest = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()[:12]
-        self._version = f"golden-cv-1.1+{digest}"
+        self._version = f"golden-cv-1.3+{digest}"
 
     @classmethod
     def from_recipe(cls, recipe: Recipe, root: Path) -> "GoldenSampleInspector":
@@ -119,21 +119,17 @@ class GoldenSampleInspector(Inspector):
                 f"Image size {(width, height)} differs from recipe size {expected_wh}",
                 code=ErrorCode.IMAGE_SIZE_MISMATCH,
             )
-        golden = self._library.get(context.fov_id)
+        golden = self._library.get_reference(context.fov_id)
         result = align(image, golden, self._alignment, ecc_refine=self._ecc_refine)
         warped_gray = gaussian_denoise(to_gray(result.warped))
-        golden_gray = gaussian_denoise(to_gray(golden))
+        golden_gray = gaussian_denoise(golden.gray)
         signed = cv2.subtract(warped_gray, golden_gray, dtype=cv2.CV_16S)
         diff = cv2.absdiff(warped_gray, golden_gray)
         mean_ssim, similarity = ssim(warped_gray, golden_gray)
-        footprint = None
+        footprint = result.footprint
         valid = None
         coverage_masks: dict[int, np.ndarray] = {}
-        if self._alignment != "none":
-            coverage = cv2.warpPerspective(
-                np.full((height, width), 255, np.uint8), result.homography, (width, height)
-            )
-            footprint = cv2.compare(coverage, 255, cv2.CMP_EQ)
+        if footprint is not None:
             # The diff and SSIM windows must not sample padding introduced by registration.
             valid = _erode_coverage(footprint, SSIM_FOOTPRINT_RADIUS)
             coverage_masks[SSIM_FOOTPRINT_RADIUS] = valid

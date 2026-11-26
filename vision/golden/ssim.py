@@ -25,11 +25,30 @@ def ssim(image: np.ndarray, golden: np.ndarray) -> tuple[float, np.ndarray]:
         raise ImageInvalidError("SSIM inputs must have the same size")
     mu_x = cv2.GaussianBlur(x, (11, 11), 1.5)
     mu_y = cv2.GaussianBlur(y, (11, 11), 1.5)
-    mu_x_sq, mu_y_sq, mu_xy = mu_x**2, mu_y**2, mu_x * mu_y
-    var_x = cv2.GaussianBlur(x**2, (11, 11), 1.5) - mu_x_sq
-    var_y = cv2.GaussianBlur(y**2, (11, 11), 1.5) - mu_y_sq
-    cov_xy = cv2.GaussianBlur(x * y, (11, 11), 1.5) - mu_xy
+    mu_xy = mu_x * mu_y
+    cov_xy = cv2.GaussianBlur(x * y, (11, 11), 1.5)
+    cov_xy -= mu_xy
+    np.square(x, out=x)
+    np.square(y, out=y)
+    np.square(mu_x, out=mu_x)
+    np.square(mu_y, out=mu_y)
+    var_x = cv2.GaussianBlur(x, (11, 11), 1.5, dst=x)
+    var_y = cv2.GaussianBlur(y, (11, 11), 1.5, dst=y)
+    var_x -= mu_x
+    var_y -= mu_y
+
+    # Keep the arithmetic order of SSIM and reuse arrays after their last read.
     c1, c2 = (0.01 * 255) ** 2, (0.03 * 255) ** 2
-    result = (2 * mu_xy + c1) * (2 * cov_xy + c2) / ((mu_x_sq + mu_y_sq + c1) * (var_x + var_y + c2))
-    np.clip(result, -1, 1, out=result)
-    return float(result.mean()), result
+    mu_xy *= 2
+    mu_xy += c1
+    cov_xy *= 2
+    cov_xy += c2
+    mu_xy *= cov_xy
+    mu_x += mu_y
+    mu_x += c1
+    var_x += var_y
+    var_x += c2
+    mu_x *= var_x
+    mu_xy /= mu_x
+    np.clip(mu_xy, -1, 1, out=mu_xy)
+    return float(mu_xy.mean()), mu_xy

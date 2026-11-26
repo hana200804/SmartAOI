@@ -108,6 +108,26 @@ def test_save_get_roundtrip_and_recipe_config(repo: InspectionRepository) -> Non
     assert repo.get("missing") is None
 
 
+def test_confirmed_count_respects_defect_source(repo: InspectionRepository) -> None:
+    recipe = Recipe(
+        name="board", rules=DecisionRules(per_source_fail_confidence={DefectSource.DETECTOR: 0.80})
+    )
+    result = _result(
+        verdict=Verdict.FAIL,
+        defects=[
+            _defect("short", 0.60),
+            _defect("short", 0.60, DefectSource.DETECTOR),
+            _defect("open", 0.7999, DefectSource.DETECTOR),
+            _defect("pin_hole", 0.80, DefectSource.DETECTOR),
+        ],
+    )
+    repo.save_result(result, recipe=recipe)
+    row = repo.get(result.inspection_id)
+    assert row is not None
+    assert row.defect_count == 4
+    assert row.confirmed_defect_count == 2
+
+
 @pytest.mark.parametrize("verdict", [Verdict.REVIEW, Verdict.FAIL])
 def test_save_result_with_nonfinite_measurements(repo: InspectionRepository, verdict: Verdict) -> None:
     result = _result("S-01", verdict, total_ms=float("-inf"), defects=[_defect("open", float("nan"))])

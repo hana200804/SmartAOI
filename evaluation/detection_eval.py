@@ -24,9 +24,9 @@ from evaluation.common_metrics import DetectionCounts, box_iou, match_boxes
 from training.torch_comparison import TorchComparisonDetector
 from training.train_yolo import data_info
 from vision.detection.classes import make_composite
-from vision.detection.inspector import DetectorInspector
+from vision.detection.inspector import DetectorInspector, load_detector
 from vision.detection.tiling import predict_tiled
-from vision.detection.yolo_onnx import Detection, YoloOnnxDetector
+from vision.detection.yolo_onnx import Detection, RawYoloDetector, YoloOnnxDetector
 from vision.golden.library import GoldenLibrary
 from vision.preprocessing.image_io import load_image
 
@@ -265,20 +265,18 @@ def score_dataset(
     }
 
 
-def onnx_evaluation(args: argparse.Namespace, root: Path, paths: list[Path], names: tuple[str, ...]) -> dict:
+def inspector_evaluation(
+    detector: RawYoloDetector,
+    args: argparse.Namespace,
+    root: Path,
+    paths: list[Path],
+    names: tuple[str, ...],
+) -> dict[str, Any]:
     golden = (
         GoldenLibrary(library_dir=root / "negatives" / "test") if args.input_mode == "composite" else None
     )
-    detector = YoloOnnxDetector(
-        args.onnx,
-        args.imgsz,
-        args.ap_conf,
-        args.iou,
-        providers=["CPUExecutionProvider"],
-        threads=args.threads,
-    )
     if detector.input_mode != args.input_mode or (detector.names and detector.names != names):
-        raise ValueError("ONNX input mode or class order differs from the evaluation dataset")
+        raise ValueError("Detector input mode or class order differs from the evaluation dataset")
     inspector = DetectorInspector(detector, tile=args.tile, golden=golden)
     # Run the Inspector at low confidence once. Lower scores cannot suppress higher ones in NMS.
     class_ids = {name: i for i, name in enumerate(names)}
@@ -296,8 +294,45 @@ def onnx_evaluation(args: argparse.Namespace, root: Path, paths: list[Path], nam
         paths = [root / "raw_test" / "test" / path.with_suffix(".jpg").name for path in paths]
     return {
         "model": inspector.version,
-        "providers": detector.session.get_providers(),
+        "backend": detector.backend,
+        "device": detector.device,
         **score_dataset(args, root, paths, names, predict),
+    }
+
+
+def onnx_evaluation(
+    args: argparse.Namespace, root: Path, paths: list[Path], names: tuple[str, ...]
+) -> dict[str, Any]:
+    detector = YoloOnnxDetector(args.onnx, args.imgsz, args.ap_conf, args.iou, threads=args.threads)
+    return {
+        "providers": detector.session.get_providers(),
+        **inspector_evaluation(detector, args, root, paths, names),
+    }
+
+
+def cuda_evaluation(
+    args: argparse.Namespace, root: Path, paths: list[Path], names: tuple[str, ...]
+) -> dict[str, Any]:
+    import torch
+
+    torch.set_num_threads(args.threads)
+    detector = load_detector(
+        args.onnx,
+        backend="cuda",
+        checkpoint=args.pt,
+        imgsz=args.imgsz,
+        conf=args.ap_conf,
+        iou=args.iou,
+        threads=args.threads,
+    )
+    if detector.backend != "pytorch" or not detector.device.startswith("cuda:"):
+        raise RuntimeError("CUDA inspector evaluation requires an active CUDA backend")
+    return {
+        "weights": str(detector.model_path),
+        "gpu": torch.cuda.get_device_name(detector.device),
+        "torch": version("torch"),
+        "ultralytics": version("ultralytics"),
+        **inspector_evaluation(detector, args, root, paths, names),
     }
 
 
@@ -330,6 +365,7 @@ def main() -> None:
     parser.add_argument("--onnx", required=True, type=Path)
     parser.add_argument("--pt", type=Path)
     parser.add_argument("--pt-device", default="cpu")
+    parser.add_argument("--cuda-inspector", action="store_true", help="Evaluate the deployed CUDA inspector")
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--conf", type=float, default=0.25)
     parser.add_argument("--ap-conf", type=float, default=0.001)
@@ -367,7 +403,19 @@ def main() -> None:
         "environment": {"python": platform.python_version(), "onnxruntime": version("onnxruntime")},
         "onnx_inspector": onnx_evaluation(args, root, paths, names),
     }
-    if args.pt:
+    if args.cuda_inspector:
+        cuda = report["cuda_inspector"] = cuda_evaluation(args, root, paths, names)
+        onnx = report["onnx_inspector"]
+        report["cuda_minus_onnx"] = {
+            metric: cuda["ap"][metric] - onnx["ap"][metric] for metric in ("map50", "map50_95")
+        }
+        logging.info(
+            "CUDA mAP50=%.8f mAP50:95=%.8f delta mAP50=%+.8f",
+            cuda["ap"]["map50"],
+            cuda["ap"]["map50_95"],
+            report["cuda_minus_onnx"]["map50"],
+        )
+    elif args.pt:
         report["pytorch_comparison"] = pytorch_evaluation(args, root, paths, names)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n")

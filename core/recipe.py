@@ -7,9 +7,11 @@ RecipeManager (core/recipe_manager.py).
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
+
+from core.models import DefectSource
 
 
 class ROI(BaseModel):
@@ -46,6 +48,9 @@ class DecisionRules(BaseModel):
     ignore_below: float = Field(0.25, ge=0, le=1)
     # ignore_below <= conf < fail_confidence  => REVIEW ; conf >= fail_confidence => counts as a real defect
     fail_confidence: float = Field(0.60, ge=0, le=1)
+    per_source_fail_confidence: dict[DefectSource, Annotated[float, Field(ge=0, le=1)]] = Field(
+        default_factory=dict
+    )
     # Image-level anomaly score (normalized 0..1 by the anomaly inspector's threshold calibration)
     anomaly_review_threshold: float = Field(0.40, ge=0, le=1)
     anomaly_fail_threshold: float = Field(0.60, ge=0, le=1)
@@ -61,6 +66,8 @@ class DecisionRules(BaseModel):
     def _check_order(self) -> DecisionRules:
         if self.ignore_below > self.fail_confidence:
             raise ValueError("ignore_below must be <= fail_confidence")
+        if any(threshold < self.ignore_below for threshold in self.per_source_fail_confidence.values()):
+            raise ValueError("per_source_fail_confidence thresholds must be >= ignore_below")
         if self.anomaly_review_threshold > self.anomaly_fail_threshold:
             raise ValueError("anomaly_review_threshold must be <= anomaly_fail_threshold")
         return self
@@ -74,6 +81,7 @@ class InspectorConfig(BaseModel):
     anomaly: bool = False
     ocr: bool = False
     detector_model: str | None = None  # path relative to project root, e.g. models/deeppcb_yolo.onnx
+    detector_backend: Literal["onnx", "cuda"] = "onnx"
     detector_conf: float = Field(0.25, ge=0, le=1)
     detector_tile: int | None = None  # tile size for small defects, None = whole image
     anomaly_model: str | None = None  # path to a PatchCore memory bank (.pt/.npz)

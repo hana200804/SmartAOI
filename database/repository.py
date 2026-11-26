@@ -9,7 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 from sqlalchemy.sql.elements import ColumnElement
 
-from core.decision_engine import defect_threshold
+from core.decision_engine import defect_fail_threshold, defect_threshold
 from core.errors import DatabaseError
 from core.models import BBox, Defect, DefectSource, InspectionResult, Verdict
 from core.recipe import DecisionRules, Recipe
@@ -224,7 +224,9 @@ class InspectionRepository:
                 confidence = None
             elif (
                 defect.source != DefectSource.SYSTEM
-                and max(rules.fail_confidence, defect_threshold(defect, rules)) <= confidence <= 1
+                and max(defect_fail_threshold(defect, rules), defect_threshold(defect, rules))
+                <= confidence
+                <= 1
             ):
                 confirmed_count += 1
             defects.append(

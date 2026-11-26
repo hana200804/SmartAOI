@@ -1,0 +1,14 @@
+name: visa_pcb2_fusion_demo
+version: 1.0.0
+description: Demo kiểm tra VisA PCB2 kết hợp PatchCore với mẫu golden trên CPU.
+board_type: assembled_pcba
+alignment: none
+inspectors:
+  golden: false
+  anomaly: true
+  anomaly_model: models/patchcore_visa_pcb2_fusion.pt
+rules:
+  anomaly_review_threshold: 0.5
+  anomaly_fail_threshold: 0.9576492264834789
+  on_system_error: REVIEW
+  fail_confidence: 0.9576492264834789

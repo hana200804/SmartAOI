@@ -11,12 +11,13 @@ from typing import Self
 import cv2
 import numpy as np
 
-from core.errors import ErrorCode, ImageInvalidError, InferenceError
+from core.errors import ErrorCode, InferenceError, SmartAOIError
 from core.interfaces import Inspector
 from core.models import BBox, Defect, DefectSource, InspectionContext, InspectorOutput
 from vision.anomaly.artifact import AnomalyModel, read_artifact
 from vision.anomaly.backbone import validate_image
 from vision.anomaly.calibration import NormalScoreCalibration, normalize
+from vision.anomaly.fusion import GoldenFusion
 
 logger = logging.getLogger(__name__)
 
@@ -33,17 +34,21 @@ class AnomalyInspector(Inspector):
         pixel_threshold: float = 0.5,
         min_area: int = 20,
         calibration: NormalScoreCalibration | None = None,
+        fusion: GoldenFusion | None = None,
     ) -> None:
         if not isfinite(threshold) or threshold <= 0 or not 0 <= pixel_threshold <= 1 or min_area < 1:
             raise ValueError("Invalid anomaly inspector threshold or minimum area")
         if calibration is not None and calibration.review_raw != threshold:
             raise ValueError("Anomaly threshold must match the normal calibration anchor")
+        if fusion is not None and calibration is None:
+            raise ValueError("Golden fusion requires calibrated PatchCore scores")
         self.model = model
         self.threshold = threshold
         self._version = version
         self.pixel_threshold = pixel_threshold
         self.min_area = min_area
         self.calibration = calibration
+        self.fusion = fusion
 
     @classmethod
     def from_artifact(
@@ -57,6 +62,7 @@ class AnomalyInspector(Inspector):
             pixel_threshold=pixel_threshold,
             min_area=min_area,
             calibration=artifact.calibration,
+            fusion=artifact.fusion,
         )
 
     @property
@@ -88,6 +94,22 @@ class AnomalyInspector(Inspector):
             else:
                 score = self.calibration.normalize(raw_score)
                 anomaly_map = self.calibration.normalize(raw_map)
+            if self.fusion is not None:
+                fused = self.fusion.raw_score(image, score)
+                return InspectorOutput(
+                    inspector=self.name,
+                    ok=True,
+                    anomaly_score=self.fusion.calibration.normalize(fused),
+                    anomaly_map=anomaly_map,
+                    elapsed_ms=(perf_counter() - start) * 1000,
+                    model_version=self.version,
+                    extra={
+                        "raw_score": fused,
+                        "patchcore_raw_score": raw_score,
+                        "threshold": self.fusion.calibration.review_raw,
+                        "anomaly_map_source": "patchcore",
+                    },
+                )
             count, labels, stats, _ = cv2.connectedComponentsWithStats(
                 (anomaly_map > self.pixel_threshold).astype(np.uint8), connectivity=8
             )
@@ -111,11 +133,7 @@ class AnomalyInspector(Inspector):
                 extra={"raw_score": raw_score, "threshold": self.threshold},
             )
         except Exception as error:
-            code = (
-                ErrorCode.IMAGE_INVALID
-                if isinstance(error, ImageInvalidError)
-                else ErrorCode.MODEL_INFERENCE_FAILED
-            )
+            code = error.code if isinstance(error, SmartAOIError) else ErrorCode.MODEL_INFERENCE_FAILED
             logger.warning("Anomaly inspection failed: %s", error)
             return InspectorOutput(
                 inspector=self.name,
