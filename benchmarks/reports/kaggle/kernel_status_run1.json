@@ -1,0 +1,67 @@
+{
+  "started": "2026-11-26 03:27:22",
+  "steps": [
+    {
+      "step": "setup",
+      "ok": true,
+      "seconds": 44.3,
+      "error": null
+    },
+    {
+      "step": "deeppcb_prepare",
+      "ok": true,
+      "seconds": 16.5,
+      "error": null
+    },
+    {
+      "step": "deeppcb_yolo11n_official",
+      "ok": true,
+      "seconds": 1372.9,
+      "error": null
+    },
+    {
+      "step": "deeppcb_yolov8n_official",
+      "ok": true,
+      "seconds": 1221.3,
+      "error": null
+    },
+    {
+      "step": "deeppcb_yolo11s_official",
+      "ok": true,
+      "seconds": 1948.1,
+      "error": null
+    },
+    {
+      "step": "deeppcb_yolo11n_group_holdout",
+      "ok": true,
+      "seconds": 1558.3,
+      "error": null
+    },
+    {
+      "step": "deeppcb_yolov8n_group_holdout",
+      "ok": true,
+      "seconds": 1398.6,
+      "error": null
+    },
+    {
+      "step": "deeppcb_yolo11s_group_holdout",
+      "ok": false,
+      "seconds": 1086.3,
+      "error": "CalledProcessError: Command '['/usr/bin/python3', '-m', 'training.train_yolo', 'training/configs/deeppcb_yolo11s.yaml', '--data', 'datasets/processed/deeppcb_yolo/group_holdout/data.yaml', '--device', '0', '--name', 'deeppcb_yolo11s_group_holdout']' returned non-zero exit status 1."
+    },
+    {
+      "step": "soldef_prepare",
+      "ok": true,
+      "seconds": 81.0,
+      "error": null
+    },
+    {
+      "step": "soldef_yolo11n",
+      "ok": false,
+      "seconds": 6.3,
+      "error": "CalledProcessError: Command '['/usr/bin/python3', '-m', 'training.train_yolo', 'training/configs/deeppcb_yolo11n.yaml', '--data', 'datasets/processed/soldef_yolo/data.yaml', '--device', '0', '--name', 'soldef_yolo11n']' returned non-zero exit status 1."
+    }
+  ],
+  "updated": "2026-11-26 05:54:37",
+  "finished": "2026-11-26 05:54:37"
+}

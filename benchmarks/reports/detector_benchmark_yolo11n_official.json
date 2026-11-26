@@ -1,0 +1,591 @@
+{
+  "command": [
+    "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/.venv/bin/python",
+    "-m",
+    "benchmarks.bench_detector",
+    "--data",
+    "datasets/processed/deeppcb_yolo/official/data.yaml",
+    "--pt",
+    "models/deeppcb_yolo11n_official.pt",
+    "--onnx",
+    "models/deeppcb_yolo11n_official.onnx",
+    "--output",
+    "benchmarks/reports/detector_benchmark_yolo11n_official.json"
+  ],
+  "data": "datasets/processed/deeppcb_yolo/official/data.yaml",
+  "dataset": {
+    "protocol": "official",
+    "input_mode": "test",
+    "seed": 1234
+  },
+  "local_short_run_epochs": null,
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logical_cpus": 12,
+    "python": "3.12.15",
+    "opencv": "4.14.0",
+    "numpy": "2.2.6",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.218",
+    "onnxruntime": "1.32.0"
+  },
+  "images": [
+    "group44000_44000012",
+    "group20085_20085307",
+    "group12100_12100057",
+    "group12100_12100128",
+    "group12300_12300075",
+    "group77000_77000102",
+    "group20085_20085317",
+    "group00041_00041214",
+    "group12100_12100034",
+    "group44000_44000052",
+    "group20085_20085306",
+    "group77000_77000106",
+    "group00041_00041205",
+    "group20085_20085296",
+    "group77000_77000104",
+    "group90100_90100026"
+  ],
+  "settings": {
+    "runs": 200,
+    "warmup": 20,
+    "conf": 0.25,
+    "ap_conf": 0.001,
+    "iou": 0.5,
+    "threads": 2,
+    "seed": 1234
+  },
+  "quantized_accuracy": [],
+  "results": [
+    {
+      "backend": "torch_cpu_fp32",
+      "imgsz": 640,
+      "model": "deeppcb_yolo11n_official.pt",
+      "model_size_bytes": 5517146,
+      "startup_ms": 146.36222899935092,
+      "latency_ms": {
+        "total": {
+          "mean": 127.58642781498565,
+          "p50": 122.95185050061264,
+          "p95": 151.07068735005657,
+          "p99": 171.7350041410098,
+          "max": 206.7340970006626
+        },
+        "preprocessing": {
+          "mean": 2.7401970448681823,
+          "p50": 2.4779599998510093,
+          "p95": 4.642713000339424,
+          "p99": 5.3346515005068795,
+          "max": 6.581036999705248
+        },
+        "inference": {
+          "mean": 123.92812609004977,
+          "p50": 119.36439650071407,
+          "p95": 147.7107178995538,
+          "p99": 165.36781533884988,
+          "max": 199.24822200118797
+        },
+        "postprocessing": {
+          "mean": 0.9181046800676995,
+          "p50": 0.8616185004939325,
+          "p95": 1.343091650505812,
+          "p99": 1.5762424504646317,
+          "max": 4.503375999775017
+        }
+      },
+      "fps": 7.837824266465944,
+      "rss_baseline_bytes": 595509248,
+      "rss_final_bytes": 704331776,
+      "rss_peak_bytes": 727732224,
+      "peak_vram_allocated_bytes": null,
+      "peak_vram_reserved_bytes": null,
+      "gpu": null
+    },
+    {
+      "backend": "ort_cpu_fp32",
+      "imgsz": 640,
+      "model": "deeppcb_yolo11n_official.onnx",
+      "model_size_bytes": 10668409,
+      "startup_ms": 54.34342399894376,
+      "latency_ms": {
+        "total": {
+          "mean": 70.20556981000482,
+          "p50": 70.0225415002933,
+          "p95": 74.27196844946593,
+          "p99": 76.4237141905869,
+          "max": 83.3747399992717
+        },
+        "preprocessing": {
+          "mean": 2.634153300004982,
+          "p50": 2.4541054999644984,
+          "p95": 4.243380600655654,
+          "p99": 4.640431699990585,
+          "max": 4.7480800003540935
+        },
+        "inference": {
+          "mean": 66.58411921996048,
+          "p50": 66.43647749933734,
+          "p95": 70.87581910036533,
+          "p99": 72.60463561020515,
+          "max": 80.48996800062014
+        },
+        "postprocessing": {
+          "mean": 0.9872972900393506,
+          "p50": 0.9293880002587684,
+          "p95": 1.4182020006046514,
+          "p99": 1.5664159690095396,
+          "max": 1.64221299928613
+        }
+      },
+      "fps": 14.243884106435848,
+      "rss_baseline_bytes": 96358400,
+      "rss_final_bytes": 241844224,
+      "rss_peak_bytes": 241496064,
+      "peak_vram_allocated_bytes": null,
+      "peak_vram_reserved_bytes": null,
+      "gpu": null
+    },
+    {
+      "backend": "torch_cuda_fp32",
+      "imgsz": 640,
+      "model": "deeppcb_yolo11n_official.pt",
+      "model_size_bytes": 5517146,
+      "startup_ms": 212.65113600020413,
+      "latency_ms": {
+        "total": {
+          "mean": 12.297268864986108,
+          "p50": 12.169246000667044,
+          "p95": 13.935362600113875,
+          "p99": 14.791813121028097,
+          "max": 15.100053999049123
+        },
+        "preprocessing": {
+          "mean": 2.361746729911829,
+          "p50": 2.114171499670192,
+          "p95": 3.865459848839236,
+          "p99": 4.177905190681485,
+          "max": 4.4116790013504215
+        },
+        "inference": {
+          "mean": 9.163081719980255,
+          "p50": 9.1656510003304,
+          "p95": 10.545788249692123,
+          "p99": 10.95907202858143,
+          "max": 11.117869000372593
+        },
+        "postprocessing": {
+          "mean": 0.7724404150940245,
+          "p50": 0.7031850009298068,
+          "p95": 1.1834978509796201,
+          "p99": 1.3872318908397567,
+          "max": 1.4549320003425237
+        }
+      },
+      "fps": 81.31886933425437,
+      "rss_baseline_bytes": 631799808,
+      "rss_final_bytes": 1275797504,
+      "rss_peak_bytes": 1278201856,
+      "peak_vram_allocated_bytes": 55804416,
+      "peak_vram_reserved_bytes": 92274688,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    },
+    {
+      "backend": "torch_cuda_fp16",
+      "imgsz": 640,
+      "model": "deeppcb_yolo11n_official.pt",
+      "model_size_bytes": 5517146,
+      "startup_ms": 301.9168470000295,
+      "latency_ms": {
+        "total": {
+          "mean": 12.91677740004161,
+          "p50": 12.68420700034767,
+          "p95": 15.391474700027175,
+          "p99": 16.3296199907927,
+          "max": 17.931428999872878
+        },
+        "preprocessing": {
+          "mean": 2.311307085046792,
+          "p50": 2.023912500590086,
+          "p95": 3.946335048385663,
+          "p99": 4.37613908008643,
+          "max": 4.733534000479267
+        },
+        "inference": {
+          "mean": 9.804501030030224,
+          "p50": 9.756073000062315,
+          "p95": 11.364887248873856,
+          "p99": 12.459888961275281,
+          "max": 12.791787999958615
+        },
+        "postprocessing": {
+          "mean": 0.8009692849645944,
+          "p50": 0.7428519993482041,
+          "p95": 1.2643126995499172,
+          "p99": 1.459125569199386,
+          "max": 1.5074769999046111
+        }
+      },
+      "fps": 77.4186911355133,
+      "rss_baseline_bytes": 632049664,
+      "rss_final_bytes": 1487876096,
+      "rss_peak_bytes": 1486974976,
+      "peak_vram_allocated_bytes": 44701184,
+      "peak_vram_reserved_bytes": 69206016,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    },
+    {
+      "backend": "torch_cpu_fp32",
+      "imgsz": 512,
+      "model": "deeppcb_yolo11n_official.pt",
+      "model_size_bytes": 5517146,
+      "startup_ms": 93.73938499993528,
+      "latency_ms": {
+        "total": {
+          "mean": 82.03679613493478,
+          "p50": 80.12399149993144,
+          "p95": 92.73089274993251,
+          "p99": 137.5376771812442,
+          "max": 172.27378400093585
+        },
+        "preprocessing": {
+          "mean": 2.282319984988135,
+          "p50": 2.054296999631333,
+          "p95": 3.541607798433688,
+          "p99": 3.8054664103401543,
+          "max": 7.25851899915142
+        },
+        "inference": {
+          "mean": 78.97562721496797,
+          "p50": 76.85946600031457,
+          "p95": 89.85395870095087,
+          "p99": 134.74043593065278,
+          "max": 167.72247299923038
+        },
+        "postprocessing": {
+          "mean": 0.7788489349786687,
+          "p50": 0.7256270000652876,
+          "p95": 1.1926324491469131,
+          "p99": 1.2787307515463906,
+          "max": 1.318508000622387
+        }
+      },
+      "fps": 12.189652047785875,
+      "rss_baseline_bytes": 597057536,
+      "rss_final_bytes": 689004544,
+      "rss_peak_bytes": 700612608,
+      "peak_vram_allocated_bytes": null,
+      "peak_vram_reserved_bytes": null,
+      "gpu": null
+    },
+    {
+      "backend": "ort_cpu_fp32",
+      "imgsz": 512,
+      "model": "deeppcb_yolo11n_official_512.onnx",
+      "model_size_bytes": 10607929,
+      "startup_ms": 62.56865899922559,
+      "latency_ms": {
+        "total": {
+          "mean": 44.72244524001326,
+          "p50": 43.86208999949304,
+          "p95": 52.038840899149335,
+          "p99": 58.0931761601641,
+          "max": 64.12675100000342
+        },
+        "preprocessing": {
+          "mean": 2.457787455059588,
+          "p50": 2.3276555011761957,
+          "p95": 3.8641993498458755,
+          "p99": 4.350332631456683,
+          "max": 5.915453000852722
+        },
+        "inference": {
+          "mean": 41.37502239997957,
+          "p50": 40.71057449982618,
+          "p95": 47.26800064863708,
+          "p99": 52.906889319237926,
+          "max": 57.525994001480285
+        },
+        "postprocessing": {
+          "mean": 0.889635384974099,
+          "p50": 0.8050254991758266,
+          "p95": 1.448307200553245,
+          "p99": 1.8959935491147912,
+          "max": 2.0407930005603703
+        }
+      },
+      "fps": 22.360136943167365,
+      "rss_baseline_bytes": 96456704,
+      "rss_final_bytes": 207499264,
+      "rss_peak_bytes": 206774272,
+      "peak_vram_allocated_bytes": null,
+      "peak_vram_reserved_bytes": null,
+      "gpu": null
+    },
+    {
+      "backend": "torch_cuda_fp32",
+      "imgsz": 512,
+      "model": "deeppcb_yolo11n_official.pt",
+      "model_size_bytes": 5517146,
+      "startup_ms": 218.47852700011572,
+      "latency_ms": {
+        "total": {
+          "mean": 10.927756119963306,
+          "p50": 10.960511499433778,
+          "p95": 12.218370498976583,
+          "p99": 13.019336139386722,
+          "max": 13.522738001483958
+        },
+        "preprocessing": {
+          "mean": 2.1217559900196648,
+          "p50": 2.0285045002310653,
+          "p95": 3.113189598934696,
+          "p99": 3.4691269800714495,
+          "max": 3.632096999353962
+        },
+        "inference": {
+          "mean": 8.131248409972613,
+          "p50": 8.112966000226152,
+          "p95": 8.953619849671668,
+          "p99": 9.328222660315078,
+          "max": 10.074923000502167
+        },
+        "postprocessing": {
+          "mean": 0.6747517199710273,
+          "p50": 0.6360919996950543,
+          "p95": 0.9541140507280942,
+          "p99": 1.2221417797809409,
+          "max": 1.2516610004240647
+        }
+      },
+      "fps": 91.51009493826056,
+      "rss_baseline_bytes": 632217600,
+      "rss_final_bytes": 1286356992,
+      "rss_peak_bytes": 1285541888,
+      "peak_vram_allocated_bytes": 51288576,
+      "peak_vram_reserved_bytes": 71303168,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    },
+    {
+      "backend": "torch_cuda_fp16",
+      "imgsz": 512,
+      "model": "deeppcb_yolo11n_official.pt",
+      "model_size_bytes": 5517146,
+      "startup_ms": 202.66149300005054,
+      "latency_ms": {
+        "total": {
+          "mean": 11.222784029941977,
+          "p50": 11.055816499720095,
+          "p95": 13.051768301556876,
+          "p99": 14.279337269508686,
+          "max": 15.415875999678974
+        },
+        "preprocessing": {
+          "mean": 1.9713231649438967,
+          "p50": 1.788300999578496,
+          "p95": 3.0228277989408525,
+          "p99": 3.27548823010147,
+          "max": 3.6157859995000763
+        },
+        "inference": {
+          "mean": 8.571087725040343,
+          "p50": 8.544212999368028,
+          "p95": 9.574141799748759,
+          "p99": 11.119017310375053,
+          "max": 12.137257001086255
+        },
+        "postprocessing": {
+          "mean": 0.6803731399577373,
+          "p50": 0.6402954995792243,
+          "p95": 0.9994464492592668,
+          "p99": 1.1231922992192267,
+          "max": 1.2372800010780338
+        }
+      },
+      "fps": 89.10445013750925,
+      "rss_baseline_bytes": 632377344,
+      "rss_final_bytes": 1490739200,
+      "rss_peak_bytes": 1490161664,
+      "peak_vram_allocated_bytes": 42443264,
+      "peak_vram_reserved_bytes": 67108864,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    },
+    {
+      "backend": "torch_cpu_fp32",
+      "imgsz": 416,
+      "model": "deeppcb_yolo11n_official.pt",
+      "model_size_bytes": 5517146,
+      "startup_ms": 96.05672199904802,
+      "latency_ms": {
+        "total": {
+          "mean": 58.05283216503085,
+          "p50": 56.53376400005072,
+          "p95": 69.87724100044942,
+          "p99": 79.48802051063466,
+          "max": 81.57444800053781
+        },
+        "preprocessing": {
+          "mean": 1.6561065050063917,
+          "p50": 1.5210960000331397,
+          "p95": 2.5515618007375434,
+          "p99": 3.259495620877715,
+          "max": 3.336452000439749
+        },
+        "inference": {
+          "mean": 55.662371139951574,
+          "p50": 54.19354899913742,
+          "p95": 66.66945670076527,
+          "p99": 75.23618275945407,
+          "max": 79.39560500017251
+        },
+        "postprocessing": {
+          "mean": 0.734354520072884,
+          "p50": 0.6777039998269174,
+          "p95": 1.1650305487819423,
+          "p99": 1.4425803991980484,
+          "max": 1.7787649994716048
+        }
+      },
+      "fps": 17.225688441129453,
+      "rss_baseline_bytes": 597090304,
+      "rss_final_bytes": 681373696,
+      "rss_peak_bytes": 688439296,
+      "peak_vram_allocated_bytes": null,
+      "peak_vram_reserved_bytes": null,
+      "gpu": null
+    },
+    {
+      "backend": "ort_cpu_fp32",
+      "imgsz": 416,
+      "model": "deeppcb_yolo11n_official_416.onnx",
+      "model_size_bytes": 10571311,
+      "startup_ms": 53.61151099896233,
+      "latency_ms": {
+        "total": {
+          "mean": 28.11647304509279,
+          "p50": 27.93836100045155,
+          "p95": 31.079297300220787,
+          "p99": 32.30626969072546,
+          "max": 33.25652999956219
+        },
+        "preprocessing": {
+          "mean": 1.6067426600147883,
+          "p50": 1.455459500903089,
+          "p95": 2.5803721495321947,
+          "p99": 3.157978360577544,
+          "max": 3.2998309998220066
+        },
+        "inference": {
+          "mean": 25.760899375063673,
+          "p50": 25.49750150046748,
+          "p95": 28.28576259917099,
+          "p99": 29.15284810129378,
+          "max": 30.590098000175203
+        },
+        "postprocessing": {
+          "mean": 0.7488310100143281,
+          "p50": 0.688071000695345,
+          "p95": 1.1775606494666135,
+          "p99": 1.3248700796611956,
+          "max": 1.3643219990626676
+        }
+      },
+      "fps": 35.5663385800991,
+      "rss_baseline_bytes": 96481280,
+      "rss_final_bytes": 187985920,
+      "rss_peak_bytes": 187629568,
+      "peak_vram_allocated_bytes": null,
+      "peak_vram_reserved_bytes": null,
+      "gpu": null
+    },
+    {
+      "backend": "torch_cuda_fp32",
+      "imgsz": 416,
+      "model": "deeppcb_yolo11n_official.pt",
+      "model_size_bytes": 5517146,
+      "startup_ms": 207.91399399968213,
+      "latency_ms": {
+        "total": {
+          "mean": 10.323045730010563,
+          "p50": 10.158912500628503,
+          "p95": 12.417937500777038,
+          "p99": 14.885033329810518,
+          "max": 18.861364000258618
+        },
+        "preprocessing": {
+          "mean": 1.5773604400146723,
+          "p50": 1.439940499039949,
+          "p95": 2.5418365010409616,
+          "p99": 2.8683981797075826,
+          "max": 3.2968860014079837
+        },
+        "inference": {
+          "mean": 8.098795145033364,
+          "p50": 7.948700500492123,
+          "p95": 9.996837000107917,
+          "p99": 11.859463831333391,
+          "max": 14.420534998862422
+        },
+        "postprocessing": {
+          "mean": 0.6468901449625264,
+          "p50": 0.6017864989189547,
+          "p95": 0.9812049999709413,
+          "p99": 1.1453574899860528,
+          "max": 1.3081850011076313
+        }
+      },
+      "fps": 96.87063548433751,
+      "rss_baseline_bytes": 632373248,
+      "rss_final_bytes": 1285959680,
+      "rss_peak_bytes": 1285308416,
+      "peak_vram_allocated_bytes": 48721408,
+      "peak_vram_reserved_bytes": 73400320,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    },
+    {
+      "backend": "torch_cuda_fp16",
+      "imgsz": 416,
+      "model": "deeppcb_yolo11n_official.pt",
+      "model_size_bytes": 5517146,
+      "startup_ms": 218.45695299998624,
+      "latency_ms": {
+        "total": {
+          "mean": 10.714614400012579,
+          "p50": 10.627948499859485,
+          "p95": 12.54205389932394,
+          "p99": 13.729807859781431,
+          "max": 14.841077998426044
+        },
+        "preprocessing": {
+          "mean": 1.5347095950255607,
+          "p50": 1.414636999470531,
+          "p95": 2.5157911987662374,
+          "p99": 2.8122643798087656,
+          "max": 2.996561999680125
+        },
+        "inference": {
+          "mean": 8.510202249917711,
+          "p50": 8.402935499361774,
+          "p95": 10.202611699787665,
+          "p99": 11.80466764843004,
+          "max": 13.218778998634662
+        },
+        "postprocessing": {
+          "mean": 0.669702555069307,
+          "p50": 0.6304610005827271,
+          "p95": 1.0016051512138802,
+          "p99": 1.1911006610534953,
+          "max": 1.3642140002048109
+        }
+      },
+      "fps": 93.33047020327918,
+      "rss_baseline_bytes": 632283136,
+      "rss_final_bytes": 1489498112,
+      "rss_peak_bytes": 1488982016,
+      "peak_vram_allocated_bytes": 41160192,
+      "peak_vram_reserved_bytes": 67108864,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    }
+  ]
+}

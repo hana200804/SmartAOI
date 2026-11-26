@@ -102,13 +102,13 @@ Letterbox duy trì tỷ lệ nhưng giảm kích thước lỗi khi thu ảnh v�
 
 Confidence threshold chọn các dự đoán đủ điểm. NMS IoU giúp loại hộp dự đoán trùng. Match IoU ghép dự đoán với nhãn trong evaluator. Em ghi ba tham số riêng vì mỗi tham số thay đổi một khâu. [Evaluator](../evaluation/detection_eval.py)
 
-### 24. Report YOLO smoke cho thấy điều gì?
+### 24. Huấn luyện YOLO đầy đủ cho thấy điều gì?
 
-Checkpoint **4 epoch** cho ONNX CPU mAP@50 **0,8868** trên DeepPCB official. Đồng thời **52,40%** ảnh mẫu tốt có dự đoán tại ngưỡng vận hành. Điều này cho thấy cần ảnh âm, hiệu chỉnh và huấn luyện/xác nhận thêm trước khi tự động loại bo. [Lệnh đo](reports/DETECTION_EVAL.md) · [JSON `training_run.training.epochs`, `onnx_inspector.ap.map50`, `onnx_inspector.negative_templates.false_reject_rate`](../evaluation/reports/detection_deeppcb_smoke.json)
+YOLO11n huấn luyện **120 epoch** trên Kaggle cho ONNX CPU mAP@50 **0,9674** trên DeepPCB official, so với **0,8868** của bản chạy thử 4 epoch. Nhưng mAP cao chưa đủ: ở ngưỡng 0,25, **30,0%** ảnh mẫu tốt vẫn có dự đoán, tức bị loại oan. mAP đo khả năng xếp hạng, còn trạm cần một ngưỡng vận hành. [Báo cáo](reports/DETECTION_EVAL.md) · [JSON `onnx_inspector.ap.map50`, `onnx_inspector.negative_templates`](../evaluation/reports/detection_deeppcb_yolo11n_official.json)
 
-### 25. Tất cả ảnh lỗi có phát hiện đúng nghĩa mọi lỗi đều được bắt?
+### 25. Chọn ngưỡng vận hành thế nào cho trung thực?
 
-Một ảnh có thể có nhiều lỗi. Một phát hiện đúng đủ để đạt chỉ số mức ảnh. ONNX smoke tìm được lỗi ở **500/500 crop lỗi**, nhưng còn **382/3.140 hộp** bỏ sót tại điểm vận hành. Báo cáo tách cả hai. [Lệnh đo](reports/DETECTION_EVAL.md) · [JSON `onnx_inspector.operating.image_level`, `onnx_inspector.operating.fn`](../evaluation/reports/detection_deeppcb_smoke.json)
+Em quét ngưỡng trên tập **validation** (100 ảnh lỗi + 100 mẫu tốt), chọn ngưỡng có loại oan thấp nhất mà ảnh lỗi bị lọt ≤ 1%, rồi mới chấm test đúng một lần. YOLO11n chọn **0,80**: trên test loại oan **4,0%**, ảnh lỗi bị lọt **2/500**, nhưng recall theo hộp giảm còn **0,7666**. Mỗi ảnh DeepPCB có nhiều lỗi nên mức ảnh trông tốt hơn mức hộp; với bo thật ít lỗi, em ưu tiên đọc số theo hộp. Vì vậy detector đi kèm golden sample và REVIEW, không tự cho PASS. [JSON `validation_sweep`, `test.chosen`](../evaluation/reports/detection_threshold_deeppcb_yolo11n_official.json)
 
 ### 26. INT8 có mặc định nhanh hơn FP32?
 

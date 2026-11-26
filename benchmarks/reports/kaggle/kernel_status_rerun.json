@@ -1,0 +1,37 @@
+{
+  "started": "2026-11-26 06:25:12",
+  "steps": [
+    {
+      "step": "setup",
+      "ok": true,
+      "seconds": 30.4,
+      "error": null
+    },
+    {
+      "step": "deeppcb_prepare",
+      "ok": true,
+      "seconds": 15.3,
+      "error": null
+    },
+    {
+      "step": "deeppcb_yolo11s_group_holdout",
+      "ok": true,
+      "seconds": 2191.2,
+      "error": null
+    },
+    {
+      "step": "soldef_prepare",
+      "ok": true,
+      "seconds": 95.7,
+      "error": null
+    },
+    {
+      "step": "soldef_yolo11n",
+      "ok": true,
+      "seconds": 935.6,
+      "error": null
+    }
+  ],
+  "updated": "2026-11-26 07:19:58",
+  "finished": "2026-11-26 07:19:58"
+}

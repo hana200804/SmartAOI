@@ -1,0 +1,227 @@
+{
+  "command": [
+    "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/evaluation/detection_threshold_sweep.py",
+    "--data",
+    "datasets/processed/deeppcb_yolo/group_holdout/data.yaml",
+    "--onnx",
+    "models/deeppcb_yolo11s_group_holdout.onnx",
+    "--output",
+    "evaluation/reports/detection_threshold_deeppcb_yolo11s_group_holdout.json"
+  ],
+  "data": "datasets/processed/deeppcb_yolo/group_holdout/data.yaml",
+  "model": "deeppcb_yolo11s_group_holdout.onnx+9b41b77b955c",
+  "rule": "min validation false_reject_rate s.t. validation escape_rate <= 0.01; ties -> lower conf",
+  "environment": {
+    "python": "3.12.15",
+    "onnxruntime": "1.32.0"
+  },
+  "validation_sweep": [
+    {
+      "conf": 0.25,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 77,
+      "false_reject_rate": 0.6416666666666667,
+      "box_precision": 0.6510638297872341,
+      "box_recall": 0.9272727272727272,
+      "box_f1": 0.765
+    },
+    {
+      "conf": 0.3,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 75,
+      "false_reject_rate": 0.625,
+      "box_precision": 0.6616216216216216,
+      "box_recall": 0.9272727272727272,
+      "box_f1": 0.7722397476340694
+    },
+    {
+      "conf": 0.35,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 72,
+      "false_reject_rate": 0.6,
+      "box_precision": 0.6662995594713657,
+      "box_recall": 0.9166666666666666,
+      "box_f1": 0.7716836734693877
+    },
+    {
+      "conf": 0.4,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 68,
+      "false_reject_rate": 0.5666666666666667,
+      "box_precision": 0.6783295711060948,
+      "box_recall": 0.9106060606060606,
+      "box_f1": 0.777490297542044
+    },
+    {
+      "conf": 0.45,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 66,
+      "false_reject_rate": 0.55,
+      "box_precision": 0.6898148148148148,
+      "box_recall": 0.9030303030303031,
+      "box_f1": 0.7821522309711286
+    },
+    {
+      "conf": 0.5,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 63,
+      "false_reject_rate": 0.525,
+      "box_precision": 0.6973995271867612,
+      "box_recall": 0.8939393939393939,
+      "box_f1": 0.7835325365205843
+    },
+    {
+      "conf": 0.55,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 62,
+      "false_reject_rate": 0.5166666666666667,
+      "box_precision": 0.7127272727272728,
+      "box_recall": 0.8909090909090909,
+      "box_f1": 0.7919191919191919
+    },
+    {
+      "conf": 0.6,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 62,
+      "false_reject_rate": 0.5166666666666667,
+      "box_precision": 0.7289836888331243,
+      "box_recall": 0.8803030303030303,
+      "box_f1": 0.7975291695264242
+    },
+    {
+      "conf": 0.65,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 62,
+      "false_reject_rate": 0.5166666666666667,
+      "box_precision": 0.7477243172951885,
+      "box_recall": 0.8712121212121212,
+      "box_f1": 0.8047585724282715
+    },
+    {
+      "conf": 0.7,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 62,
+      "false_reject_rate": 0.5166666666666667,
+      "box_precision": 0.7768595041322314,
+      "box_recall": 0.8545454545454545,
+      "box_f1": 0.8138528138528138
+    },
+    {
+      "conf": 0.75,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 55,
+      "false_reject_rate": 0.4583333333333333,
+      "box_precision": 0.8095952023988006,
+      "box_recall": 0.8181818181818182,
+      "box_f1": 0.8138658628485306
+    },
+    {
+      "conf": 0.8,
+      "defective_images": 120,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 120,
+      "false_rejects": 49,
+      "false_reject_rate": 0.4083333333333333,
+      "box_precision": 0.8388888888888889,
+      "box_recall": 0.6863636363636364,
+      "box_f1": 0.755
+    },
+    {
+      "conf": 0.85,
+      "defective_images": 120,
+      "escaped_images": 2,
+      "escape_rate": 0.016666666666666666,
+      "good_templates": 120,
+      "false_rejects": 20,
+      "false_reject_rate": 0.16666666666666666,
+      "box_precision": 0.926829268292683,
+      "box_recall": 0.403030303030303,
+      "box_f1": 0.5617740232312566
+    },
+    {
+      "conf": 0.9,
+      "defective_images": 120,
+      "escaped_images": 37,
+      "escape_rate": 0.30833333333333335,
+      "good_templates": 120,
+      "false_rejects": 1,
+      "false_reject_rate": 0.008333333333333333,
+      "box_precision": 0.9917355371900827,
+      "box_recall": 0.18181818181818182,
+      "box_f1": 0.3072983354673495
+    },
+    {
+      "conf": 0.95,
+      "defective_images": 120,
+      "escaped_images": 117,
+      "escape_rate": 0.975,
+      "good_templates": 120,
+      "false_rejects": 0,
+      "false_reject_rate": 0.0,
+      "box_precision": 1.0,
+      "box_recall": 0.004545454545454545,
+      "box_f1": 0.00904977375565611
+    }
+  ],
+  "chosen_conf": 0.8,
+  "test": {
+    "baseline": {
+      "conf": 0.25,
+      "defective_images": 300,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 300,
+      "false_rejects": 284,
+      "false_reject_rate": 0.9466666666666667,
+      "box_precision": 0.5576137292290929,
+      "box_recall": 0.9869816779170685,
+      "box_f1": 0.7126196692776328
+    },
+    "chosen": {
+      "conf": 0.8,
+      "defective_images": 300,
+      "escaped_images": 0,
+      "escape_rate": 0.0,
+      "good_templates": 300,
+      "false_rejects": 51,
+      "false_reject_rate": 0.17,
+      "box_precision": 0.9564625850340136,
+      "box_recall": 0.6779170684667309,
+      "box_f1": 0.7934537246049661
+    }
+  }
+}
