@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from pydantic import ValidationError
@@ -13,6 +14,7 @@ from PySide6.QtWidgets import (
     QGroupBox,
     QHBoxLayout,
     QHeaderView,
+    QLineEdit,
     QMessageBox,
     QPushButton,
     QScrollArea,
@@ -43,6 +45,8 @@ register(
         "settings.vi": ("Tiếng Việt", "Vietnamese"),
         "settings.en": ("Tiếng Anh", "English"),
         "settings.theme": ("Giao diện", "Theme"),
+        "settings.timezone": ("Múi giờ nhà máy", "Factory time zone"),
+        "settings.timezone_hint": ("Dùng tên múi giờ IANA.", "Use an IANA time zone name."),
         "settings.dark": ("Tối", "Dark"),
         "settings.light": ("Sáng", "Light"),
         "settings.line_name": ("Tên dây chuyền", "Line name"),
@@ -55,6 +59,7 @@ register(
         "settings.retention_days": ("Thời gian lưu (ngày)", "Retention (days)"),
         "settings.kind": ("Loại camera", "Camera type"),
         "settings.source": ("Nguồn ảnh", "Image source"),
+        "settings.source_hint": ("Để trống để giữ nguồn đã lưu.", "Leave blank to keep the saved source."),
         "settings.fps": ("Khung hình/giây", "Frames per second"),
         "settings.timeout_s": ("Thời gian chờ (giây)", "Timeout (seconds)"),
         "settings.file": ("Tệp ảnh", "Image file"),
@@ -106,6 +111,7 @@ register(
 _GENERAL = {
     "language": {"vi": "settings.vi", "en": "settings.en"},
     "theme": {"dark": "settings.dark", "light": "settings.light"},
+    "timezone": "text",
     "line_name": "text",
     "station_name": "text",
 }
@@ -135,9 +141,20 @@ _PLC = {
 }
 
 
+_NETWORK_CAMERA_KINDS = {"rtsp", "video"}
+_URI_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*://")
+
+
+def _safe_camera_source(source: str) -> str:
+    safe = redact_uri(source)
+    if "://" in source and safe == source and not _URI_SCHEME.match(source):
+        return "—"
+    return safe
+
+
 def _audit_value(key: str, value: Any) -> Any:
     if key == "camera" and isinstance(value["source"], str):
-        return {**value, "source": redact_uri(value["source"])}
+        return {**value, "source": _safe_camera_source(value["source"])}
     return value
 
 
@@ -150,13 +167,18 @@ class SettingsPage(BasePage):
         values = self.saved_config.model_dump(mode="json")
         self.general = Fields("settings", _GENERAL, values)
         self.images = Fields("settings", _IMAGES, values["images"])
-        self.camera = Fields("settings", _CAMERA, values["camera"])
+        self.camera = Fields("settings", _CAMERA)
         self.plc = Fields("settings", _PLC, values["plc"])
+        self.camera_kind = self.camera.inputs["kind"]
+        self.camera_source = self.camera.inputs["source"]
         self.plc_mode = self.plc.inputs["mode"]
         self.allow_real_device = self.plc.inputs["allow_real_device"]
+        assert isinstance(self.camera_kind, QComboBox)
+        assert isinstance(self.camera_source, QLineEdit)
         assert isinstance(self.plc_mode, QComboBox)
         assert isinstance(self.allow_real_device, QCheckBox)
-        self.camera_source = values["camera"]["source"]
+        self._fill_camera(values["camera"])
+        self.camera_kind.currentIndexChanged.connect(self._camera_kind_changed)
 
         outer = QVBoxLayout(self)
         scroll = QScrollArea(widgetResizable=True)
@@ -239,7 +261,25 @@ class SettingsPage(BasePage):
         self.remove_shift.setText(tr("settings.remove_shift"))
         self.note.setText(tr("settings.restart"))
         self.save_button.setText(tr("data.save"))
+        self.general.inputs["timezone"].setToolTip(tr("settings.timezone_hint"))
+        self.camera_source.setToolTip(tr("settings.source_hint"))
         self._render_warning()
+
+    def _fill_camera(self, values: dict[str, Any]) -> None:
+        self.camera.fill({key: value for key, value in values.items() if key != "source"})
+        self._camera_kind_changed()
+        source = values["source"]
+        safe_source = _safe_camera_source(str(source)) if source is not None else ""
+        self.camera_source.setPlaceholderText(safe_source)
+
+    def _camera_kind_changed(self) -> None:
+        self.camera_source.clear()
+        echo = (
+            QLineEdit.EchoMode.Password
+            if self.camera_kind.currentData() in _NETWORK_CAMERA_KINDS
+            else QLineEdit.EchoMode.Normal
+        )
+        self.camera_source.setEchoMode(echo)
 
     def _render_warning(self) -> None:
         real = self.plc_mode.currentData() == "real"
@@ -250,9 +290,9 @@ class SettingsPage(BasePage):
     def _input_config(self) -> AppConfig:
         data = self.saved_config.model_dump(mode="json")
         camera = self.camera.values()
-        if isinstance(self.camera_source, int) and camera["source"] == str(self.camera_source):
-            camera["source"] = self.camera_source
-        elif camera["kind"] == "webcam" and camera["source"] and camera["source"].isdecimal():
+        if camera["source"] is None:
+            camera["source"] = self.saved_config.camera.source
+        elif camera["kind"] == "webcam" and camera["source"].isdecimal():
             camera["source"] = int(camera["source"])
         shifts = [
             {
@@ -295,6 +335,7 @@ class SettingsPage(BasePage):
             messages = {
                 "PLC mode 'real' requires allow_real_device: true": "settings.real_rejected",
                 "Shifts must cover the local day without gaps, overlaps, or duplicate codes": "settings.shift_rule",
+                "Use a valid IANA time zone": "settings.timezone_hint",
             }
             self.status.setText(validation_text(error, labels, messages))
             return
@@ -333,7 +374,7 @@ class SettingsPage(BasePage):
             try:
                 repo.audit(operator, "save", "settings", path.name, {"diff": diff})
             except Exception as error:
-                return merged, str(error)
+                return merged, type(error).__name__
             return merged, None
 
         self.tasks.run("save", persist, lambda result: self._saved(*result))
@@ -357,14 +398,13 @@ class SettingsPage(BasePage):
     def _saved(self, config: AppConfig, audit_error: str | None) -> None:
         self.saved_config = config
         values = config.model_dump(mode="json")
-        self.camera_source = config.camera.source
         for form, section in (
             (self.general, values),
             (self.images, values["images"]),
-            (self.camera, values["camera"]),
             (self.plc, values["plc"]),
         ):
             form.fill(section)
+        self._fill_camera(values["camera"])
         self.shifts.setRowCount(0)
         for shift in values["shifts"]:
             self._insert_shift(shift)
@@ -382,7 +422,7 @@ class SettingsPage(BasePage):
         )
 
     def _error(self, error: Exception) -> None:
-        self.status.setText(tr("data.error", detail=error))
+        self.status.setText(tr("data.error", detail=type(error).__name__))
         enabled = not self.tasks.active("save")
         self.form_body.setEnabled(enabled)
         self.save_button.setEnabled(enabled)

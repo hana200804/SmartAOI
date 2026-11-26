@@ -14,7 +14,7 @@ from openpyxl import load_workbook
 from sqlalchemy import MetaData, create_engine, text
 from sqlalchemy.orm import sessionmaker
 
-from core.config import shift_for
+from core.config import AppConfig, shift_for
 from core.errors import DatabaseError
 from core.models import (
     BBox,
@@ -293,7 +293,7 @@ def test_kpi_pareto_and_trend(repo: InspectionRepository) -> None:
     ]
     for result in rows:
         repo.save_result(result)
-    calc = KpiCalculator(repo.db)
+    calc = KpiCalculator(repo.db, config=AppConfig(timezone="UTC"))
     filters = HistoryFilter(start=_BASE + timedelta(hours=5), end=_BASE + timedelta(hours=23))
     summary = calc.summary(filters)
     assert (summary.total, summary.pass_count, summary.fail_count, summary.review_count) == (5, 2, 2, 1)
@@ -432,3 +432,54 @@ def test_image_store_unicode_and_retention(tmp_path: Path, synthetic_board: np.n
     assert store.purge_older_than(2) == 1
     assert not Path(older).exists() and Path(raw).exists()
     assert notes.is_file()
+
+
+def test_throughput_requires_ten_minutes(repo: InspectionRepository) -> None:
+    repo.save_result(_result("EARLY"))
+    repo.save_result(_result("RECENT", started_at=_BASE + timedelta(seconds=9)))
+    calc = KpiCalculator(repo.db)
+    assert calc.summary().throughput is None
+    short = HistoryFilter(start=_BASE, end=_BASE + timedelta(minutes=10, microseconds=-1))
+    assert calc.summary(short).throughput is None
+    threshold = HistoryFilter(start=_BASE, end=_BASE + timedelta(minutes=10))
+    assert calc.summary(threshold).throughput == 12
+    repo.save_result(_result("LATE", started_at=_BASE + timedelta(minutes=10)))
+    assert calc.summary().throughput == 18
+    assert calc.summary(HistoryFilter(line_name="missing")).throughput is None
+
+
+def test_trends_bucket_factory_hours_days_and_overnight_shifts(repo: InspectionRepository) -> None:
+    config = AppConfig()
+    zone = config.factory_zone
+    previous_night = datetime(2026, 1, 10, 22, tzinfo=zone)
+    midnight = datetime(2026, 1, 11, tzinfo=zone)
+    morning = datetime(2026, 1, 11, 6, tzinfo=zone)
+    late_hour = midnight + timedelta(hours=1)
+    repo.save_result(_result("NIGHT-PASS", started_at=previous_night + timedelta(minutes=30)))
+    repo.save_result(_result("NIGHT-FAIL", Verdict.FAIL, started_at=late_hour + timedelta(minutes=30)))
+    repo.save_result(_result("MORNING", Verdict.REVIEW, started_at=morning))
+    assert repo.query()[0].started_at == morning.astimezone(UTC)
+
+    calc = KpiCalculator(repo.db, config=config)
+    assert calc.trend(bucket="hour") == [
+        (previous_night, 1, 1, 0, 0),
+        (late_hour, 1, 0, 1, 0),
+        (morning, 1, 0, 0, 1),
+    ]
+    assert calc.trend(bucket="day") == [
+        (datetime(2026, 1, 10, tzinfo=zone), 1, 1, 0, 0),
+        (midnight, 2, 0, 1, 1),
+    ]
+    assert calc.trend(bucket="shift") == [
+        (previous_night, 2, 1, 1, 0),
+        (morning, 1, 0, 0, 1),
+    ]
+
+
+def test_trend_keeps_two_local_hours_when_clocks_turn_back(repo: InspectionRepository) -> None:
+    config = AppConfig(timezone="America/New_York")
+    repo.save_result(_result("FIRST", started_at=datetime(2026, 11, 1, 5, 32, tzinfo=UTC)))
+    repo.save_result(_result("SECOND", Verdict.FAIL, started_at=datetime(2026, 11, 1, 6, 23, tzinfo=UTC)))
+    trend = KpiCalculator(repo.db, config=config).trend()
+    assert [start.strftime("%H:%M %z") for start, *_ in trend] == ["01:00 -0400", "01:00 -0500"]
+    assert [entry[1:] for entry in trend] == [(1, 1, 0, 0), (1, 0, 1, 0)]

@@ -26,7 +26,12 @@ import torchvision
 from scripts.download_visa import CLASSES, DEFAULT_ROOT, SPLIT_CSV, safe_path, verify
 from vision.anomaly.artifact import AnomalyModel, load_artifact, save_artifact
 from vision.anomaly.backbone import BackboneName, FeatureBackbone, batches, resolve_device
-from vision.anomaly.calibration import labeled_thresholds, normal_threshold, normalize
+from vision.anomaly.calibration import (
+    labeled_thresholds,
+    normal_score_calibration,
+    normal_threshold,
+    normalize,
+)
 from vision.anomaly.padim import PaDiM
 from vision.anomaly.patchcore import DEFAULT_CANDIDATE_LIMIT, DEFAULT_CORESET_RATIO, PatchCore
 
@@ -237,6 +242,7 @@ def evaluate(
         for score, _ in model.predict_batch(images)
     ]
     threshold = normal_threshold(normal_scores, args.percentile)
+    operating_calibration = normal_score_calibration(normal_scores)
     scores, pixel_auroc, pixel_counts = test_scores(model, test, args)
     labels = np.asarray([row.anomalous for row in test])
     labeled = labeled_thresholds(scores, labels, MIN_RECALL)
@@ -250,11 +256,18 @@ def evaluate(
         "limit": args.limit,
         "seed": args.seed,
     }
-    normalization = {"percentile": args.percentile, "mean_raw": float(np.mean(normal_scores))}
+    normalization = {"percentile": 90.0, "mean_raw": float(np.mean(normal_scores))}
     if isinstance(model, PatchCore):
         train_info["fit_patches"] = len(fit) * math.ceil(args.image_size / 8) ** 2
         train_info["candidate_patches"] = min(model.candidate_limit, train_info["fit_patches"])
-    save_artifact(path, model, threshold=threshold, normalization_stats=normalization, train_info=train_info)
+    save_artifact(
+        path,
+        model,
+        threshold=operating_calibration.review_raw,
+        normalization_stats=normalization,
+        train_info=train_info,
+        calibration=operating_calibration,
+    )
     benchmark_samples = test[: args.latency_samples]
     gpu_latency = latency(model, benchmark_samples, device) if device.type == "cuda" else None
     peak_vram = torch.cuda.max_memory_allocated(device) if device.type == "cuda" else None
@@ -308,7 +321,8 @@ def render_examples(
     args: argparse.Namespace, row: dict[str, Any], model_path: Path, device: torch.device
 ) -> None:
     args.assets_dir.mkdir(parents=True, exist_ok=True)
-    model, threshold, _ = load_artifact(model_path, device)
+    model, _, _ = load_artifact(model_path, device)
+    threshold = row["normal_calibration"]["threshold"]
     for category, example in row["examples"].items():
         image_path = args.root / example["image"]
         image = read_image(image_path)

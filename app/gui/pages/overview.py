@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, time, timedelta
+from datetime import datetime, time
 from time import monotonic
 from typing import Any
 
@@ -116,21 +116,16 @@ class OverviewPage(BasePage):
             self._refresh_timer.start()
             return
         self._last_refresh = now_tick
-        now = datetime.now()
-        code = self.ctx.config.shift_for(now)
-        shift = next(shift for shift in self.ctx.config.shifts if shift.code == code)
-        start = datetime.combine(now.date(), shift.start)
-        if start > now:
-            start -= timedelta(days=1)
-        today = datetime.combine(now.date(), time.min).astimezone()
-        end = now.astimezone()
+        now = datetime.now(self.ctx.config.factory_zone)
+        start, code = self.ctx.config.shift_period(now)
+        today = datetime.combine(now.date(), time.min, now.tzinfo)
         kpi, repo = self.ctx.kpi, self.ctx.repository
         self.tasks.run(
             "overview",
             lambda: (
                 code,
-                kpi.summary(HistoryFilter(start=start.astimezone(), end=end, shift_code=code)),
-                kpi.summary(HistoryFilter(start=today, end=end)),
+                kpi.summary(HistoryFilter(start=start, end=now)),
+                kpi.summary(HistoryFilter(start=today, end=now)),
                 repo.query(limit=10),
             ),
             self._apply,
@@ -148,7 +143,7 @@ class OverviewPage(BasePage):
             return
         self.table.set_rows(
             (
-                local_time(row.started_at),
+                local_time(row.started_at, self.ctx.config.factory_zone),
                 row.serial_number or "—",
                 row.verdict,
                 row.defect_count,

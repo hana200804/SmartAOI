@@ -1,0 +1,14 @@
+name: visa_pcb2_demo
+version: 1.1.0
+description: Demo kiểm tra bất thường trên bo đã gắn linh kiện VisA PCB2.
+board_type: assembled_pcba
+alignment: none
+inspectors:
+  golden: false
+  anomaly: true
+  anomaly_model: models/patchcore_visa_pcb2.pt
+rules:
+  anomaly_review_threshold: 0.5
+  anomaly_fail_threshold: 0.9989698470022029
+  on_system_error: REVIEW
+  fail_confidence: 0.9989698470022029

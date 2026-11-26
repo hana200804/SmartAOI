@@ -359,7 +359,9 @@ class RecipesPage(BasePage):
         self.tasks.invalidate("archive")
         self.archive_view.clear()
         self.history_hint.setVisible(not self.archive)
-        self.history_table.set_rows((path.stem, local_time(date)) for path, date in self.archive)
+        self.history_table.set_rows(
+            (path.stem, local_time(date, self.ctx.config.factory_zone)) for path, date in self.archive
+        )
         if self.archive and self.tabs.currentIndex() == 2:
             self.history_table.selectRow(0)
         self._render_buttons()

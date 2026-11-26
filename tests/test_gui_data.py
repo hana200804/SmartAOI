@@ -5,14 +5,14 @@ from __future__ import annotations
 import shutil
 import time
 from collections.abc import Callable, Iterator
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
 import pytest
 from openpyxl import load_workbook
-from PySide6.QtCore import QCoreApplication, QEvent, QThreadPool
-from PySide6.QtWidgets import QApplication, QFileDialog
+from PySide6.QtCore import QCoreApplication, QDate, QEvent, QThreadPool
+from PySide6.QtWidgets import QApplication, QFileDialog, QLineEdit, QWidget
 
 from app.gui import i18n
 from app.gui.bridge import QtBridge
@@ -286,6 +286,7 @@ def test_settings_requires_opt_in_and_audits(
     save_config(external, ctx.config_path)
     page.camera.inputs["fps"].setText("15")
     page.general.inputs["language"].setCurrentIndex(page.general.inputs["language"].findData("vi"))
+    page.general.inputs["timezone"].setText("Asia/Kolkata")
     page.general.inputs["theme"].setCurrentIndex(page.general.inputs["theme"].findData("light"))
     page.save_button.click()
     _wait(app, lambda: ctx.config_path.exists() and not page.tasks.active("save"))
@@ -293,6 +294,7 @@ def test_settings_requires_opt_in_and_audits(
     assert cfg.plc.mode == "real" and cfg.plc.allow_real_device
     assert ctx.config.plc.mode == "sim" and i18n.language() == "vi" and ctx.config.theme == "light"
     assert cfg.camera.source == external.camera.source and cfg.camera.fps == 15
+    assert cfg.timezone == "Asia/Kolkata" and ctx.config.timezone == "Asia/Ho_Chi_Minh"
     entry = ctx.repository.audit_entries(entity="settings")[0]
     assert "secret" not in repr(entry.details)
     assert entry.actor == ctx.operator and entry.details["diff"]["plc"]["new"]["mode"] == "real"
@@ -340,9 +342,10 @@ def test_analytics_overnight_shift_uses_station_date(
     app: QApplication, runtime: tuple[AppContext, QtBridge]
 ) -> None:
     ctx, bridge = runtime
-    start = datetime(2026, 1, 10, 22)
+    zone = ctx.config.factory_zone
+    start = datetime(2026, 1, 10, 22, tzinfo=zone)
     _seed(ctx, Verdict.PASS, "BEFORE-MIDNIGHT", at=start + timedelta(minutes=30))
-    _seed(ctx, Verdict.FAIL, "AFTER-MIDNIGHT", at=start + timedelta(hours=3))
+    _seed(ctx, Verdict.FAIL, "AFTER-MIDNIGHT", at=start + timedelta(hours=3, minutes=30))
     _seed(ctx, Verdict.REVIEW, "MORNING", at=start + timedelta(hours=9))
     page = AnalyticsPage(ctx, bridge)
     page.bucket.setCurrentIndex(page.bucket.findData("shift"))
@@ -351,5 +354,72 @@ def test_analytics_overnight_shift_uses_station_date(
     assert page.data.shift_codes == ["C", "A"]
     assert page.data.trend == [
         (start, 2, 1, 1, 0),
-        (datetime(2026, 1, 11, 6), 1, 0, 0, 1),
+        (datetime(2026, 1, 11, 6, tzinfo=zone), 1, 0, 0, 1),
     ]
+
+    assert page.trend.getAxis("bottom").labelText == i18n.tr(
+        "analytics.shift_local", zone=ctx.config.timezone
+    )
+
+
+def test_analytics_short_span_has_local_axis_and_no_rate(
+    app: QApplication, runtime: tuple[AppContext, QtBridge]
+) -> None:
+    ctx, bridge = runtime
+    first = datetime(2026, 1, 1, 18, 30, tzinfo=UTC)
+    _seed(ctx, Verdict.PASS, "EARLY", at=first)
+    _seed(ctx, Verdict.PASS, "LATE", at=first + timedelta(seconds=9))
+    page = AnalyticsPage(ctx, bridge)
+    page.on_show()
+    _wait(app, lambda: page.data is not None)
+    tile = page.tiles._tiles["throughput"][2]
+    assert tile.text() == "—"
+    assert tile.toolTip() == i18n.tr("data.throughput_short")
+    assert page.trend.getAxis("bottom").labelText == "Local time (Asia/Ho_Chi_Minh)"
+    assert page.data.trend[0][0].strftime("%Y-%m-%d %H:%M %z") == "2026-01-02 01:00 +0700"
+
+    page.filters.start.setDate(QDate(2026, 1, 2))
+    page.filters.end.setDate(QDate(2026, 1, 2))
+    page.filters.use_dates.setChecked(True)
+    query = page.filters.value()
+    assert query.start.astimezone(UTC) == datetime(2026, 1, 1, 17, tzinfo=UTC)
+    _wait(app, lambda: page.data.summary.throughput is not None)
+    assert page.data.summary.total == 2 and not tile.toolTip()
+
+
+@pytest.mark.parametrize("kind, scheme", [("rtsp", "rtsp"), ("video", "https")])
+def test_settings_camera_source_is_hidden_and_blank_preserves_it(
+    app: QApplication,
+    runtime: tuple[AppContext, QtBridge],
+    kind: str,
+    scheme: str,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    ctx, bridge = runtime
+    secrets = ("private-user", "private-password", "private-query-token")
+    source = f"{scheme}://{secrets[0]}:{secrets[1]}@camera.local/stream?token={secrets[2]}"
+    ctx.config.camera.kind = kind
+    ctx.config.camera.source = source
+    page = SettingsPage(ctx, bridge)
+
+    def assert_hidden() -> None:
+        assert page.camera_source.text() == ""
+        assert page.camera_source.echoMode() == QLineEdit.EchoMode.Password
+        assert page.camera_source.placeholderText() == f"{scheme}://***@camera.local/stream"
+        widget_text = []
+        for widget in page.findChildren(QWidget):
+            for name in ("text", "displayText", "placeholderText", "toolTip", "currentText", "title"):
+                getter = getattr(widget, name, None)
+                if callable(getter):
+                    widget_text.append(str(getter()))
+        assert not any(secret in value for secret in secrets for value in widget_text)
+
+    assert_hidden()
+    page.camera.inputs["fps"].setText("20")
+    page.save_button.click()
+    _wait(app, lambda: not page.tasks.active("save"))
+    assert_hidden()
+    assert load_config(ctx.config_path).camera.source == source
+    audit = ctx.repository.audit_entries(entity="settings")
+    assert len(audit) == 1
+    assert all(secret not in repr(audit[0].details) + caplog.text for secret in secrets)

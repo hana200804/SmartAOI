@@ -122,6 +122,7 @@ def test_failed_inspection_is_review_with_error(line: Callable, raises: bool) ->
 
 def test_plc_times_out_and_never_accepts_a_late_pass(line: Callable) -> None:
     started, release = Event(), Event()
+    events: list[StationEvent] = []
 
     def inspect(part_id: int) -> StationResult:
         if part_id == 1:
@@ -129,7 +130,7 @@ def test_plc_times_out_and_never_accepts_a_late_pass(line: Callable) -> None:
             release.wait(2)
         return StationResult(ResultCode.PASS, ErrorCode.NONE, 1)
 
-    sim, observer, station = line(inspect, cycle=0.08, timeout_ms=120)
+    sim, observer, station = line(inspect, cycle=0.08, timeout_ms=120, events=events)
     try:
         assert started.wait(1)
         observer.write(Reg.PLC_MODE, 1)
@@ -147,6 +148,8 @@ def test_plc_times_out_and_never_accepts_a_late_pass(line: Callable) -> None:
     assert observer.read(Reg.VIS_RESULT) == ResultCode.NONE
     observer.write(Reg.PLC_MODE, 0)
     _wait_for(lambda: sim.stats()["pass"] >= 1)
+    _wait_for(lambda: any(event.get("kind") == "result_acknowledged" for event in events))
+    assert not any(event.get("kind") == "result_acknowledged" and event["part_id"] == 1 for event in events)
 
 
 def test_station_recovers_after_simulator_restarts_on_same_port(line: Callable) -> None:

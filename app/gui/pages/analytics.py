@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from collections import Counter, defaultdict
 from dataclasses import dataclass
-from datetime import datetime, time, timedelta
+from datetime import datetime
 from pathlib import Path
 from typing import Literal, cast
 
@@ -35,7 +34,6 @@ from database.export import export_excel
 from database.kpi import KpiSummary
 from database.models import Inspection
 from database.repository import HistoryFilter, history_conditions
-from database.session import as_utc
 
 register(
     {
@@ -48,8 +46,8 @@ register(
         "analytics.day": ("Theo ngày", "By day"),
         "analytics.shift": ("Theo ca", "By shift"),
         "analytics.bucket": ("Nhóm thời gian", "Time grouping"),
-        "analytics.shift_local": ("Ca theo giờ địa phương", "Shift (local time)"),
-        "analytics.time_utc": ("Thời gian (UTC)", "Time (UTC)"),
+        "analytics.shift_local": ("Ca theo giờ địa phương ({zone})", "Shift, local time ({zone})"),
+        "analytics.time_local": ("Giờ địa phương ({zone})", "Local time ({zone})"),
         "analytics.cumulative": ("Tích lũy (%)", "Cumulative (%)"),
         "analytics.milliseconds": ("Thời gian (ms)", "Time (ms)"),
         "analytics.export": ("Xuất Excel", "Export Excel"),
@@ -80,34 +78,9 @@ def _calculate(ctx: AppContext, filters: HistoryFilter, bucket: _Bucket) -> _Ana
     histogram = (
         np.histogram(samples, bins=min(30, max(1, int(np.sqrt(samples.size))))) if samples.size else None
     )
-    if bucket == "shift":
-        trend, shift_codes = _shift_trend(ctx, filters)
-    else:
-        trend, shift_codes = ctx.kpi.trend(filters, bucket), []
-    return _Analytics(
-        ctx.kpi.summary(filters), ctx.kpi.pareto(filters), trend, histogram, bucket, shift_codes
-    )
-
-
-def _shift_trend(ctx: AppContext, filters: HistoryFilter) -> tuple[list[_TrendRow], list[str]]:
-    """Group persisted shift codes by their start date in local station time."""
-    starts = {shift.code: shift.start for shift in ctx.config.shifts}
-    statement = select(Inspection.started_at, Inspection.shift_code, Inspection.verdict).where(
-        *history_conditions(filters)
-    )
-    grouped: dict[tuple[datetime, str], Counter[str]] = defaultdict(Counter)
-    with ctx.db.session() as session:
-        for timestamp, code, verdict in session.execute(statement.execution_options(yield_per=1000)):
-            local = as_utc(timestamp).astimezone().replace(tzinfo=None)
-            start = datetime.combine(local.date(), starts.get(code, time.min))
-            if start > local:
-                start -= timedelta(days=1)
-            grouped[start, code][verdict.value] += 1
-    trend, codes = [], []
-    for (start, code), counts in sorted(grouped.items()):
-        trend.append((start, counts.total(), counts["PASS"], counts["FAIL"], counts["REVIEW"]))
-        codes.append(code)
-    return trend, codes
+    trend = ctx.kpi.trend(filters, bucket)
+    codes = [ctx.config.shift_for(start) for start, *_ in trend] if bucket == "shift" else []
+    return _Analytics(ctx.kpi.summary(filters), ctx.kpi.pareto(filters), trend, histogram, bucket, codes)
 
 
 class AnalyticsPage(BasePage):
@@ -212,7 +185,6 @@ class AnalyticsPage(BasePage):
         self.export_button.setText(tr("analytics.export"))
         self.pareto.setLabel("left", tr("data.defects"))
         self.pareto.setLabel("right", tr("analytics.cumulative"))
-        self.trend.setLabel("bottom", tr("analytics.time_utc"))
         self.histogram.setLabel("bottom", tr("analytics.milliseconds"))
         for chart in (self.trend, self.histogram, self.split):
             chart.setLabel("left", tr("data.total"))
@@ -253,8 +225,8 @@ class AnalyticsPage(BasePage):
             chart.getAxis("bottom").setTicks([[]])
         self.pareto.getAxis("right").setTicks([[]])
         data = self.data
-        axis_key = "analytics.shift_local" if data and data.bucket == "shift" else "analytics.time_utc"
-        self.trend.setLabel("bottom", tr(axis_key))
+        axis_key = "analytics.shift_local" if data and data.bucket == "shift" else "analytics.time_local"
+        self.trend.setLabel("bottom", tr(axis_key, zone=self.ctx.config.timezone))
         if data is None or not data.summary.total:
             return
 
@@ -285,11 +257,19 @@ class AnalyticsPage(BasePage):
                 labels = [
                     f"{start:%m-%d} · {code}" for start, code in zip(starts, data.shift_codes, strict=True)
                 ]
+            elif data.bucket == "day":
+                x = np.asarray([start.toordinal() for start in starts])
+                labels = [start.strftime("%m-%d") for start in starts]
             else:
-                bucket_seconds = 86400 if data.bucket == "day" else 3600
-                x = np.asarray([start.timestamp() for start in starts]) / bucket_seconds
-                pattern = "%m-%d" if data.bucket == "day" else "%m-%d %H:%M"
-                labels = [start.strftime(pattern) for start in starts]
+                x = np.asarray([start.timestamp() / 3600 for start in starts])
+                labels = [start.strftime("%m-%d %H:%M") for start in starts]
+                repeated = {
+                    label for label, following in zip(labels, labels[1:], strict=False) if label == following
+                }
+                labels = [
+                    f"{label} {start:%z}" if label in repeated else label
+                    for start, label in zip(starts, labels, strict=True)
+                ]
             bottom = np.zeros(len(x))
             width = 0.72
             for verdict, counts in zip(_VERDICTS, (passed, failed, reviewed), strict=True):

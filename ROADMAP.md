@@ -3,20 +3,23 @@
 Mô hình thực thi: một coordinator (Claude) giữ hợp đồng interface, tích hợp và kiểm chứng; các worker
 Codex (điều phối qua Orca) viết module song song, mỗi worker sở hữu nhóm file riêng (xem `AGENTS.md`).
 
-| GĐ | Phạm vi | Ai làm | Điều kiện hoàn thành |
-|---:|---------|--------|----------------------|
-| 1 | Khảo sát môi trường, nghiên cứu, kiến trúc, hợp đồng, khung repo | Claude | hợp đồng import được; có `AGENTS.md`, `docs/ARCHITECTURE.md` |
-| 2 | MVP: inspector golden sample (OpenCV), decision engine, recipe, DB | Codex W1, W2 | unit test qua; phương pháp golden được đánh giá trên cặp ảnh DeepPCB |
-| 3 | Chuẩn bị dataset (DeepPCB → YOLO, chia tập chống rò rỉ), script huấn luyện, notebook Colab, huấn luyện thử, ONNX | Codex W5 | pipeline chạy đầu-cuối; huấn luyện đầy đủ để trên Colab |
-| 4 | Anomaly detection (PatchCore vs PaDiM trên VisA PCB1–4), OCR (QR/barcode/serial) | Codex W4, W6 | đo AUROC trên tập test VisA; test OCR qua |
-| 5 | GUI (HMI PySide6), dashboard (KPI, Pareto, xu hướng), lịch sử, xuất báo cáo | Codex đợt 3 | GUI chạy trên dữ liệu DB thật; ảnh chụp màn hình từ app thật |
-| 6 | Adapter camera, PLC simulator (Modbus TCP), station controller, dây chuyền demo | Codex W3 + Claude tích hợp | demo chạy: PLC mô phỏng → trigger → kiểm tra → kết quả → DB → dashboard |
-| 7 | Benchmark (PyTorch vs ONNX, độ trễ P50/P95/P99, RAM/VRAM), soak test, sửa lỗi | Codex + Claude | test cốt lõi qua; có file JSON benchmark |
-| 8 | Tài liệu, README EN/VI, sơ đồ, portfolio, CV, câu hỏi phỏng vấn, kịch bản video | Codex + Claude review | tài liệu chỉ trích số liệu đã đo |
+| GĐ | Phạm vi | Trạng thái |
+|---:|---------|-----------|
+| 1 | Khảo sát môi trường, nghiên cứu, kiến trúc, hợp đồng, khung repo | ✅ |
+| 2 | MVP: golden sample, decision engine, recipe, DB | ✅ |
+| 3 | Dataset DeepPCB → YOLO, huấn luyện, Colab, ONNX | 🟡 chỉ smoke 4 epoch — **chờ Colab** |
+| 4 | Anomaly (PatchCore/PaDiM, VisA), OCR | ✅ |
+| 5 | GUI HMI, dashboard, lịch sử, xuất báo cáo | ✅ |
+| 6 | Camera adapter, PLC simulator, station, dây chuyền demo | ✅ |
+| 7 | Benchmark, soak test, sửa lỗi | ✅ |
+| 8 | Tài liệu, README EN/VI, portfolio, phỏng vấn | ✅ |
 
-## Việc để sau
+## Việc tiếp theo (ưu tiên giảm rủi ro trước)
 
-- Adapter GenICam/Harvesters cho camera công nghiệp thật (interface đã có; cần phần cứng).
-- OPC UA server tích hợp MES (`asyncua`), cấu hình triển khai PostgreSQL.
-- Huấn luyện YOLO đầy đủ trên SolDef_AI (mối hàn SMT) + DeepPCB trên Colab GPU, rồi chạy lại đánh giá.
-- Vòng học chủ động: ảnh REVIEW → người vận hành gán nhãn → huấn luyện lại.
+1. **Huấn luyện trên Colab** (`training/colab/SmartAOI_Train_Colab.ipynb`): YOLOv8n vs YOLO11n vs YOLO11s trên DeepPCB (cả 2 cách chia tập), rồi SolDef_AI (cần `kaggle.json`). Chạy lại `evaluation/detection_eval.py` và `benchmarks/bench_detector.py`, cập nhật `docs/reports/DETECTION_EVAL.md`. Tiêu chí: giảm loại oan trên template tốt (hiện 52,4%).
+2. **Giảm độ trễ golden** (khâu nặng nhất, P50 ~94 ms CPU): bỏ ECC khi sai số ORB đủ nhỏ, căn chỉnh trên ảnh thu nhỏ, cache keypoint của golden, đo lại `benchmarks/e2e_latency.py`.
+3. **Giảm tỷ lệ lọt lỗi anomaly** (PCB1–3: 12–22%): kết hợp golden + PatchCore (golden mạnh hơn ở PCB2 theo `CLASSICAL_VS_DL.md`), ensemble theo ROI, dữ liệu hiệu chỉnh lớn hơn.
+4. **Phát hiện căn chỉnh sai** (9/100 trường hợp lọt): kiểm tra dư sai độc lập / fiducial → REVIEW.
+5. Barcode/Data Matrix: thêm bộ đọc chuyên dụng (libdmtx hoặc thương mại).
+6. Tích hợp thật: adapter GenICam/Harvesters, PLC thật ở chế độ `allow_real_device`, OPC UA cho MES, PostgreSQL.
+7. Vòng học chủ động: ảnh REVIEW → người vận hành gán nhãn → huấn luyện lại.

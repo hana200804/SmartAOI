@@ -128,14 +128,60 @@ Chênh lệch còn lại có thể đến từ cách tính điểm cấp ảnh. 
 - `scripts/download_visa.py` tải và kiểm tra tập PCB. `vision/anomaly/` cài đặt mô hình, hiệu chuẩn, lưu/nạp và adapter. `evaluation/anomaly_eval_visa.py` ghi số liệu vào `evaluation/reports/anomaly_visa.json`, các ảnh phủ vào `docs/reports/assets/` và artifact vào `models/`. `tests/test_anomaly.py` kiểm tra các trường hợp tổng hợp và hai ảnh VisA. [Giấy phép dữ liệu và trọng số](../DATASETS_AND_LICENSES.md)
 - `FeatureBackbone(name="resnet18", *, weights="DEFAULT", device="auto", amp=False)` tạo bộ trích đặc trưng. Dùng `weights=None` để kiểm thử ngoại tuyến.
 - `PatchCore(backbone, image_size=256, coreset_ratio=8384/262144, k=1, *, candidate_limit=262144)` và `PaDiM(backbone, d=100, image_size=256)` đều có `fit(images)`, `predict(image)` và `predict_batch(images)`. Ảnh vào là BGR `uint8` và kết quả suy luận gồm điểm thô cùng bản đồ `float32`.
-- `normal_threshold(scores, percentile=95.0)` và `labeled_thresholds(scores, labels, min_recall=0.95)` phục vụ hiệu chuẩn. `save_artifact(path, model, *, threshold, normalization_stats, train_info)` lưu cả backbone và tham số đã fit. `load_artifact(path, device="auto")` trả về mô hình, ngưỡng và phiên bản có mã băm. Inspector nạp các tensor trong artifact để chạy độc lập với tập VisA và kho trọng số.
+- `normal_score_calibration(scores)` tính độ phân tán và các ngưỡng từ điểm ảnh chuẩn. `save_artifact(path, model, *, threshold, normalization_stats, train_info, calibration=None)` lưu backbone, tham số đã fit và thống kê hiệu chuẩn nếu có. `read_artifact(path, device="auto")` đọc cả thống kê, còn `load_artifact(path, device="auto")` trả về mô hình, ngưỡng và phiên bản có mã băm. Inspector nạp các tensor trong artifact để chạy độc lập với tập VisA và kho trọng số.
 - `AnomalyInspector.from_artifact(path, device="auto", *, pixel_threshold=0.5, min_area=20)` nạp mô hình cho SmartAOI. Gọi `warmup()` trước khi dùng `inspect(image, context)`. Lỗi ảnh hoặc suy luận tạo `InspectorOutput(ok=False)` với mã lỗi phù hợp.
 
 ## Ngưỡng vận hành
 
-Inspector chuẩn hóa điểm thô và bản đồ bằng `clip(0.5 * score / threshold, 0, 1)`. Ngưỡng hiệu chuẩn thô `T` tương ứng `0.50` trên thang chuẩn hóa. Theo riêng điểm ảnh, recipe mặc định dùng `PASS` dưới `0.40` (`0.8T`), `REVIEW` từ `0.40` đến dưới `0.60`, và `FAIL` từ `0.60` (`1.2T`). Các vùng liên thông và các inspector khác còn chịu quy tắc quyết định của recipe.
+### Recipe Phase 7 và phép đo DecisionEngine
 
-Bảng dưới dùng riêng điểm ảnh của các artifact được chọn để áp dụng hai ngưỡng mặc định trên tập test VisA.
+Bốn recipe VisA dùng cùng quy tắc hiệu chuẩn đã chốt trước khi chạy suy luận trên test. Script tái lập phần ảnh chuẩn được giữ lại từ split train chính thức theo seed của artifact, rồi tính điểm batch một ảnh bằng mô hình đã fit. Artifact lưu số mẫu, trung vị, MAD, độ phân tán, p90 và p99. Công thức độ phân tán là `1.4826 × MAD`. Khi MAD quá nhỏ, script dùng IQR chia `1.349` và áp sàn số học.
+
+Điểm cấp ảnh và bản đồ dùng `sigmoid((điểm thô − p90) / độ phân tán)`. REVIEW bắt đầu ở p90 của ảnh chuẩn, tương ứng `0.5`, để đưa đuôi trên của phân bố chuẩn đi kiểm tra. FAIL bắt đầu ở `p99 + 0.5 × độ phân tán` để dành khoảng đệm trên đuôi chuẩn trước khi tự động loại bo. Recipe đặt ngưỡng xác nhận vùng lỗi bằng ngưỡng FAIL chuẩn hóa tương ứng. Mọi giá trị này dùng riêng ảnh chuẩn giữ lại từ train. Ngưỡng F1-max và FRR ở recall mục tiêu trong các bảng trước là thống kê chọn trên test phục vụ so sánh mô hình.
+
+```bash
+.venv/bin/python -m evaluation.anomaly_line_operating_point --calibrate
+set -o pipefail
+.venv/bin/python -m app.cli demo --line visa --units 16 --cycle 0.6 2>&1 | tee /tmp/smartaoi-visa-line.log
+.venv/bin/python -m evaluation.anomaly_line_operating_point --demo-log /tmp/smartaoi-visa-line.log
+```
+
+Nếu fit lại model bằng `evaluation.anomaly_eval_visa`, chạy lại `--calibrate` để đồng bộ recipe với điểm batch một ảnh của artifact mới. Inspector vẫn nạp được artifact cũ thiếu thống kê, với phép chuẩn hóa theo tỷ lệ đã lưu trong phiên bản trước.
+
+Mỗi lớp dùng 91 ảnh chuẩn giữ lại với seed 42. Bảng ngưỡng hiển thị giá trị đến sáu chữ số thập phân. Recipe và JSON lưu đầy đủ độ chính xác. [Thống kê từng lớp, khóa `classes.*.calibration`](../../evaluation/reports/anomaly_line_operating_point.json)
+
+| Lớp | REVIEW thô | FAIL thô | REVIEW chuẩn hóa | FAIL chuẩn hóa |
+|---|---:|---:|---:|---:|
+| PCB1 | 13.628802 | 14.177748 | 0.500000 | 0.713039 |
+| PCB2 | 1.594673 | 1.938026 | 0.500000 | 0.998970 |
+| PCB3 | 14.422421 | 16.466467 | 0.500000 | 0.963288 |
+| PCB4 | 13.128427 | 14.040129 | 0.500000 | 0.835385 |
+
+Trên split test chính thức, script chạy `AnomalyInspector` và chuyển cả điểm ảnh lẫn các vùng lỗi vào `DecisionEngine.decide` với quy tắc recipe tương ứng. Tỷ lệ lọt lỗi là số bo lỗi PASS chia cho số bo lỗi. Tỷ lệ loại nhầm là số bo chuẩn FAIL chia cho số bo chuẩn. Hai tỷ lệ REVIEW và tự quyết ở lượt đầu lần lượt đếm REVIEW và PASS + FAIL trên tổng số bo.
+
+| Lớp | Bo chuẩn P / R / F | Bo lỗi P / R / F | Lọt lỗi | Loại nhầm | REVIEW | Tự quyết lượt đầu |
+|---|---:|---:|---:|---:|---:|---:|
+| PCB1 | 85 / 3 / 12 | 12 / 7 / 81 | 12.00% | 12.00% | 5.00% | 95.00% |
+| PCB2 | 94 / 4 / 2 | 20 / 36 / 44 | 20.00% | 2.00% | 20.00% | 80.00% |
+| PCB3 | 91 / 10 / 0 | 22 / 36 / 42 | 22.00% | 0.00% | 22.89% | 77.11% |
+| PCB4 | 87 / 9 / 5 | 2 / 2 / 96 | 2.00% | 4.95% | 5.47% | 94.53% |
+
+Tỷ lệ lọt lỗi trên split test từ 2% đến 22% tùy lớp. Đây là đánh đổi đo được khi giảm tải REVIEW. Dữ liệu thẩm định có nhãn của dây chuyền cần xác nhận tỷ lệ lọt lỗi và loại nhầm theo mã bo trước khi cho phép PASS hoặc FAIL tự động. [Ma trận và tỷ lệ, khóa `classes`](../../evaluation/reports/anomaly_line_operating_point.json)
+
+### Demo qua PLC và camera mô phỏng
+
+Ghép kết quả in từ CLI với nhãn trong manifest PCB1 theo serial của từng bo. Mẫu demo gồm ảnh thật từ cùng split test VisA được phát qua camera mô phỏng.
+
+| Nhãn thật | PASS | REVIEW | FAIL |
+|---|---:|---:|---:|
+| Bo chuẩn | 8 | 0 | 1 |
+| Bo lỗi | 1 | 2 | 4 |
+
+Demo trả 9 PASS, 2 REVIEW và 5 FAIL, với 0 timeout PLC. Tỷ lệ tự quyết là 87.5%. Có một bo lỗi PASS và một bo chuẩn FAIL trong mẫu demo. [Kết quả từng bo và tổng kết CLI, khóa `demo`](../../evaluation/reports/anomaly_line_operating_point.json)
+
+### Phép đo trước Phase 7
+
+Lượt trước dùng phép chuẩn hóa theo tỷ lệ `clip(0.5 * score / T, 0, 1)` với ngưỡng REVIEW và FAIL lần lượt là `0.40` và `0.60`. Bảng sau ghi các điểm vận hành cấp ảnh của lượt đó.
 
 | Lớp | Artifact | T | Recall / FRR ở REVIEW hoặc FAIL | Recall / FRR ở FAIL |
 |---|---|---:|---:|---:|
@@ -144,7 +190,7 @@ Bảng dưới dùng riêng điểm ảnh của các artifact được chọn đ
 | PCB3 | `patchcore_visa_pcb3.pt` | 14.7356 | 100% / 100.00% | 32% / 0.00% |
 | PCB4 | `patchcore_visa_pcb4.pt` | 13.3227 | 100% / 100.00% | 72% / 0.00% |
 
-Giữ cặp `0.40`/`0.60` cho demo có người kiểm tra. Ngưỡng REVIEW mặc định chuyển 100.00%–100.00% bo chuẩn sang REVIEW hoặc FAIL trên test VisA, nên lưu lượng chuyển kiểm thủ công sẽ cao nếu phân bố điểm tương tự. Khi có dữ liệu trạm, đặt ngưỡng REVIEW theo mục tiêu recall trên tập xác nhận có nhãn và kiểm tra FRR tương ứng. Đặt ngưỡng FAIL cao hơn dựa trên tỷ lệ báo nhầm chấp nhận được, rồi xác nhận cả hai ngưỡng trên một tập độc lập. Chỉ cân nhắc PASS tự động sau khi xác nhận tỷ lệ bỏ sót ở ngưỡng REVIEW đạt yêu cầu theo từng mã bo. [Số liệu các ngưỡng](../../evaluation/reports/anomaly_visa.json)
+Ở lượt trước, ngưỡng REVIEW cấp ảnh chuyển toàn bộ bo chuẩn trên test vào REVIEW hoặc FAIL. [Số liệu các ngưỡng trước Phase 7](../../evaluation/reports/anomaly_visa.json)
 
 ## Phân tích lỗi
 

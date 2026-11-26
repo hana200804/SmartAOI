@@ -10,7 +10,7 @@ from concurrent.futures import Future
 from dataclasses import dataclass
 from enum import Enum
 from threading import Event, Lock, Thread, current_thread
-from typing import TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 from core.errors import ErrorCode, PLCError
 from industrial.plc.client import PlcClient
@@ -42,6 +42,7 @@ class StationEvent(TypedDict):
     part_id: int | None
     simulated: bool
     timestamp: float
+    kind: NotRequired[Literal["result_acknowledged"]]
 
 
 @dataclass
@@ -130,7 +131,14 @@ class StationController:
         if thread is not None and thread is not current_thread():
             thread.join(join_timeout_s)
 
-    def _emit(self, code: int, message: str, part_id: int | None) -> None:
+    def _emit(
+        self,
+        code: int,
+        message: str,
+        part_id: int | None,
+        *,
+        kind: Literal["result_acknowledged"] | None = None,
+    ) -> None:
         with self._lock:
             callbacks = self._callbacks.copy()
             event = StationEvent(
@@ -141,6 +149,8 @@ class StationController:
                 simulated=self.client.simulated,
                 timestamp=time.time(),
             )
+            if kind is not None:
+                event["kind"] = kind
         logger.log(
             logging.WARNING if code else logging.DEBUG,
             "%s (code=%d, part_id=%s, simulated=%s)",
@@ -253,6 +263,16 @@ class StationController:
             self._write_status(registers, StatusBits.ERROR)
             return
 
+        acknowledged_part = None
+        if (
+            self._sent
+            and registers[Reg.PLC_RESULT_ACK] == 1
+            and registers[Reg.VIS_STATUS] & StatusBits.COMPLETE
+            and self._trigger_part == join_u32(registers[Reg.PART_ID_LO], registers[Reg.PART_ID_HI])
+            and self._trigger_part == join_u32(registers[Reg.ACK_PART_ID_LO], registers[Reg.ACK_PART_ID_HI])
+        ):
+            acknowledged_part = self._trigger_part
+
         part_id = None
         if registers[Reg.PLC_TRIGGER] == 1 and registers[Reg.PLC_RESULT_ACK] == 0:
             part_id = join_u32(registers[Reg.PART_ID_LO], registers[Reg.PART_ID_HI])
@@ -272,6 +292,10 @@ class StationController:
         available_state = StationState.BUSY if self._job is not None else StationState.READY
         if part_id is None or (registers[Reg.PLC_MODE] != 0 and not self._accepted):
             self._write_status(registers, available_status)
+            if acknowledged_part is not None:
+                self._emit(
+                    ErrorCode.NONE, "PLC acknowledged result", acknowledged_part, kind="result_acknowledged"
+                )
             self._change_state(available_state)
             return
 

@@ -16,6 +16,7 @@ from PySide6.QtWidgets import QApplication, QFileDialog, QWidget
 from app.cli import LINES
 from app.gui import i18n
 from app.gui.bridge import QtBridge
+from app.gui.pages import plc as plc_page
 from app.gui.pages.base import BasePage
 from app.gui.pages.batch import BatchPage
 from app.gui.pages.camera import CameraPage
@@ -27,6 +28,7 @@ from app.services.app_context import AppContext
 from app.services.inspection_service import QueueFullError
 from core.config import PlcConfig
 from core.models import BBox, Defect, DefectSource, InspectionResult, InspectorOutput, Verdict
+from industrial.plc.register_map import Reg
 from tests.test_integration_line import _ctx
 from tests.test_integration_line import project as project  # reuse the temporary integration project
 
@@ -149,7 +151,17 @@ def test_live_image_action_submits_default_fov(
     assert page._displayed[0].context.fov_id == "u0"
 
 
-def test_line_controls_and_plc_monitor_update(app: QApplication, runtime: tuple) -> None:
+def test_line_controls_and_plc_monitor_update(
+    app: QApplication, runtime: tuple, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    read_registers = plc_page._read_registers
+
+    def read_between_ack_pulses(config: PlcConfig, port: int) -> list[int]:
+        registers = read_registers(config, port)
+        registers[Reg.PLC_RESULT_ACK] = 0
+        return registers
+
+    monkeypatch.setattr(plc_page, "_read_registers", read_between_ack_pulses)
     ctx, bridge, _, create_page = runtime
     live, plc = create_page(LivePage), create_page(PlcPage)
     live.cycle.setValue(0.10)
@@ -163,6 +175,12 @@ def test_line_controls_and_plc_monitor_update(app: QApplication, runtime: tuple)
     assert int(plc.stats_groups["simulator"][1]["parts_sent"][1].text()) >= 5
     assert plc.register_table.item(0, 2).text().isdigit()
     assert plc.timeline.rowCount() >= 4
+    wait_for(app, lambda: plc._parts.get(1, (None, None, None))[1] == "plc.ack", timeout=1.0)
+    assert plc.register_table.item(Reg.PLC_RESULT_ACK, 2).text() == "0"
+    first_part = next(
+        row for row in range(plc.timeline.rowCount()) if plc.timeline.item(row, 0).text() == "1"
+    )
+    assert plc.timeline.item(first_part, 2).text() == "PLC xác nhận"
     assert all(button.isEnabled() for button in plc.fault_buttons)
     live.stop_button.click()
     wait_for(app, lambda: live.start_button.isEnabled())

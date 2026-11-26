@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from contextlib import suppress
-from datetime import datetime, time, timedelta
+from datetime import datetime, time, timedelta, tzinfo
 from pathlib import Path
 from typing import Any
 
@@ -80,6 +80,10 @@ register(
         "data.mean": ("Trung bình", "Mean time"),
         "data.p95": ("P95", "P95 time"),
         "data.throughput": ("Lượt / giờ", "Units / hour"),
+        "data.throughput_short": (
+            "Khoảng thời gian quá ngắn. Cần ít nhất 10 phút.",
+            "The time span is too short. At least 10 minutes are required.",
+        ),
         "data.exported": ("Đã xuất {path}", "Exported {path}"),
         "data.exporting": ("Đang xuất báo cáo…", "Exporting report…"),
         "data.save": ("Lưu", "Save"),
@@ -143,8 +147,8 @@ class Tasks(QObject):
             done(result)
 
 
-def local_time(value: datetime) -> str:
-    return value.astimezone().strftime("%Y-%m-%d %H:%M:%S")
+def local_time(value: datetime, zone: tzinfo) -> str:
+    return value.astimezone(zone).strftime("%Y-%m-%d %H:%M:%S")
 
 
 def duration(value: float | None) -> str:
@@ -222,7 +226,10 @@ class HistoryFilters(QWidget):
         grid = QGridLayout(self)
         grid.setContentsMargins(0, 0, 0, 0)
         self.use_dates, self.simulated = QCheckBox(), QCheckBox()
-        self.start, self.end = (QDateEdit(QDate.currentDate(), calendarPopup=True) for _ in range(2))
+        self.zone = cfg.factory_zone
+        today = datetime.now(self.zone).date()
+        date = QDate(today.year, today.month, today.day)
+        self.start, self.end = (QDateEdit(date, calendarPopup=True) for _ in range(2))
         for edit in (self.start, self.end):
             edit.setDisplayFormat("yyyy-MM-dd")
             edit.setEnabled(False)
@@ -286,8 +293,8 @@ class HistoryFilters(QWidget):
             local_start, local_end = self.start.date().toPython(), self.end.date().toPython()
             if local_end < local_start:
                 raise ValueError(tr("data.date_order"))
-            start = datetime.combine(local_start, time.min).astimezone()
-            end = datetime.combine(local_end + timedelta(days=1), time.min).astimezone()
+            start = datetime.combine(local_start, time.min, self.zone)
+            end = datetime.combine(local_end + timedelta(days=1), time.min, self.zone)
         verdict = self.verdict.currentData()
         return HistoryFilter(
             start=start,
@@ -347,7 +354,12 @@ class KpiTiles(QGroupBox):
         self._summary = summary
         for name, (_, _, label) in self._tiles.items():
             value = getattr(summary, name) if summary is not None and summary.total else None
-            label.setToolTip(tr("data.fpy_tip") if name == "fpy" and value is None else "")
+            tooltip = ""
+            if name == "fpy" and value is None:
+                tooltip = tr("data.fpy_tip")
+            elif name == "throughput" and value is None and summary is not None and summary.total:
+                tooltip = tr("data.throughput_short")
+            label.setToolTip(tooltip)
             if value is None:
                 label.setText("—")
             elif name.endswith("_rate") or name == "fpy":
