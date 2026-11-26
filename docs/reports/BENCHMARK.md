@@ -2,7 +2,7 @@
 
 ## Detector YOLO11n
 
-**Số đo của checkpoint huấn luyện cục bộ ngắn, 4 epoch.** Dữ liệu là DeepPCB `official`, đầu vào `test`. Máy đo dùng Intel Core i5-11400H và NVIDIA GeForce RTX 3050 Laptop GPU. [JSON benchmark](../../benchmarks/reports/detector_benchmark.json) · [Đánh giá checkpoint](DETECTION_EVAL.md)
+**Số đo của checkpoint huấn luyện cục bộ ngắn, 4 epoch (đã được thay thế).** Số đo của model huấn luyện đầy đủ (YOLO11n `official`) nằm ở mục độ trễ của [DETECTION_EVAL.md](DETECTION_EVAL.md) và [`detector_benchmark_yolo11n_official.json`](../../benchmarks/reports/detector_benchmark_yolo11n_official.json). Phần dưới giữ lại để đối chiếu. Dữ liệu là DeepPCB `official`, đầu vào `test`. Máy đo dùng Intel Core i5-11400H và NVIDIA GeForce RTX 3050 Laptop GPU. [JSON benchmark](../../benchmarks/reports/detector_benchmark.json) · [Đánh giá checkpoint](DETECTION_EVAL.md)
 
 ### Cách đo
 

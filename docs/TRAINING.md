@@ -4,6 +4,28 @@ Mở [notebook Colab](../training/colab/SmartAOI_Train_Colab.ipynb), chọn GPU 
 
 Notebook chuẩn bị dữ liệu, chạy ba cấu hình, xuất ONNX, đánh giá hai backend, đo độ trễ rồi đóng gói run, ONNX và báo cáo để tải xuống hoặc lưu Google Drive. Các ô đã được kiểm tra JSON và cú pháp Python tại máy cục bộ. Phiên Colab đầy đủ sẽ chạy trên GPU của người dùng.
 
+## Huấn luyện trên Kaggle (đã chạy)
+
+Kết quả huấn luyện đầy đủ trong [báo cáo đánh giá](reports/DETECTION_EVAL.md) được chạy bằng kernel Kaggle (GPU Tesla T4, Python 3.13), không dùng notebook Colab. Script kernel là [`training/kaggle/kaggle_train.py`](../training/kaggle/kaggle_train.py). Script chạy tuần tự: tải DeepPCB, chuẩn bị hai giao thức, rồi với mỗi model thì train, xuất ONNX, đánh giá và đo độ trễ. Sau mỗi bước, script đóng gói kết quả vào `/kaggle/working/SmartAOI_training_artifacts.zip`, nên một phiên bị ngắt vẫn giữ được các model đã xong. Một bước lỗi được ghi vào `status.json` và không chặn các bước sau.
+
+```bash
+# 1. Đóng gói mã nguồn thành dataset Kaggle riêng tư (không gồm dữ liệu, model, .venv).
+git archive --format=zip HEAD -o <thư mục dataset>/smartaoi_code.zip
+kaggle datasets create -p <thư mục dataset>            # dataset-metadata.json: id <user>/smartaoi-code
+# 2. Đẩy kernel: kernel-metadata.json đặt code_file kaggle_train.py, enable_gpu, enable_internet,
+#    dataset_sources gồm <user>/smartaoi-code và mauriziocalabrese/soldef-ai-pcb-dataset-for-defect-detection.
+kaggle kernels push -p <thư mục kernel> --accelerator NvidiaTeslaT4
+kaggle kernels status <user>/smartaoi-train
+kaggle kernels output <user>/smartaoi-train -p <thư mục tải về>
+```
+
+Biến môi trường `SMARTAOI_PROTOCOLS`, `SMARTAOI_MODELS`, `SMARTAOI_SOLDEF` chọn phần cần chạy, ví dụ để chạy lại một bước bị lỗi. Script chỉ lấy mã nguồn từ đúng dataset `smartaoi-code`, dù Kaggle giữ nguyên file zip hay đã giải nén. Script không chạy mã từ dataset khác được gắn vào kernel. Kaggle CLI bản mới đăng nhập bằng `kaggle auth login` (OAuth qua trình duyệt). Token cũ trong `~/.kaggle/kaggle.json` có thể đã hết hạn.
+
+Ba điều đã gặp khi chạy thật:
+- Kaggle dùng Python 3.13, ngoài khoảng `requires-python` của dự án. Script không cài dự án dạng gói mà chạy module với `PYTHONPATH` trỏ vào repo. Các ONNX được đánh giá lại trên máy phát triển (Python 3.12) và cho số đo trùng khớp.
+- Phiên đầu gặp lỗi GPU `CUDA error: unspecified launch failure` ở epoch 71 của YOLO11s `group_holdout`. Sau lỗi đó, GPU không còn dùng được cho bước SolDef_AI. Hai bước này được chạy lại trong kernel riêng.
+- Thời gian từng bước (train, xuất, đánh giá, đo độ trễ) nằm trong [`kernel_status_run1.json`](../benchmarks/reports/kaggle/kernel_status_run1.json). Ví dụ YOLO11n `official` mất 1372,9 giây, YOLO11s `official` mất 1948,1 giây.
+
 ## Dữ liệu và giao thức
 
 ```bash
@@ -66,7 +88,8 @@ Khi đọc JSON SolDef_AI, AP đo tất cả lớp được khai báo. Các trư
 | `vision/detection/classes.py`, `vision/detection/tiling.py` | `make_composite(image, golden)`, `predict_tiled(detector, image, tile, overlap=0.25)` |
 | `training/torch_comparison.py`, `evaluation/detection_eval.py`, `benchmarks/bench_detector.py` | So sánh offline với PyTorch, chạy đánh giá và benchmark |
 | `tests/test_detection.py`, `tests/test_prepare_deeppcb.py` | Kiểm thử adapter, phép ghép hộp, nhãn, split và ONNX smoke |
-| `evaluation/reports/deeppcb_data_audit.json`, `evaluation/reports/detection_deeppcb_smoke.json`, `benchmarks/reports/detector_benchmark.json` | Dữ liệu kiểm toán, kết quả đánh giá và benchmark có thể tái lập |
+| `evaluation/reports/deeppcb_data_audit.json`, `evaluation/reports/detection_deeppcb_*.json`, `evaluation/reports/detection_threshold_*.json`, `benchmarks/reports/detector_benchmark_yolo11n_official.json` | Dữ liệu kiểm toán, kết quả đánh giá, quét ngưỡng và benchmark (bản smoke cũ: `detection_deeppcb_smoke.json`, `detector_benchmark.json`) |
+| `training/kaggle/kaggle_train.py`, `evaluation/detection_threshold_sweep.py` | Kernel huấn luyện Kaggle; chọn ngưỡng vận hành trên validation |
 
 Cấu hình recipe bật `inspectors.detector` và trỏ `detector_model` tới ONNX. `detector_conf` đặt ngưỡng dự đoán, `detector_tile` bật cắt lát có chồng lấn. Inspector xuất hộp theo pixel ảnh đầu vào và gắn phiên bản từ tên tệp cùng 12 ký tự đầu của SHA-256. Thiếu tệp mô hình khi khởi tạo cho `ModelNotFoundError`. Ảnh sai định dạng, thiếu ảnh mẫu theo FOV hoặc lỗi suy luận trả `ok=False` kèm mã lỗi.
 

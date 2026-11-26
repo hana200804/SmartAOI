@@ -1,0 +1,773 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "evaluation.detection_eval",
+    "--data",
+    "datasets/processed/deeppcb_yolo/official/data.yaml",
+    "--pt",
+    "models/deeppcb_yolo11n_official.pt",
+    "--pt-device",
+    "0",
+    "--onnx",
+    "models/deeppcb_yolo11n_official.onnx",
+    "--output",
+    "evaluation/reports/detection_deeppcb_yolo11n_official.json"
+  ],
+  "data": "datasets/processed/deeppcb_yolo/official/data.yaml",
+  "dataset": {
+    "protocol": "official",
+    "input_mode": "test",
+    "seed": 1234
+  },
+  "training_run": {
+    "model": "yolo11n.pt",
+    "dataset": {
+      "protocol": "official",
+      "input_mode": "test",
+      "seed": 1234
+    },
+    "local_short_run": false,
+    "process_argv": [
+      "/tmp/SmartAOI/training/train_yolo.py",
+      "training/configs/deeppcb_yolo11n.yaml",
+      "--data",
+      "datasets/processed/deeppcb_yolo/official/data.yaml",
+      "--device",
+      "0",
+      "--name",
+      "deeppcb_yolo11n_official"
+    ],
+    "training": {
+      "task": "detect",
+      "mode": "train",
+      "model": "/tmp/SmartAOI/models/yolo11n.pt",
+      "data": "/tmp/SmartAOI/datasets/processed/deeppcb_yolo/official/data.yaml",
+      "epochs": 120,
+      "time": null,
+      "patience": 100,
+      "batch": 8,
+      "imgsz": 640,
+      "save": true,
+      "save_period": -1,
+      "cache": false,
+      "device": "0",
+      "workers": 2,
+      "project": "/tmp/SmartAOI/runs/detect",
+      "name": "deeppcb_yolo11n_official",
+      "exist_ok": false,
+      "pretrained": true,
+      "cls_remap": true,
+      "optimizer": "AdamW",
+      "verbose": true,
+      "seed": 1234,
+      "deterministic": true,
+      "single_cls": false,
+      "rect": false,
+      "cos_lr": false,
+      "close_mosaic": 10,
+      "resume": false,
+      "amp": true,
+      "fraction": 1.0,
+      "profile": false,
+      "freeze": null,
+      "multi_scale": 0.0,
+      "compile": false,
+      "channels_last": null,
+      "overlap_mask": true,
+      "mask_ratio": 4,
+      "dropout": 0.0,
+      "val": true,
+      "split": "val",
+      "save_json": false,
+      "conf": null,
+      "iou": null,
+      "max_det": 300,
+      "quantize": null,
+      "dnn": false,
+      "plots": true,
+      "nms": null,
+      "tile": false,
+      "tile_overlap": 0.2,
+      "source": null,
+      "vid_stride": 1,
+      "stream_buffer": false,
+      "visualize": false,
+      "augment": false,
+      "agnostic_nms": false,
+      "classes": null,
+      "retina_masks": false,
+      "embed": null,
+      "show": false,
+      "save_frames": false,
+      "save_txt": false,
+      "save_conf": false,
+      "save_crop": false,
+      "show_labels": true,
+      "show_conf": true,
+      "show_boxes": true,
+      "line_width": null,
+      "format": "torchscript",
+      "optimize": false,
+      "dynamic": false,
+      "simplify": true,
+      "opset": null,
+      "workspace": null,
+      "lr0": 0.001,
+      "lrf": 0.01,
+      "momentum": 0.937,
+      "weight_decay": 0.0005,
+      "warmup_epochs": 3.0,
+      "warmup_momentum": 0.8,
+      "warmup_bias_lr": 0.1,
+      "distill_model": null,
+      "dis": 6.0,
+      "box": 7.5,
+      "cls": 0.5,
+      "cls_pw": 0.0,
+      "dfl": 1.5,
+      "pose": 12.0,
+      "kobj": 1.0,
+      "rle": 1.0,
+      "angle": 1.0,
+      "dlog": 1.0,
+      "dgrad": 0.5,
+      "dlam": 1.0,
+      "nbs": 64,
+      "hsv_h": 0.0,
+      "hsv_s": 0.0,
+      "hsv_v": 0.0,
+      "degrees": 0.0,
+      "translate": 0.05,
+      "scale": 0.15,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "flipud": 0.5,
+      "fliplr": 0.5,
+      "bgr": 0.0,
+      "mosaic": 1.0,
+      "mixup": 0.0,
+      "cutmix": 0.0,
+      "copy_paste": 0.0,
+      "copy_paste_mode": "flip",
+      "auto_augment": "randaugment",
+      "erasing": 0.4,
+      "cfg": null,
+      "tracker": "tracktrack.yaml",
+      "save_dir": "/tmp/SmartAOI/runs/detect/deeppcb_yolo11n_official"
+    },
+    "environment": {
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "python": "3.13.16",
+      "ultralytics": "8.4.218",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "device": "cuda:0",
+      "gpu": "Tesla T4"
+    }
+  },
+  "test_images": 500,
+  "arguments": {
+    "imgsz": 640,
+    "operating_conf": 0.25,
+    "ap_min_conf": 0.001,
+    "nms_iou": 0.5,
+    "operating_match_iou_min": 0.5,
+    "tile": null,
+    "threads": 2
+  },
+  "environment": {
+    "python": "3.13.16",
+    "onnxruntime": "1.32.0"
+  },
+  "onnx_inspector": {
+    "model": "deeppcb_yolo11n_official.onnx+029de0c0e675",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "ap": {
+      "map50": 0.9674212051126289,
+      "map50_95": 0.7633738853291286,
+      "per_class": {
+        "open": {
+          "instances": 659,
+          "ap50": 0.9737466815120198,
+          "ap50_95": 0.6752248375042802
+        },
+        "short": {
+          "instances": 478,
+          "ap50": 0.9171656319621319,
+          "ap50_95": 0.637513455747568
+        },
+        "mousebite": {
+          "instances": 586,
+          "ap50": 0.9775166043586472,
+          "ap50_95": 0.7546010831924989
+        },
+        "spur": {
+          "instances": 483,
+          "ap50": 0.9727535459942589,
+          "ap50_95": 0.7397391041949595
+        },
+        "spurious_copper": {
+          "instances": 464,
+          "ap50": 0.9803864010503157,
+          "ap50_95": 0.8927880617058512
+        },
+        "pin_hole": {
+          "instances": 470,
+          "ap50": 0.9829583657983997,
+          "ap50_95": 0.8803767696296143
+        }
+      }
+    },
+    "operating": {
+      "tp": 3020,
+      "fp": 334,
+      "fn": 120,
+      "precision": 0.900417412045319,
+      "recall": 0.9617834394904459,
+      "f1": 0.9300893132121959,
+      "per_class": {
+        "open": {
+          "tp": 639,
+          "fp": 40,
+          "fn": 20,
+          "precision": 0.9410898379970545,
+          "recall": 0.9696509863429439,
+          "f1": 0.9551569506726457
+        },
+        "short": {
+          "tp": 434,
+          "fp": 92,
+          "fn": 44,
+          "precision": 0.8250950570342205,
+          "recall": 0.9079497907949791,
+          "f1": 0.8645418326693227
+        },
+        "mousebite": {
+          "tp": 569,
+          "fp": 20,
+          "fn": 17,
+          "precision": 0.966044142614601,
+          "recall": 0.9709897610921502,
+          "f1": 0.9685106382978723
+        },
+        "spur": {
+          "tp": 457,
+          "fp": 16,
+          "fn": 26,
+          "precision": 0.9661733615221987,
+          "recall": 0.9461697722567288,
+          "f1": 0.9560669456066946
+        },
+        "spurious_copper": {
+          "tp": 456,
+          "fp": 62,
+          "fn": 8,
+          "precision": 0.8803088803088803,
+          "recall": 0.9827586206896551,
+          "f1": 0.9287169042769857
+        },
+        "pin_hole": {
+          "tp": 465,
+          "fp": 104,
+          "fn": 5,
+          "precision": 0.8172231985940246,
+          "recall": 0.9893617021276596,
+          "f1": 0.8950914340712224
+        }
+      },
+      "golden_comparison_localization": {
+        "strict_iou_above": 0.33,
+        "tp": 3044,
+        "fp": 310,
+        "fn": 96,
+        "precision": 0.9075730471079309,
+        "recall": 0.9694267515923567,
+        "f1": 0.9374807514628888,
+        "localized_images": 500,
+        "localized_image_rate": 1.0
+      },
+      "confusion_matrix": {
+        "rows": "truth",
+        "columns": "prediction",
+        "labels": [
+          "open",
+          "short",
+          "mousebite",
+          "spur",
+          "spurious_copper",
+          "pin_hole",
+          "background"
+        ],
+        "values": [
+          [
+            638,
+            0,
+            4,
+            1,
+            0,
+            0,
+            16
+          ],
+          [
+            1,
+            433,
+            0,
+            1,
+            1,
+            1,
+            41
+          ],
+          [
+            4,
+            0,
+            565,
+            0,
+            0,
+            1,
+            16
+          ],
+          [
+            0,
+            2,
+            0,
+            456,
+            3,
+            0,
+            22
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            456,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            465,
+            5
+          ],
+          [
+            36,
+            91,
+            20,
+            14,
+            58,
+            102,
+            0
+          ]
+        ]
+      },
+      "image_level": {
+        "defective_images": 500,
+        "images_with_correct_detection": 500,
+        "images_with_any_prediction": 500,
+        "detection_rate": 1.0,
+        "missed_image_rate": 0.0,
+        "missed_defect_rate": 0.03821656050955414
+      },
+      "error_examples": {
+        "missed_images": [],
+        "class_substitutions": [
+          {
+            "image": "group12100_12100002",
+            "expected": "mousebite",
+            "predicted": "open",
+            "iou": 0.8511904761904762,
+            "confidence": 0.2658739686012268
+          },
+          {
+            "image": "group12100_12100035",
+            "expected": "open",
+            "predicted": "spur",
+            "iou": 0.6422454804947669,
+            "confidence": 0.6435238122940063
+          },
+          {
+            "image": "group12100_12100157",
+            "expected": "short",
+            "predicted": "spurious_copper",
+            "iou": 1.0,
+            "confidence": 0.8510082960128784
+          },
+          {
+            "image": "group12100_12100168",
+            "expected": "spur",
+            "predicted": "spurious_copper",
+            "iou": 0.9491525423728814,
+            "confidence": 0.672625720500946
+          },
+          {
+            "image": "group12100_12100179",
+            "expected": "short",
+            "predicted": "pin_hole",
+            "iou": 0.8260869565217391,
+            "confidence": 0.6274878978729248
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "image": "group00041_00041209",
+            "class": "spurious_copper",
+            "confidence": 0.42716193199157715
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.7923563122749329
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.7434960603713989
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.7348472476005554
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.5880047678947449
+          }
+        ]
+      }
+    },
+    "negative_templates": {
+      "images": 500,
+      "rejected": 150,
+      "false_reject_rate": 0.3,
+      "examples": [
+        {
+          "image": "group00041_00041208",
+          "prediction": "spurious_copper",
+          "confidence": 0.48164477944374084
+        },
+        {
+          "image": "group00041_00041216",
+          "prediction": "spurious_copper",
+          "confidence": 0.8561850786209106
+        },
+        {
+          "image": "group12000_12000001",
+          "prediction": "pin_hole",
+          "confidence": 0.8075858950614929
+        },
+        {
+          "image": "group12000_12000017",
+          "prediction": "pin_hole",
+          "confidence": 0.6439793705940247
+        },
+        {
+          "image": "group12000_12000068",
+          "prediction": "pin_hole",
+          "confidence": 0.7444697022438049
+        }
+      ]
+    }
+  },
+  "pytorch_comparison": {
+    "weights": "models/deeppcb_yolo11n_official.pt",
+    "device": "cuda:0",
+    "ap": {
+      "map50": 0.9674212051126289,
+      "map50_95": 0.7633729412626694,
+      "per_class": {
+        "open": {
+          "instances": 659,
+          "ap50": 0.9737466815120198,
+          "ap50_95": 0.6752196852132658
+        },
+        "short": {
+          "instances": 478,
+          "ap50": 0.9171656319621319,
+          "ap50_95": 0.637513455747568
+        },
+        "mousebite": {
+          "instances": 586,
+          "ap50": 0.9775166043586472,
+          "ap50_95": 0.7546005710847571
+        },
+        "spur": {
+          "instances": 483,
+          "ap50": 0.9727535459942589,
+          "ap50_95": 0.7397391041949595
+        },
+        "spurious_copper": {
+          "instances": 464,
+          "ap50": 0.9803864010503157,
+          "ap50_95": 0.8927880617058512
+        },
+        "pin_hole": {
+          "instances": 470,
+          "ap50": 0.9829583657983997,
+          "ap50_95": 0.8803767696296143
+        }
+      }
+    },
+    "operating": {
+      "tp": 3020,
+      "fp": 334,
+      "fn": 120,
+      "precision": 0.900417412045319,
+      "recall": 0.9617834394904459,
+      "f1": 0.9300893132121959,
+      "per_class": {
+        "open": {
+          "tp": 639,
+          "fp": 40,
+          "fn": 20,
+          "precision": 0.9410898379970545,
+          "recall": 0.9696509863429439,
+          "f1": 0.9551569506726457
+        },
+        "short": {
+          "tp": 434,
+          "fp": 92,
+          "fn": 44,
+          "precision": 0.8250950570342205,
+          "recall": 0.9079497907949791,
+          "f1": 0.8645418326693227
+        },
+        "mousebite": {
+          "tp": 569,
+          "fp": 20,
+          "fn": 17,
+          "precision": 0.966044142614601,
+          "recall": 0.9709897610921502,
+          "f1": 0.9685106382978723
+        },
+        "spur": {
+          "tp": 457,
+          "fp": 16,
+          "fn": 26,
+          "precision": 0.9661733615221987,
+          "recall": 0.9461697722567288,
+          "f1": 0.9560669456066946
+        },
+        "spurious_copper": {
+          "tp": 456,
+          "fp": 62,
+          "fn": 8,
+          "precision": 0.8803088803088803,
+          "recall": 0.9827586206896551,
+          "f1": 0.9287169042769857
+        },
+        "pin_hole": {
+          "tp": 465,
+          "fp": 104,
+          "fn": 5,
+          "precision": 0.8172231985940246,
+          "recall": 0.9893617021276596,
+          "f1": 0.8950914340712224
+        }
+      },
+      "golden_comparison_localization": {
+        "strict_iou_above": 0.33,
+        "tp": 3044,
+        "fp": 310,
+        "fn": 96,
+        "precision": 0.9075730471079309,
+        "recall": 0.9694267515923567,
+        "f1": 0.9374807514628888,
+        "localized_images": 500,
+        "localized_image_rate": 1.0
+      },
+      "confusion_matrix": {
+        "rows": "truth",
+        "columns": "prediction",
+        "labels": [
+          "open",
+          "short",
+          "mousebite",
+          "spur",
+          "spurious_copper",
+          "pin_hole",
+          "background"
+        ],
+        "values": [
+          [
+            638,
+            0,
+            4,
+            1,
+            0,
+            0,
+            16
+          ],
+          [
+            1,
+            433,
+            0,
+            1,
+            1,
+            1,
+            41
+          ],
+          [
+            4,
+            0,
+            565,
+            0,
+            0,
+            1,
+            16
+          ],
+          [
+            0,
+            2,
+            0,
+            456,
+            3,
+            0,
+            22
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            456,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            465,
+            5
+          ],
+          [
+            36,
+            91,
+            20,
+            14,
+            58,
+            102,
+            0
+          ]
+        ]
+      },
+      "image_level": {
+        "defective_images": 500,
+        "images_with_correct_detection": 500,
+        "images_with_any_prediction": 500,
+        "detection_rate": 1.0,
+        "missed_image_rate": 0.0,
+        "missed_defect_rate": 0.03821656050955414
+      },
+      "error_examples": {
+        "missed_images": [],
+        "class_substitutions": [
+          {
+            "image": "group12100_12100002",
+            "expected": "mousebite",
+            "predicted": "open",
+            "iou": 0.8511904761904762,
+            "confidence": 0.26587656140327454
+          },
+          {
+            "image": "group12100_12100035",
+            "expected": "open",
+            "predicted": "spur",
+            "iou": 0.6422454804947669,
+            "confidence": 0.6435244679450989
+          },
+          {
+            "image": "group12100_12100157",
+            "expected": "short",
+            "predicted": "spurious_copper",
+            "iou": 1.0,
+            "confidence": 0.851008415222168
+          },
+          {
+            "image": "group12100_12100168",
+            "expected": "spur",
+            "predicted": "spurious_copper",
+            "iou": 0.9491525423728814,
+            "confidence": 0.6726257801055908
+          },
+          {
+            "image": "group12100_12100179",
+            "expected": "short",
+            "predicted": "pin_hole",
+            "iou": 0.8260869565217391,
+            "confidence": 0.6274885535240173
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "image": "group00041_00041209",
+            "class": "spurious_copper",
+            "confidence": 0.42716145515441895
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.792357861995697
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.7434967756271362
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.7348468899726868
+          },
+          {
+            "image": "group12000_12000001",
+            "class": "pin_hole",
+            "confidence": 0.588005006313324
+          }
+        ]
+      }
+    },
+    "negative_templates": {
+      "images": 500,
+      "rejected": 150,
+      "false_reject_rate": 0.3,
+      "examples": [
+        {
+          "image": "group00041_00041208",
+          "prediction": "spurious_copper",
+          "confidence": 0.48164328932762146
+        },
+        {
+          "image": "group00041_00041216",
+          "prediction": "spurious_copper",
+          "confidence": 0.8561848402023315
+        },
+        {
+          "image": "group12000_12000001",
+          "prediction": "pin_hole",
+          "confidence": 0.8075858950614929
+        },
+        {
+          "image": "group12000_12000017",
+          "prediction": "pin_hole",
+          "confidence": 0.6439791917800903
+        },
+        {
+          "image": "group12000_12000068",
+          "prediction": "pin_hole",
+          "confidence": 0.7444702386856079
+        }
+      ]
+    }
+  }
+}
