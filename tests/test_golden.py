@@ -4,11 +4,13 @@ import cv2
 import numpy as np
 import pytest
 
+from core.decision_engine import DecisionEngine
 from core.errors import ErrorCode, ImageInvalidError
-from core.models import BBox, DefectSource, InspectionContext
-from core.recipe import ROI, Recipe
+from core.models import BBox, DefectSource, InspectionContext, Verdict
+from core.recipe import ROI, DecisionRules, Recipe
 from evaluation.common_metrics import match_boxes
 from evaluation.golden_eval_deeppcb import center_hits, expand_box
+from vision.alignment import registration
 from vision.golden.inspector import MIN_ROI_COVERAGE, GoldenSampleInspector
 from vision.golden.library import GoldenLibrary
 from vision.golden.ssim import ssim
@@ -43,6 +45,20 @@ def test_golden_library(tmp_path: Path, library: GoldenLibrary, synthetic_board:
     assert np.array_equal(references.get("unknown"), synthetic_board)
     with pytest.raises(ImageInvalidError):
         GoldenLibrary(library_dir=library_dir).get("unknown")
+
+
+def test_structural_alignment_failure_routes_to_review(
+    library: GoldenLibrary, synthetic_board: np.ndarray, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    offset = np.float64([[1, 0, 2.5], [0, 1, -0.5], [0, 0, 1]])
+    monkeypatch.setattr(registration, "_ecc", lambda *_: offset)
+    output = GoldenSampleInspector(library, [], "ecc").inspect(synthetic_board, CONTEXT)
+    assert not output.ok
+    assert output.error_code == ErrorCode.ALIGNMENT_FAILED
+    assert output.error is not None and "excessive residual motion" in output.error
+    decision = DecisionEngine().decide([output], DecisionRules(on_system_error="REVIEW"))
+    assert decision.verdict is Verdict.REVIEW
+    assert decision.error_code == ErrorCode.ALIGNMENT_FAILED
 
 
 def test_identical_and_small_noise(

@@ -1,0 +1,22 @@
+name: deeppcb_golden_yolo
+version: "1.0.0"
+description: "Recipe đối chứng DeepPCB kết hợp ảnh mẫu Golden và YOLO11n official."
+board_type: bare_pcb
+golden_library: datasets/raw/deeppcb/golden_library
+image_width: 640
+image_height: 640
+alignment: orb
+rois:
+  - {name: BOARD, x: 0, y: 0, w: 640, h: 640}
+inspectors:
+  golden: true
+  detector: true
+  detector_model: models/deeppcb_yolo11n_official.onnx
+  detector_conf: 0.60  # Keep detections from this floor for review.
+rules:
+  critical_defect_types: [short, open, extra_material, missing_material, mousebite, spur, spurious_copper, pin_hole]
+  ignore_below: 0.25
+  fail_confidence: 0.60
+  per_source_fail_confidence: {detector: 0.80}
+  max_defect_count: 0
+  on_system_error: REVIEW

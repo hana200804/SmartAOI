@@ -125,7 +125,43 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
 | PyTorch CUDA FP32 | 416 | 10,2 | 12,4 | 96,9 |
 | PyTorch CUDA FP16 | 416 | 10,6 | 12,5 | 93,3 |
 
-Inspector ONNX hiện dùng CPU: ở ảnh 640, P50 khoảng 70 ms. PyTorch CUDA nhanh hơn khoảng 5,7 lần (12,2 ms), nhưng đường GPU chưa được tích hợp vào inspector của pipeline. Số đo benchmark trên Kaggle (CPU Xeon 4 nhân ảo) nằm ở `benchmarks/reports/kaggle/`. Các số đó không đại diện cho máy trạm.
+Số đo trên dùng trực tiếp các hàm tiền xử lý, suy luận và hậu xử lý. [Benchmark trên máy Kaggle](../../benchmarks/reports/kaggle/)
+
+### Đo qua `DetectorInspector.inspect()`
+
+Recipe mặc định dùng ONNX Runtime trên CPU. Để bật CUDA, đặt `inspectors.detector_backend: cuda` và giữ `inspectors.detector_model` trỏ tới tệp ONNX. Inspector dùng checkpoint `.pt` cùng tên ở cùng thư mục và ghi backend thực tế cùng thiết bị vào kết quả. Khi CUDA không khả dụng, inspector ghi cảnh báo rồi dùng ONNX CPU.
+
+Benchmark đo qua inspector ở kích thước đầu vào 640 px, với 200 lượt đo sau 20 lượt khởi động cho mỗi backend. Cả hai dùng cùng tập ảnh mẫu. [JSON benchmark inspector](../../benchmarks/reports/detector_benchmark_yolo11n_official_inspector.json)
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
+  .venv/bin/python -m benchmarks.bench_detector \
+  --data datasets/processed/deeppcb_yolo/official/data.yaml \
+  --pt models/deeppcb_yolo11n_official.pt --onnx models/deeppcb_yolo11n_official.onnx \
+  --inspector --sizes 640 --output benchmarks/reports/detector_benchmark_yolo11n_official_inspector.json
+```
+
+| Backend | P50 (ms) | P95 (ms) | Ảnh/giây | VRAM cấp phát đỉnh (byte) |
+|---|---:|---:|---:|---:|
+| ONNX Runtime CPU | 47,39 | 50,75 | 20,94 | — |
+| PyTorch CUDA | 7,21 | 8,01 | 136,61 | 55 804 416 |
+
+### Đối chiếu mAP trên toàn bộ tập test `official`
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
+  .venv/bin/python -m evaluation.detection_eval \
+  --data datasets/processed/deeppcb_yolo/official/data.yaml \
+  --onnx models/deeppcb_yolo11n_official.onnx --pt models/deeppcb_yolo11n_official.pt \
+  --cuda-inspector --output evaluation/reports/detection_deeppcb_yolo11n_official_cuda.json
+```
+
+Hai backend chạy qua inspector trên toàn bộ tập `official` gồm 500 ảnh có nhãn và 500 ảnh mẫu tốt. Chênh lệch mAP@50 là +0,00001700 cho CUDA, trong dung sai 0,001. [JSON đối chiếu](../../evaluation/reports/detection_deeppcb_yolo11n_official_cuda.json)
+
+| Backend | mAP@50 | mAP@50:95 |
+|---|---:|---:|
+| ONNX Runtime CPU | 0,96742121 | 0,76337389 |
+| PyTorch CUDA | 0,96743820 | 0,76353681 |
 
 ## Đối chiếu với Golden Sample
 

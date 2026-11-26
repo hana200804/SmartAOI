@@ -98,3 +98,46 @@ Cấu hình recipe bật `inspectors.detector` và trỏ `detector_model` tới 
 .venv/bin/ruff check training vision/detection benchmarks evaluation/detection_eval.py scripts/{prepare_deeppcb_yolo,prepare_soldef_yolo,download_soldef}.py tests/{test_detection,test_prepare_deeppcb}.py
 .venv/bin/ruff format --check training vision/detection benchmarks evaluation/detection_eval.py scripts/{prepare_deeppcb_yolo,prepare_soldef_yolo,download_soldef}.py tests/{test_detection,test_prepare_deeppcb}.py
 ```
+
+## Vòng học chủ động
+
+Từ thư mục gốc của repo, xuất ảnh gốc từ cơ sở dữ liệu sang một thư mục gán nhãn mới.
+`--data` trỏ tới YAML của bộ dữ liệu đã dùng để huấn luyện detector, cung cấp đúng tên và thứ tự lớp.
+
+```bash
+BASE_DATA=datasets/processed/deeppcb_yolo/official/data.yaml
+LABEL_DIR=data/active_learning/review_batch
+
+.venv/bin/python -m training.active_learning.export \
+  --db-url sqlite:///data/smartaoi.db --data "$BASE_DATA" --output "$LABEL_DIR"
+labelme "$LABEL_DIR" --flags reviewed --labels "$LABEL_DIR/classes.txt" --validate-label exact
+```
+
+Mặc định, lệnh xuất chọn các lượt REVIEW, bao gồm các lượt đã được người vận hành chốt PASS hoặc FAIL,
+và cả lượt có phán quyết bị người vận hành thay đổi nếu lịch sử chứa bản ghi đó.
+`--verdict` lọc theo phán quyết gốc của máy. Có thể lọc thêm bằng `--recipe`, `--recipe-version`,
+`--start` (bao gồm mốc đầu) và `--end` (loại mốc cuối). Hai mốc thời gian dùng ISO và mặc định theo UTC.
+`manifest.json` ghi phán quyết gốc, phán quyết mới nhất của người vận hành, phiên bản recipe và model,
+trạng thái mô phỏng, SHA-256 ảnh và các mục bị bỏ qua. Nhãn YOLO TXT và LabelMe JSON trong bản xuất là
+gợi ý do máy sinh.
+
+Trong LabelMe, xem từng ảnh, sửa hoặc xóa hộp sai, thêm hộp còn thiếu, đánh dấu cờ `reviewed` rồi lưu JSON
+cạnh ảnh. Để xác nhận bo tốt, xóa hết hộp và lưu JSON có `shapes: []` với cờ `reviewed`. Giữ nguyên ảnh
+gốc và manifest để đối chiếu khi nhập. [Hướng dẫn LabelMe](https://github.com/wkentaro/labelme#usage)
+
+```bash
+.venv/bin/python -m training.active_learning.merge \
+  --labels "$LABEL_DIR" --base-data "$BASE_DATA" --name deeppcb_yolo_official
+```
+
+Lệnh nhập hỗ trợ dataset YOLO dạng thư mục `images/train`, `images/val`, `images/test` (nếu có) dùng ảnh gốc.
+Lệnh bỏ qua ảnh xuất từ SmartAOI còn chờ duyệt và từ chối lượt nhập nếu một nhãn đã duyệt có lớp lạ hoặc hộp
+nằm ngoài ảnh. Ảnh trùng SHA-256 với ảnh trong các tập hiện có hoặc trong cùng lượt nhập được bỏ qua.
+Phiên bản mới ở `datasets/processed/deeppcb_yolo_official_al_<n>/` có `data.yaml` và `merge_summary.json`.
+Ảnh mới chỉ vào train. Ảnh và nhãn của val và test được sao chép nguyên nội dung. Dùng `data.yaml` của
+phiên bản mới làm `--base-data` cho lượt nhập tiếp theo, hoặc làm `--data` khi chạy lệnh huấn luyện YOLO.
+So khớp SHA-256 phát hiện ảnh trùng byte. Các góc chụp khác của cùng một bo hoặc ảnh đã mã hóa lại cần được
+kiểm tra riêng trước khi đưa vào tập huấn luyện.
+
+Vòng xử lý đã được triển khai và kiểm thử trên dữ liệu tổng hợp. Chưa có dữ liệu từ dây chuyền thật đi qua
+quy trình này, và chưa có kết quả huấn luyện lại được báo cáo.

@@ -192,6 +192,59 @@ Lượt trước dùng phép chuẩn hóa theo tỷ lệ `clip(0.5 * score / T, 
 
 Ở lượt trước, ngưỡng REVIEW cấp ảnh chuyển toàn bộ bo chuẩn trên test vào REVIEW hoặc FAIL. [Số liệu các ngưỡng trước Phase 7](../../evaluation/reports/anomaly_visa.json)
 
+## Nghiên cứu giảm tỷ lệ lọt lỗi trên PCB1–PCB3
+
+```bash
+.venv/bin/python -m evaluation.anomaly_escape_study --device cpu
+```
+
+Nghiên cứu dùng split một lớp chính thức của VisA. Với mỗi loại bo, script giữ lại 30% ảnh chuẩn từ train để hiệu chuẩn. Tập hiệu chuẩn nhỏ là 10% train theo seed cũ và nằm trong tập lớn. Phần train còn lại dùng để fit cùng một ngân hàng PatchCore cho các biến thể và dựng mẫu golden. Tập test chính thức được chia có phân tầng theo nhãn thành 40% validation có nhãn và 60% test giữ riêng. Script dùng AUROC cấp ảnh trên validation có nhãn để chọn backbone, rồi chốt phương án ứng viên trước khi chấm test giữ riêng của từng loại bo. Các ngưỡng REVIEW và FAIL chỉ lấy từ tập hiệu chuẩn chuẩn. Báo cáo trước đây đã dùng toàn bộ test chính thức nên tập test giữ riêng ở đây chỉ độc lập với khâu chọn cấu hình của nghiên cứu này. [Cấu hình, dấu băm split và kết quả](../../evaluation/reports/anomaly_escape_study.json)
+
+Các quy tắc đánh giá ngoại tuyến dùng điểm cấp ảnh. Ngưỡng REVIEW là p90 của điểm chuẩn, ngưỡng FAIL là p99 cộng nửa độ phân tán robust. Bo có điểm dưới ngưỡng REVIEW được PASS. Tỷ lệ giữ bo chuẩn tính cả REVIEW và FAIL để kiểm tra tác động lên khối lượng kiểm tra lại.
+
+- **Đối chứng** dùng cực đại PatchCore toàn ảnh và tập hiệu chuẩn nhỏ.
+- **Hiệu chuẩn lớn** giữ cùng điểm PatchCore và dùng toàn bộ tập hiệu chuẩn lớn.
+- **ROI** chia bản đồ điểm đã làm mượt thành lưới cửa sổ chồng lấn trên tọa độ ảnh. Từng ROI lấy điểm cực đại chia p90 chuẩn của vùng đó. Điểm cấp bo là cực đại của các tỷ số.
+- **Fusion** lấy trung bình đều giữa điểm PatchCore và điểm golden đã chuẩn hóa sigmoid riêng. Phép đo golden dùng mẫu trung vị đã căn từ train và chọn đại lượng theo độ ổn định trên các bo chuẩn hiệu chuẩn. Ngưỡng fusion lấy từ ảnh chuẩn căn được. Bo gặp lỗi căn chỉnh đi thẳng tới REVIEW và các ca này vẫn có mặt trong mẫu số của các tỷ lệ.
+
+Một ứng viên cần giảm ít nhất 5 điểm phần trăm tỷ lệ lọt lỗi trên validation, với mức tăng loại nhầm tối đa 2 điểm và mức tăng giữ bo chuẩn tối đa 5 điểm. Ứng viên được chọn theo tỷ lệ lọt lỗi thấp nhất trong nhóm đạt điều kiện, sau đó ưu tiên ít giữ bo chuẩn và ít loại nhầm hơn nếu bằng nhau. Để xác nhận trên test giữ riêng, ứng viên phải đạt cùng mức đánh đổi và vượt qua kiểm định nhị thức ghép cặp một phía trên các bo lỗi đổi trạng thái PASS, hiệu chỉnh Bonferroni theo số loại bo. [Ngưỡng, ma trận quyết định và số bo lỗi đổi trạng thái](../../evaluation/reports/anomaly_escape_study.json)
+
+### Kết quả trên test giữ riêng
+
+Các hàng đối chứng dùng PatchCore được fit lại và chấm trên cùng tập con với các biến thể. Mỗi tập test giữ riêng gồm 60 bo chuẩn và 60 bo lỗi. Validation chọn Wide ResNet-50-2 cho PCB1 và ResNet-18 cho PCB2 và PCB3. Hai lượt đo CPU và CUDA cho điểm khác nhau và chọn backbone khác nhau trên PCB2. Đối chứng PCB2 lọt 33.33% trên lượt CUDA và 23.33% trên lượt CPU. Bảng dưới đây và artifact fusion dùng lượt CPU. SHA-256 của mã căn chỉnh trong lượt CPU nằm ở `golden_source_sha256`. [Backbone, kích thước mẫu và ma trận theo phân vùng](../../evaluation/reports/anomaly_escape_study.json) · [Lượt CUDA sơ bộ, không dùng để kết luận](../../evaluation/reports/anomaly_escape_study_cuda_preliminary.json)
+
+| Lớp | Quy tắc | Lọt lỗi | Loại nhầm | Giữ bo chuẩn |
+|---|---|---:|---:|---:|
+| PCB1 | Đối chứng | 23.33% | 5.00% | 11.67% |
+| PCB1 | Hiệu chuẩn lớn | 21.67% | 1.67% | 13.33% |
+| PCB1 | ROI | 20.00% | 1.67% | 16.67% |
+| PCB1 | Fusion | 11.67% | 1.67% | 15.00% |
+| PCB2 | Đối chứng | 23.33% | 0.00% | 8.33% |
+| PCB2 | Hiệu chuẩn lớn | 25.00% | 0.00% | 8.33% |
+| PCB2 | ROI | 23.33% | 0.00% | 10.00% |
+| PCB2 | Fusion | 15.00% | 0.00% | 10.00% |
+| PCB3 | Đối chứng | 18.33% | 1.67% | 18.33% |
+| PCB3 | Hiệu chuẩn lớn | 23.33% | 1.67% | 11.67% |
+| PCB3 | ROI | 15.00% | 1.67% | 10.00% |
+| PCB3 | Fusion | 31.67% | 0.00% | 11.67% |
+
+Fusion trên PCB2 là ứng viên duy nhất được chọn trên validation. Trên test, fusion chặn thêm 5 bo lỗi từng PASS ở đối chứng và tạo 0 ca lọt lỗi mới. Số bo chuẩn bị giữ tăng từ 5 lên 6 và không có lỗi căn chỉnh trên PCB2. Kiểm định ghép cặp một phía cho \(p=0.03125\), cao hơn ngưỡng Bonferroni \(0.01667\) định trước. Mức giảm lọt lỗi quan sát được là cơ sở cho recipe demo PCB2 riêng và cần thêm dữ liệu để kết luận theo tiêu chí thống kê của nghiên cứu. [Kết quả ghép cặp theo lớp](../../evaluation/reports/anomaly_escape_study.json)
+
+### Tích hợp demo fusion PCB2
+
+```bash
+CUDA_VISIBLE_DEVICES="" .venv/bin/python -u -m evaluation.anomaly_fusion_pcb2 --device cpu --build
+```
+
+Lệnh dựng lại PatchCore và mẫu golden từ tập fit của lượt CPU, rồi lưu các ngưỡng đã khóa vào `models/patchcore_visa_pcb2_fusion.pt`. Recipe `visa_pcb2_fusion_demo` nạp artifact này qua factory hiện hành. Khối cấu hình `golden_fusion_v1` trong artifact bật fusion và cố định suy luận trên CPU. Adapter trả một điểm cấp ảnh đã hiệu chuẩn cho `DecisionEngine`, còn bản đồ PatchCore dùng để hiển thị. Lỗi ở một trong hai nhánh trả `ok=False` để recipe chuyển bo sang REVIEW. Recipe `visa_pcb2_demo` tiếp tục dùng artifact đối chứng của phép đo dây chuyền.
+
+Kiểm tra qua factory và `DecisionEngine` tái hiện đúng ma trận của nghiên cứu trên 120 ảnh test PCB2 giữ riêng. Ngưỡng chuẩn hóa REVIEW là 0.5 và ngưỡng FAIL là 0.9576492264834789. Lượt chạy này ghi nhận 0 lỗi hệ thống. [Kết quả kiểm tra tích hợp](../../evaluation/reports/anomaly_fusion_pcb2.json)
+
+| Nhãn thật | PASS | REVIEW | FAIL |
+|---|---:|---:|---:|
+| Bo chuẩn | 54 | 6 | 0 |
+| Bo lỗi | 9 | 19 | 32 |
+
 ## Phân tích lỗi
 
 ### Artifact theo mặc định mới

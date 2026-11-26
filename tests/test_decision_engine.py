@@ -1,13 +1,15 @@
 """Exercise each rule and fail-safe precedence."""
 
 import random
+from pathlib import Path
 
 import pytest
 
 from core.decision_engine import DecisionEngine
 from core.errors import ErrorCode
 from core.models import BBox, Defect, DefectSource, InspectorOutput, Verdict
-from core.recipe import DecisionRules, TypeRule
+from core.recipe import DecisionRules, Recipe, TypeRule
+from core.recipe_manager import RecipeManager
 
 
 def _defect(kind: str = "mark", confidence: float = 0.60, *, roi: str | None = None) -> Defect:
@@ -202,6 +204,49 @@ def test_global_count_includes_types_with_their_own_limit() -> None:
     output.defects.append(_defect("dust"))
     assert DecisionEngine().decide([output], rules).reasons == [
         "DEFECT_COUNT: 2 confirmed defects exceed 1",
+    ]
+
+
+@pytest.mark.parametrize("source", [DefectSource.DETECTOR, DefectSource.GOLDEN])
+@pytest.mark.parametrize(
+    ("confidence", "verdict"),
+    [(0.24, Verdict.PASS), (0.25, Verdict.REVIEW), (0.59, Verdict.REVIEW), (0.60, Verdict.FAIL)],
+)
+def test_legacy_recipe_keeps_global_thresholds(
+    source: DefectSource, confidence: float, verdict: Verdict
+) -> None:
+    recipe = Recipe.model_validate({"name": "legacy", "inspectors": {"detector": True}})
+    assert recipe.rules.per_source_fail_confidence == {}
+    defect = Defect("open", confidence, BBox(0, 0, 2, 3), source)
+    assert (
+        DecisionEngine().decide([InspectorOutput(source.value, True, [defect])], recipe.rules).verdict
+        == verdict
+    )
+
+
+@pytest.mark.parametrize("kind", ["open", "short", "mousebite", "spur", "spurious_copper", "pin_hole"])
+@pytest.mark.parametrize(
+    ("confidence", "verdict"), [(0.60, Verdict.REVIEW), (0.7999, Verdict.REVIEW), (0.80, Verdict.FAIL)]
+)
+def test_deeppcb_detector_threshold(kind: str, confidence: float, verdict: Verdict) -> None:
+    recipe = RecipeManager(Path("configs/recipes")).load("deeppcb_golden_yolo")
+    defect = Defect(kind, confidence, BBox(0, 0, 2, 3), DefectSource.DETECTOR)
+    outputs = [InspectorOutput("golden", True), InspectorOutput("detector", True, [defect])]
+    assert DecisionEngine().decide(outputs, recipe.rules, required={"golden", "detector"}).verdict == verdict
+
+
+def test_detector_review_cannot_override_a_golden_fail() -> None:
+    recipe = RecipeManager(Path("configs/recipes")).load("deeppcb_golden_yolo")
+    # Use the same class and confidence to isolate the source override.
+    golden = _defect("short", 0.60)
+    detected = Defect("short", 0.60, golden.bbox, DefectSource.DETECTOR)
+    outputs = [InspectorOutput("golden", True, [golden]), InspectorOutput("detector", True, [detected])]
+    decision = DecisionEngine().decide(outputs, recipe.rules, required={"golden", "detector"})
+    assert decision.verdict == Verdict.FAIL
+    assert decision.reasons == [
+        "CRITICAL_DEFECT: short conf=0.60",
+        "DEFECT_COUNT: 1 confirmed defects exceed 0",
+        "LOW_CONFIDENCE: short conf=0.60",
     ]
 
 

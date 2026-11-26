@@ -48,6 +48,22 @@ class Detector(Protocol):
     def predict(self, image: np.ndarray) -> list[Detection]: ...
 
 
+class RawYoloDetector(Detector, Protocol):
+    model_path: Path
+    imgsz: int
+    names: tuple[str, ...]
+    conf: float
+    input_mode: str
+    backend: str
+    device: str
+
+    def infer(self, tensor: np.ndarray) -> np.ndarray: ...
+
+    def predict(self, image: np.ndarray) -> list[Detection]:
+        tensor, transform = letterbox(image, self.imgsz)
+        return decode_yolo(self.infer(tensor), transform, self.names, self.conf, self.iou)
+
+
 def letterbox(image: np.ndarray, imgsz: int) -> tuple[np.ndarray, Letterbox]:
     """Return a static RGB NCHW FP32 tensor and the inverse coordinate transform."""
     validate_image(image)
@@ -134,7 +150,9 @@ def parse_names(value: str | None) -> tuple[str, ...]:
     return tuple(names)
 
 
-class YoloOnnxDetector:
+class YoloOnnxDetector(RawYoloDetector):
+    backend = "onnxruntime"
+
     def __init__(
         self,
         model_path: str | Path,
@@ -152,14 +170,20 @@ class YoloOnnxDetector:
             raise ModelNotFoundError(f"Missing ONNX model: {self.model_path}")
         if not (0 <= conf <= 1 and 0 <= iou <= 1):
             raise ValueError("Confidence and NMS IoU must be in [0, 1]")
-        available = ort.get_available_providers()
         if providers is None:
-            providers = [p for p in ("CUDAExecutionProvider", "CPUExecutionProvider") if p in available]
+            providers = ["CPUExecutionProvider"]
+        available = ort.get_available_providers()
         if not providers or any(provider not in available for provider in providers):
             raise ValueError(f"Unsupported ONNX Runtime providers: {providers}")
         options = ort.SessionOptions()
         options.intra_op_num_threads = threads
         self.session = ort.InferenceSession(str(self.model_path), sess_options=options, providers=providers)
+        provider = self.session.get_providers()[0]
+        if provider == "CUDAExecutionProvider":
+            device_id = self.session.get_provider_options()[provider].get("device_id", "0")
+            self.device = f"cuda:{device_id}"
+        else:
+            self.device = "cpu" if provider == "CPUExecutionProvider" else provider
         inputs, outputs = self.session.get_inputs(), self.session.get_outputs()
         if len(inputs) != 1 or len(outputs) != 1:
             raise InferenceError("Expected one ONNX input and one raw detection output")
@@ -178,7 +202,3 @@ class YoloOnnxDetector:
 
     def infer(self, tensor: np.ndarray) -> np.ndarray:
         return self.session.run([self.output_name], {self.input_name: tensor})[0]
-
-    def predict(self, image: np.ndarray) -> list[Detection]:
-        tensor, transform = letterbox(image, self.imgsz)
-        return decode_yolo(self.infer(tensor), transform, self.names, self.conf, self.iou)

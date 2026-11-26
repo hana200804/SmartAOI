@@ -244,7 +244,7 @@ def test_saved_artifact_on_two_visa_images() -> None:
     root = Path(__file__).resolve().parents[1]
     visa = root / "datasets/raw/visa"
     csv_path = visa / "split_csv/1cls.csv"
-    artifacts = sorted((root / "models").glob("*_visa_pcb*.pt"))
+    artifacts = sorted((root / "models").glob("*_visa_pcb[1-4].pt"))
     if not csv_path.is_file() or not artifacts:
         pytest.skip("VisA and a saved anomaly artifact are required")
     artifact = artifacts[0]

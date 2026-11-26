@@ -1,0 +1,1221 @@
+{
+  "simulated": true,
+  "command": [
+    "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/.venv/bin/python",
+    "-m",
+    "benchmarks.e2e_latency",
+    "--case",
+    "deeppcb",
+    "--samples",
+    "30",
+    "--warmup-units",
+    "5",
+    "--output",
+    "benchmarks/reports/e2e_latency_golden_after.json"
+  ],
+  "batch": 1,
+  "target_ms_strict": 100.0,
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logical_cpus": 12,
+    "python": "3.12.15",
+    "opencv": "4.14.0",
+    "numpy": "2.2.6",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.218",
+    "onnxruntime": "1.32.0",
+    "physical_ram_bytes": 16535552000,
+    "opencv_threads": 12
+  },
+  "cases": {
+    "deeppcb": {
+      "case": "deeppcb",
+      "line": "deeppcb",
+      "recipe": "deeppcb_demo",
+      "recipe_extended_in_memory": false,
+      "simulated": true,
+      "inspectors": [
+        {
+          "name": "golden",
+          "version": "golden-cv-1.2+9601c63d9505",
+          "providers": null
+        },
+        {
+          "name": "detector",
+          "version": "deeppcb_yolo11n_official.onnx+029de0c0e675 (onnxruntime/cpu)",
+          "providers": [
+            "CPUExecutionProvider"
+          ]
+        }
+      ],
+      "cuda": null,
+      "settings": {
+        "warmup_units": 5,
+        "samples": 30,
+        "seed": 0,
+        "cycle_s": 0.8,
+        "plc_poll_ms": 50,
+        "images": {
+          "save_raw": "fail_review",
+          "save_result": true,
+          "retention_days": 30
+        }
+      },
+      "startup_ms": {
+        "cold": {
+          "app_context": 31.076539002242498,
+          "recipe_load": 1.4609270001528785,
+          "warmup": 50.62885499864933,
+          "load_recipe_with_build_and_warmup": 131.47964800009504,
+          "total": 162.56052199969417
+        },
+        "warm": {
+          "app_context": 1.886206999188289,
+          "recipe_load": 1.4243220030039083,
+          "warmup": 53.86905900013517,
+          "load_recipe_with_build_and_warmup": 90.11183199982042,
+          "total": 92.00196199890343
+        }
+      },
+      "counters": {
+        "db_rows": 35,
+        "plc_timings_observed": 35,
+        "plc_timing_missing_part_ids": [],
+        "units": 35,
+        "simulated": true,
+        "station_state": "READY",
+        "station": {
+          "handled": 35,
+          "duplicates": 0,
+          "errors": 0,
+          "last_part_id": 35,
+          "last_cycle_ms": 213.5216569986369
+        },
+        "plc": {
+          "parts_sent": 35,
+          "pass": 18,
+          "fail": 15,
+          "review": 2,
+          "timeouts": 0,
+          "alarms": 0,
+          "last_part_id": 35,
+          "cycle_ms": 227.7776119990449
+        },
+        "camera_state": "OPEN",
+        "service": {
+          "queue_size": 0,
+          "rejected": 0,
+          "processed": 35,
+          "by_verdict": {
+            "PASS": 18,
+            "FAIL": 15,
+            "REVIEW": 2
+          },
+          "system_errors": 0,
+          "persist_errors": 0,
+          "latency_ms_p50": 172.6102369975706,
+          "latency_ms_p95": 200.21391130103436,
+          "latency_ms_p99": 208.60353137948547,
+          "inspect_ms_mean": 147.14040205737027
+        }
+      },
+      "warmup_rows": [
+        {
+          "part_id": 1,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 2.188881997426506,
+            "acquisition_handoff": 0.21271200239425525,
+            "submit_to_pipeline": 0.12341999899945222,
+            "inspect_and_decide": 167.65857199789025,
+            "pipeline_including_persistence": 189.07082399891806,
+            "image_store": 7.762711997202132,
+            "db_write": 12.972577998880297,
+            "submit_to_result": 189.29932799801463,
+            "acquisition_to_result": 191.7009219978354,
+            "plc_trigger_to_accept": 216.95786300188047
+          },
+          "inspector_ms": {
+            "golden": 117.11816100068972,
+            "detector": 50.423666998540284
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 2,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 6.732786998327356,
+            "acquisition_handoff": 0.03859999924316071,
+            "submit_to_pipeline": 0.12955200145370327,
+            "inspect_and_decide": 139.27931600119337,
+            "pipeline_including_persistence": 161.1107249991619,
+            "image_store": 11.603357997955754,
+            "db_write": 9.980935999919893,
+            "submit_to_result": 161.32995800217032,
+            "acquisition_to_result": 168.10134499974083,
+            "plc_trigger_to_accept": 240.01298699658946
+          },
+          "inspector_ms": {
+            "golden": 94.95261499978369,
+            "detector": 44.25231799905305
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 3,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 1.4090829972701613,
+            "acquisition_handoff": 0.03561800258466974,
+            "submit_to_pipeline": 0.06196699905558489,
+            "inspect_and_decide": 163.81578900109162,
+            "pipeline_including_persistence": 183.44855599934817,
+            "image_store": 7.443589001923101,
+            "db_write": 11.460854999313597,
+            "submit_to_result": 183.60936699900776,
+            "acquisition_to_result": 185.0540679988626,
+            "plc_trigger_to_accept": 257.60775200251373
+          },
+          "inspector_ms": {
+            "golden": 119.17963100131601,
+            "detector": 44.55030099779833
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 4,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 1.329471000644844,
+            "acquisition_handoff": 0.035018001653952524,
+            "submit_to_pipeline": 0.10800000018207356,
+            "inspect_and_decide": 174.69793000054779,
+            "pipeline_including_persistence": 205.33784899816965,
+            "image_store": 6.07633999970858,
+            "db_write": 23.967721001099562,
+            "submit_to_result": 205.5430639993574,
+            "acquisition_to_result": 206.9075530016562,
+            "plc_trigger_to_accept": 227.34231100184843
+          },
+          "inspector_ms": {
+            "golden": 131.33523399665137,
+            "detector": 43.27951999948709
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 5,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 6.186290000187,
+            "acquisition_handoff": 0.0384660015697591,
+            "submit_to_pipeline": 0.04520199945545755,
+            "inspect_and_decide": 135.12544100012747,
+            "pipeline_including_persistence": 156.62441200038302,
+            "image_store": 10.733491002611117,
+            "db_write": 10.531384999922011,
+            "submit_to_result": 156.7054469996947,
+            "acquisition_to_result": 162.93020300145145,
+            "plc_trigger_to_accept": 236.54085800080793
+          },
+          "inspector_ms": {
+            "golden": 91.11052700245637,
+            "detector": 43.951896997896256
+          },
+          "inspector_errors": {}
+        }
+      ],
+      "summary": {
+        "ms": {
+          "acquisition": {
+            "samples": 30,
+            "mean": 3.818972032968304,
+            "p50": 3.747388998817769,
+            "p95": 6.614707599146641,
+            "p99": 6.978158210222318,
+            "max": 7.113690000551287
+          },
+          "acquisition_handoff": {
+            "samples": 30,
+            "mean": 0.035584466968430206,
+            "p50": 0.03478000144241378,
+            "p95": 0.03991575031250249,
+            "p99": 0.0427208482142305,
+            "max": 0.04360099774203263
+          },
+          "submit_to_pipeline": {
+            "samples": 30,
+            "mean": 0.09358689979611275,
+            "p50": 0.10752299931482412,
+            "p95": 0.12035080144414678,
+            "p99": 0.12168428886070615,
+            "max": 0.12208999760332517
+          },
+          "inspect_and_decide": {
+            "samples": 30,
+            "mean": 145.64456746690362,
+            "p50": 151.80424800200853,
+            "p95": 179.211047100398,
+            "p99": 183.0740592719303,
+            "max": 184.55431700203917
+          },
+          "pipeline_including_persistence": {
+            "samples": 30,
+            "mean": 164.55777533362075,
+            "p50": 171.8543020015204,
+            "p95": 195.08139520112306,
+            "p99": 206.56724790038425,
+            "max": 210.1235150003049
+          },
+          "image_store": {
+            "samples": 30,
+            "mean": 9.212644199942588,
+            "p50": 8.952005500759697,
+            "p95": 13.24740109994309,
+            "p99": 13.318893498762918,
+            "max": 13.34199199845898
+          },
+          "db_write": {
+            "samples": 30,
+            "mean": 9.28332256686796,
+            "p50": 10.347896000894252,
+            "p95": 14.772088200697908,
+            "p99": 18.10556616976101,
+            "max": 19.463266999082407
+          },
+          "submit_to_result": {
+            "samples": 30,
+            "mean": 164.71669296673403,
+            "p50": 172.0101210012217,
+            "p95": 195.26285265055773,
+            "p99": 206.76342568858672,
+            "max": 210.31271799802198
+          },
+          "acquisition_to_result": {
+            "samples": 30,
+            "mean": 168.57124946667076,
+            "p50": 178.41025599955174,
+            "p95": 199.73857765144203,
+            "p99": 208.8355982300709,
+            "max": 212.01852599915583
+          },
+          "plc_trigger_to_accept": {
+            "samples": 30,
+            "mean": 224.33019733265004,
+            "p50": 227.73458249866962,
+            "p95": 264.07337579985324,
+            "p99": 268.5722610693847,
+            "max": 268.71659899916267
+          }
+        },
+        "inspector_ms": {
+          "detector": {
+            "samples": 30,
+            "mean": 46.72077269994285,
+            "p50": 46.2770170015574,
+            "p95": 48.4512064997034,
+            "p99": 58.91214782936005,
+            "max": 63.13996300013969
+          },
+          "golden": {
+            "samples": 30,
+            "mean": 98.85258916632058,
+            "p50": 105.22476699952676,
+            "p95": 126.79049744911023,
+            "p99": 135.55170309999085,
+            "max": 137.59988899983
+          }
+        },
+        "strictly_under_target": {
+          "acquisition_to_result": 2,
+          "plc_trigger_to_accept": 0
+        },
+        "verdicts": {
+          "PASS": 16,
+          "FAIL": 12,
+          "REVIEW": 2
+        },
+        "inspector_errors": {}
+      },
+      "rows": [
+        {
+          "part_id": 6,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 5.529592999664601,
+            "acquisition_handoff": 0.033113003155449405,
+            "submit_to_pipeline": 0.11175399777130224,
+            "inspect_and_decide": 155.28329600056168,
+            "pipeline_including_persistence": 180.44419000216294,
+            "image_store": 10.153581999475136,
+            "db_write": 14.7815400014224,
+            "submit_to_result": 180.65868799749296,
+            "acquisition_to_result": 186.221394000313,
+            "plc_trigger_to_accept": 257.54719599717646
+          },
+          "inspector_ms": {
+            "golden": 111.16213599962066,
+            "detector": 44.06187299900921
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 7,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 3.4528619980846997,
+            "acquisition_handoff": 0.03454600300756283,
+            "submit_to_pipeline": 0.07058999835862778,
+            "inspect_and_decide": 162.73483300028602,
+            "pipeline_including_persistence": 178.73105299804593,
+            "image_store": 5.490076000569388,
+            "db_write": 10.226738999335794,
+            "submit_to_result": 178.8951939997787,
+            "acquisition_to_result": 182.38260200087097,
+            "plc_trigger_to_accept": 227.69155299829436
+          },
+          "inspector_ms": {
+            "golden": 115.8597940011532,
+            "detector": 46.81505400003516
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 8,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 6.283652001002338,
+            "acquisition_handoff": 0.03346199810039252,
+            "submit_to_pipeline": 0.11131599967484362,
+            "inspect_and_decide": 167.6823579982738,
+            "pipeline_including_persistence": 191.6846810017887,
+            "image_store": 12.64657600040664,
+            "db_write": 11.089566000009654,
+            "submit_to_result": 191.8272760012769,
+            "acquisition_to_result": 198.14439000037964,
+            "plc_trigger_to_accept": 248.36169599802815
+          },
+          "inspector_ms": {
+            "golden": 120.10960099723889,
+            "detector": 47.50823499853141
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 9,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 4.041915999550838,
+            "acquisition_handoff": 0.0364480001735501,
+            "submit_to_pipeline": 0.11740899935830384,
+            "inspect_and_decide": 137.09539099727408,
+            "pipeline_including_persistence": 154.31297800023458,
+            "image_store": 6.6175329993711784,
+            "db_write": 10.36123100129771,
+            "submit_to_result": 154.52349000042886,
+            "acquisition_to_result": 158.60185400015325,
+            "plc_trigger_to_accept": 166.25765899880207
+          },
+          "inspector_ms": {
+            "golden": 88.47208499719272,
+            "detector": 48.56128999745124
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 10,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 1.207912999234395,
+            "acquisition_handoff": 0.03544599894667044,
+            "submit_to_pipeline": 0.03852599911624566,
+            "inspect_and_decide": 78.74871300009545,
+            "pipeline_including_persistence": 88.96046500012744,
+            "image_store": 6.275555002503097,
+            "db_write": 3.2282800020766445,
+            "submit_to_result": 89.02875400235644,
+            "acquisition_to_result": 90.2721130005375,
+            "plc_trigger_to_accept": 135.21562199821346
+          },
+          "inspector_ms": {
+            "golden": 32.887214998481795,
+            "detector": 45.77957699802937
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 11,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 1.985494000109611,
+            "acquisition_handoff": 0.034665998100535944,
+            "submit_to_pipeline": 0.11767199976020493,
+            "inspect_and_decide": 158.96989799875882,
+            "pipeline_including_persistence": 177.62167199907708,
+            "image_store": 6.933119999303017,
+            "db_write": 11.102185999334324,
+            "submit_to_result": 177.8328260006674,
+            "acquisition_to_result": 179.85298599887756,
+            "plc_trigger_to_accept": 259.00664599976153
+          },
+          "inspector_ms": {
+            "golden": 111.26098900058423,
+            "detector": 47.62760999801685
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 12,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 2.4525580010958947,
+            "acquisition_handoff": 0.03666500197141431,
+            "submit_to_pipeline": 0.048609999794280156,
+            "inspect_and_decide": 170.1770360014052,
+            "pipeline_including_persistence": 187.55204699846217,
+            "image_store": 12.584914999024477,
+            "db_write": 4.0286289986397605,
+            "submit_to_result": 187.6731269985612,
+            "acquisition_to_result": 190.1623500016285,
+            "plc_trigger_to_accept": 218.0671740024991
+          },
+          "inspector_ms": {
+            "golden": 122.21121999755269,
+            "detector": 47.873047999019036
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 13,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 4.407537999213673,
+            "acquisition_handoff": 0.03713000114657916,
+            "submit_to_pipeline": 0.11807400005636737,
+            "inspect_and_decide": 144.19702300074277,
+            "pipeline_including_persistence": 153.64107200002763,
+            "image_store": 6.441105000703828,
+            "db_write": 2.7738829994632397,
+            "submit_to_result": 153.8445749974926,
+            "acquisition_to_result": 158.28924299785285,
+            "plc_trigger_to_accept": 246.79438099701656
+          },
+          "inspector_ms": {
+            "golden": 96.53865899963421,
+            "detector": 47.59229699993739
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 14,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 6.516891997307539,
+            "acquisition_handoff": 0.03473100150586106,
+            "submit_to_pipeline": 0.04060300125274807,
+            "inspect_and_decide": 153.80639099748805,
+            "pipeline_including_persistence": 175.98223499953747,
+            "image_store": 11.60826600244036,
+            "db_write": 10.334561000490794,
+            "submit_to_result": 176.05444400032866,
+            "acquisition_to_result": 182.60606699914206,
+            "plc_trigger_to_accept": 268.21888199992827
+          },
+          "inspector_ms": {
+            "golden": 105.95358700084034,
+            "detector": 47.78915100177983
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 15,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 4.913815999316284,
+            "acquisition_handoff": 0.034829001378966495,
+            "submit_to_pipeline": 0.04478100163396448,
+            "inspect_and_decide": 178.9190179988509,
+            "pipeline_including_persistence": 190.6421159983438,
+            "image_store": 8.831838000332937,
+            "db_write": 2.639622998685809,
+            "submit_to_result": 190.72087200038368,
+            "acquisition_to_result": 195.66951700107893,
+            "plc_trigger_to_accept": 238.03796900028829
+          },
+          "inspector_ms": {
+            "golden": 130.53717900038464,
+            "detector": 48.31666000245605
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 16,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 7.113690000551287,
+            "acquisition_handoff": 0.04360099774203263,
+            "submit_to_pipeline": 0.07867699969210662,
+            "inspect_and_decide": 139.77386799888336,
+            "pipeline_including_persistence": 163.65314400172792,
+            "image_store": 13.34199199845898,
+            "db_write": 10.26363400160335,
+            "submit_to_result": 163.7584380005137,
+            "acquisition_to_result": 170.91572899880703,
+            "plc_trigger_to_accept": 257.90577299994766
+          },
+          "inspector_ms": {
+            "golden": 92.95717399800196,
+            "detector": 46.74853200049256
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 17,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "REVIEW",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 2.9365820009843446,
+            "acquisition_handoff": 0.032552001357544214,
+            "submit_to_pipeline": 0.11219199950573966,
+            "inspect_and_decide": 179.4499800016638,
+            "pipeline_including_persistence": 197.8605250005785,
+            "image_store": 7.140197001717752,
+            "db_write": 11.011743001290597,
+            "submit_to_result": 198.07377899996936,
+            "acquisition_to_result": 201.04291300231125,
+            "plc_trigger_to_accept": 226.50378099933732
+          },
+          "inspector_ms": {
+            "golden": 116.24496799777262,
+            "detector": 63.13996300013969
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 18,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 6.027781000739196,
+            "acquisition_handoff": 0.036538996937451884,
+            "submit_to_pipeline": 0.12069100193912163,
+            "inspect_and_decide": 132.80816100086668,
+            "pipeline_including_persistence": 159.19536499859532,
+            "image_store": 11.366251001163619,
+            "db_write": 14.760535999812419,
+            "submit_to_result": 159.37708999990718,
+            "acquisition_to_result": 165.44140999758383,
+            "plc_trigger_to_accept": 248.14266999965184
+          },
+          "inspector_ms": {
+            "golden": 87.0774889990571,
+            "detector": 45.67043000133708
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 19,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 5.323887002305128,
+            "acquisition_handoff": 0.035275999834993854,
+            "submit_to_pipeline": 0.08451900066575035,
+            "inspect_and_decide": 121.77673599944683,
+            "pipeline_including_persistence": 142.47838799929013,
+            "image_store": 10.156062002351973,
+            "db_write": 10.319127999537159,
+            "submit_to_result": 142.65724899814813,
+            "acquisition_to_result": 148.01641200028826,
+            "plc_trigger_to_accept": 216.70451799946022
+          },
+          "inspector_ms": {
+            "golden": 75.91509199846769,
+            "detector": 45.805502002622234
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 20,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 0.9489539988862816,
+            "acquisition_handoff": 0.03312499757157639,
+            "submit_to_pipeline": 0.08727900058147497,
+            "inspect_and_decide": 104.82968900032574,
+            "pipeline_including_persistence": 132.3572500004957,
+            "image_store": 7.4579889987944625,
+            "db_write": 19.463266999082407,
+            "submit_to_result": 132.51133300218498,
+            "acquisition_to_result": 133.49341199864284,
+            "plc_trigger_to_accept": 185.86928299919236
+          },
+          "inspector_ms": {
+            "golden": 60.54514400238986,
+            "detector": 44.20408200167003
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 21,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 1.564967999001965,
+            "acquisition_handoff": 0.038819001929368824,
+            "submit_to_pipeline": 0.062180999520933256,
+            "inspect_and_decide": 156.99759299968719,
+            "pipeline_including_persistence": 178.55495899857488,
+            "image_store": 9.154996998404386,
+            "db_write": 11.589312001888175,
+            "submit_to_result": 178.64970099981292,
+            "acquisition_to_result": 180.25348800074426,
+            "plc_trigger_to_accept": 257.7818829995522
+          },
+          "inspector_ms": {
+            "golden": 111.14320800334099,
+            "detector": 45.76813100356958
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 22,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 1.2866509969171602,
+            "acquisition_handoff": 0.032533000194234774,
+            "submit_to_pipeline": 0.10670900155673735,
+            "inspect_and_decide": 78.98003900118056,
+            "pipeline_including_persistence": 89.47074100069585,
+            "image_store": 6.085479999455856,
+            "db_write": 3.5627569995995145,
+            "submit_to_result": 89.67582900004345,
+            "acquisition_to_result": 90.99501299715484,
+            "plc_trigger_to_accept": 123.50699399758014
+          },
+          "inspector_ms": {
+            "golden": 35.64057900075568,
+            "detector": 43.252586998278275
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 23,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 6.137623000540771,
+            "acquisition_handoff": 0.03826000101980753,
+            "submit_to_pipeline": 0.10990499868057668,
+            "inspect_and_decide": 149.99558600175078,
+            "pipeline_including_persistence": 172.49217100106762,
+            "image_store": 11.9038279990491,
+            "db_write": 10.37625600292813,
+            "submit_to_result": 172.65461100032553,
+            "acquisition_to_result": 178.8304940018861,
+            "plc_trigger_to_accept": 237.93651599771692
+          },
+          "inspector_ms": {
+            "golden": 104.49594699821318,
+            "detector": 45.4440980029176
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 24,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 1.2668479976127855,
+            "acquisition_handoff": 0.03368900070199743,
+            "submit_to_pipeline": 0.10873900100705214,
+            "inspect_and_decide": 132.53527900087647,
+            "pipeline_including_persistence": 149.6753669998725,
+            "image_store": 5.488139999215491,
+            "db_write": 11.16049900156213,
+            "submit_to_result": 149.8731060019054,
+            "acquisition_to_result": 151.17364300022018,
+            "plc_trigger_to_accept": 207.1892090025358
+          },
+          "inspector_ms": {
+            "golden": 88.39068399902317,
+            "detector": 44.06504000144196
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 25,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 5.4083530012576375,
+            "acquisition_handoff": 0.03763899803743698,
+            "submit_to_pipeline": 0.04598600207827985,
+            "inspect_and_decide": 143.94817499851342,
+            "pipeline_including_persistence": 164.4613179996668,
+            "image_store": 9.976912999263732,
+            "db_write": 10.318618999008322,
+            "submit_to_result": 164.54153100130497,
+            "acquisition_to_result": 169.98752300060005,
+            "plc_trigger_to_accept": 226.40063599828864
+          },
+          "inspector_ms": {
+            "golden": 98.22253799939062,
+            "detector": 45.665878998988774
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 26,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 1.6731440009607468,
+            "acquisition_handoff": 0.03266400017309934,
+            "submit_to_pipeline": 0.10833699707291089,
+            "inspect_and_decide": 184.55431700203917,
+            "pipeline_including_persistence": 210.1235150003049,
+            "image_store": 13.229140000476036,
+            "db_write": 11.472603000584058,
+            "submit_to_result": 210.31271799802198,
+            "acquisition_to_result": 212.01852599915583,
+            "plc_trigger_to_accept": 248.06990800061612
+          },
+          "inspector_ms": {
+            "golden": 137.59988899983,
+            "detector": 46.862662999046734
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 27,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 4.6331379999173805,
+            "acquisition_handoff": 0.034582000807859004,
+            "submit_to_pipeline": 0.11993500083917752,
+            "inspect_and_decide": 136.28663900090032,
+            "pipeline_including_persistence": 147.19202899868833,
+            "image_store": 8.169128999725217,
+            "db_write": 2.4730469995120075,
+            "submit_to_result": 147.35524199932115,
+            "acquisition_to_result": 152.0229620000464,
+            "plc_trigger_to_accept": 217.31129999898258
+          },
+          "inspector_ms": {
+            "golden": 89.31064799980959,
+            "detector": 46.91021200051182
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 28,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 6.646338999416912,
+            "acquisition_handoff": 0.03622199801611714,
+            "submit_to_pipeline": 0.10256899986416101,
+            "inspect_and_decide": 154.73854199808557,
+            "pipeline_including_persistence": 171.2164330019732,
+            "image_store": 13.262341999507044,
+            "db_write": 2.9207719999249093,
+            "submit_to_result": 171.36563100211788,
+            "acquisition_to_result": 178.0481919995509,
+            "plc_trigger_to_accept": 237.60596799911582
+          },
+          "inspector_ms": {
+            "golden": 108.98603700115927,
+            "detector": 45.69048700068379
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 29,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 6.5760469988163095,
+            "acquisition_handoff": 0.04056599937030114,
+            "submit_to_pipeline": 0.07078999988152646,
+            "inspect_and_decide": 154.6621480010799,
+            "pipeline_including_persistence": 177.4185040012526,
+            "image_store": 12.437056997441687,
+            "db_write": 10.094204000779428,
+            "submit_to_result": 177.5873490005324,
+            "acquisition_to_result": 184.20396199871902,
+            "plc_trigger_to_accept": 258.33219999913126
+          },
+          "inspector_ms": {
+            "golden": 107.56085100001656,
+            "detector": 47.02906099919346
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 30,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "REVIEW",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 3.0097609997028485,
+            "acquisition_handoff": 0.03372300125192851,
+            "submit_to_pipeline": 0.11172399899805896,
+            "inspect_and_decide": 161.26810000059777,
+            "pipeline_including_persistence": 178.55826600134606,
+            "image_store": 6.4676410001993645,
+            "db_write": 10.497502000362147,
+            "submit_to_result": 178.711710999778,
+            "acquisition_to_result": 181.75519500073278,
+            "plc_trigger_to_accept": 226.32687000077567
+          },
+          "inspector_ms": {
+            "golden": 116.54545099736424,
+            "detector": 44.66167599821347
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 31,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "PASS",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 5.55507099852548,
+            "acquisition_handoff": 0.034951000998262316,
+            "submit_to_pipeline": 0.10852000195882283,
+            "inspect_and_decide": 137.043481998262,
+            "pipeline_including_persistence": 156.5108649992908,
+            "image_store": 9.072173001186457,
+            "db_write": 10.172438000154216,
+            "submit_to_result": 156.65056600118987,
+            "acquisition_to_result": 162.24058800071361,
+            "plc_trigger_to_accept": 196.90367099974537
+          },
+          "inspector_ms": {
+            "golden": 91.61448800296057,
+            "detector": 45.367162998445565
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 32,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 3.4282359993085265,
+            "acquisition_handoff": 0.033652002457529306,
+            "submit_to_pipeline": 0.10322899834136479,
+            "inspect_and_decide": 153.6129100022663,
+            "pipeline_including_persistence": 175.17904200212797,
+            "image_store": 10.717928998928983,
+            "db_write": 10.464347997185541,
+            "submit_to_result": 175.3104319977865,
+            "acquisition_to_result": 178.77231999955256,
+            "plc_trigger_to_accept": 268.71659899916267
+          },
+          "inspector_ms": {
+            "golden": 106.73717800091254,
+            "detector": 46.80165099853184
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 33,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 1.3737520021095406,
+            "acquisition_handoff": 0.0345900007232558,
+            "submit_to_pipeline": 0.12208999760332517,
+            "inspect_and_decide": 141.2281270022504,
+            "pipeline_including_persistence": 160.0005450018216,
+            "image_store": 7.208720002381597,
+            "db_write": 11.068381998484256,
+            "submit_to_result": 160.18506399996113,
+            "acquisition_to_result": 161.59340600279393,
+            "plc_trigger_to_accept": 186.20629699944402
+          },
+          "inspector_ms": {
+            "golden": 96.78768899902934,
+            "detector": 44.36141399855842
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 34,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 1.3939249984105118,
+            "acquisition_handoff": 0.03912100146408193,
+            "submit_to_pipeline": 0.1191119990835432,
+            "inspect_and_decide": 139.88294200316886,
+            "pipeline_including_persistence": 151.50269600053434,
+            "image_store": 7.495467998523964,
+            "db_write": 3.4780009991663974,
+            "submit_to_result": 151.71443399958662,
+            "acquisition_to_result": 153.1474799994612,
+            "plc_trigger_to_accept": 209.51545400021132
+          },
+          "inspector_ms": {
+            "golden": 94.74089500145055,
+            "detector": 45.05978399902233
+          },
+          "inspector_errors": {}
+        },
+        {
+          "part_id": 35,
+          "simulated": true,
+          "image_shape": [
+            640,
+            640,
+            3
+          ],
+          "verdict": "FAIL",
+          "error_code": 0,
+          "ms": {
+            "acquisition": 1.4721769985044375,
+            "acquisition_handoff": 0.034394000977044925,
+            "submit_to_pipeline": 0.10508799823583104,
+            "inspect_and_decide": 157.3507540015271,
+            "pipeline_including_persistence": 179.25962800291018,
+            "image_store": 8.665311997901881,
+            "db_write": 12.466391002817545,
+            "submit_to_result": 179.47572900084197,
+            "acquisition_to_result": 180.98230000032345,
+            "plc_trigger_to_accept": 227.7776119990449
+          },
+          "inspector_ms": {
+            "golden": 110.06926099798875,
+            "detector": 47.19003100035479
+          },
+          "inspector_errors": {}
+        }
+      ]
+    }
+  }
+}

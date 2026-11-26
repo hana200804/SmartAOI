@@ -1,0 +1,742 @@
+{
+  "command": [
+    "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/.venv/bin/python",
+    "-m",
+    "evaluation.golden_profile_demo",
+    "--clock",
+    "thread",
+    "--output",
+    "evaluation/reports/golden_profile_demo_optimized.json"
+  ],
+  "simulated": true,
+  "clock": "thread",
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.12.15",
+    "opencv": "4.14.0",
+    "numpy": "2.2.6",
+    "opencv_threads": 1
+  },
+  "recipe": "deeppcb_demo",
+  "inspector_version": "golden-cv-1.3+9601c63d9505",
+  "samples": 30,
+  "warmup_units": 5,
+  "seed": 0,
+  "total_ms": {
+    "mean": 154.68364879999996,
+    "p50": 151.54255450000045,
+    "p95": 225.21318495000006,
+    "p99": 293.26628795000016,
+    "max": 316.5814600000001
+  },
+  "wall_ms": {
+    "mean": 154.77617020029962,
+    "p50": 151.71886350071873,
+    "p95": 225.26380315030104,
+    "p99": 293.364301350448,
+    "max": 316.7186930004391
+  },
+  "stages_ms": {
+    "alignment_other": {
+      "frames_with_stage": 30,
+      "mean": 13.087309466666968,
+      "p50": 11.431749500000038,
+      "p95": 22.642549599999754,
+      "p99": 35.537940050000124,
+      "max": 39.15274800000023
+    },
+    "defect_extraction": {
+      "frames_with_stage": 30,
+      "mean": 1.3708267000000682,
+      "p50": 1.1167730000001264,
+      "p95": 2.5603999499999244,
+      "p99": 2.755171830000136,
+      "max": 2.7911820000001697
+    },
+    "difference_arithmetic": {
+      "frames_with_stage": 30,
+      "mean": 0.4040132666665845,
+      "p50": 0.3157755000000595,
+      "p95": 0.7436731500004565,
+      "p99": 0.8847770400004952,
+      "max": 0.9266310000004552
+    },
+    "ecc_refinement": {
+      "frames_with_stage": 27,
+      "mean": 83.81167066666667,
+      "p50": 80.00197399999954,
+      "p95": 170.76909629999983,
+      "p99": 202.38442552000032,
+      "max": 210.07607000000039
+    },
+    "feature_matching": {
+      "frames_with_stage": 30,
+      "mean": 24.72506143333325,
+      "p50": 25.574173499999908,
+      "p95": 42.35900890000001,
+      "p99": 57.64792348999982,
+      "max": 63.80259899999974
+    },
+    "inspection_other": {
+      "frames_with_stage": 30,
+      "mean": 6.070763333333265,
+      "p50": 5.894309500000389,
+      "p95": 8.077494249999592,
+      "p99": 8.440421699999984,
+      "max": 8.499167000000085
+    },
+    "lk_structure": {
+      "frames_with_stage": 30,
+      "mean": 5.680270366666585,
+      "p50": 2.832539000000023,
+      "p95": 21.444273650000067,
+      "p99": 30.431214789999835,
+      "max": 31.888913999999602
+    },
+    "ssim": {
+      "frames_with_stage": 30,
+      "mean": 8.944165433333406,
+      "p50": 7.4655299999997204,
+      "p95": 16.16044150000011,
+      "p99": 19.487856700000126,
+      "max": 20.76422500000019
+    },
+    "warp_quality": {
+      "frames_with_stage": 30,
+      "mean": 10.589568133333207,
+      "p50": 10.679203499999623,
+      "p95": 14.678363799999827,
+      "p99": 16.706795779999492,
+      "max": 17.48402999999943
+    }
+  },
+  "rows": [
+    {
+      "part_id": 6,
+      "fov_id": "90100025",
+      "total_ms": 102.42229699999994,
+      "wall_ms": 102.412659998663,
+      "stages_ms": {
+        "feature_matching": 16.221580000000067,
+        "warp_quality": 11.27916799999995,
+        "ecc_refinement": 46.511745000000104,
+        "lk_structure": 1.7236679999999005,
+        "alignment_other": 11.98053199999994,
+        "difference_arithmetic": 0.31485000000008867,
+        "ssim": 7.769126999999987,
+        "defect_extraction": 1.0472079999999107,
+        "inspection_other": 5.574418999999992
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "4c00b892d9aa5d55926bff2174ac8ae5313c90ed4274979ec73744615dd3726e"
+    },
+    {
+      "part_id": 7,
+      "fov_id": "44000054",
+      "total_ms": 208.27276500000002,
+      "wall_ms": 208.2919029999175,
+      "stages_ms": {
+        "feature_matching": 15.579189999999965,
+        "warp_quality": 10.907357000000228,
+        "ecc_refinement": 152.271249,
+        "lk_structure": 1.8024059999999231,
+        "alignment_other": 9.049367999999873,
+        "difference_arithmetic": 0.3872860000000422,
+        "ssim": 10.575804000000133,
+        "defect_extraction": 1.4302450000001077,
+        "inspection_other": 6.269859999999738
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "57705598d9a0df418ddebded6d9e697e1d559d2f608990a7b60c5e2092c719f7"
+    },
+    {
+      "part_id": 8,
+      "fov_id": "13000210",
+      "total_ms": 236.18431500000003,
+      "wall_ms": 236.18630800046958,
+      "stages_ms": {
+        "feature_matching": 5.521978000000205,
+        "ecc_refinement": 183.55315800000005,
+        "warp_quality": 5.733500000000058,
+        "lk_structure": 0.1724319999998336,
+        "alignment_other": 26.687892999999832,
+        "difference_arithmetic": 0.30842999999980414,
+        "ssim": 6.893977999999912,
+        "defect_extraction": 1.325451000000033,
+        "inspection_other": 5.987495000000308
+      },
+      "method": "phase+ecc",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "0e85cb8825ef70302b97e490f2233d9190ed1cc50640d8d6016905fcd8224ddc"
+    },
+    {
+      "part_id": 9,
+      "fov_id": "12100135",
+      "total_ms": 111.5060779999999,
+      "wall_ms": 111.49910600215662,
+      "stages_ms": {
+        "feature_matching": 27.014909999999894,
+        "warp_quality": 10.477942999999934,
+        "ecc_refinement": 45.426674,
+        "lk_structure": 2.81983600000002,
+        "alignment_other": 11.353731000000039,
+        "difference_arithmetic": 0.479714000000131,
+        "ssim": 7.910304000000146,
+        "defect_extraction": 0.8621189999999945,
+        "inspection_other": 5.160846999999748
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "09c779439d1f5d498909447e7d77a8b84c7b3c738bab867e265eb79f81d8706b"
+    },
+    {
+      "part_id": 10,
+      "fov_id": "20085321",
+      "total_ms": 42.99516100000012,
+      "wall_ms": 42.98747700158856,
+      "stages_ms": {
+        "feature_matching": 6.614729000000041,
+        "warp_quality": 5.704938999999909,
+        "lk_structure": 2.8452420000000256,
+        "alignment_other": 16.235039000000114,
+        "difference_arithmetic": 0.22192499999973414,
+        "ssim": 5.911514000000118,
+        "defect_extraction": 0.9042599999999901,
+        "inspection_other": 4.557513000000185
+      },
+      "method": "template",
+      "error_code": 0,
+      "defects": 5,
+      "output_sha256": "111874d0e221dc5559248dec8277a31713ddf11c676bad6ba170f1b3db4e0980"
+    },
+    {
+      "part_id": 11,
+      "fov_id": "00041208",
+      "total_ms": 165.9953030000001,
+      "wall_ms": 166.00018100143643,
+      "stages_ms": {
+        "feature_matching": 21.65172999999987,
+        "warp_quality": 9.694573000000206,
+        "ecc_refinement": 110.90870699999988,
+        "lk_structure": 3.87805799999974,
+        "alignment_other": 8.30741000000046,
+        "difference_arithmetic": 0.25658599999989207,
+        "ssim": 5.795457000000059,
+        "defect_extraction": 0.9254910000002781,
+        "inspection_other": 4.577290999999718
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 4,
+      "output_sha256": "86e642288f99f3e98b2227e1d98d91b42e4e78dde68e5df20210b5a310a58d1b"
+    },
+    {
+      "part_id": 12,
+      "fov_id": "12100161",
+      "total_ms": 205.5612189999998,
+      "wall_ms": 205.55316200261586,
+      "stages_ms": {
+        "feature_matching": 36.965650999999596,
+        "warp_quality": 10.237835000000306,
+        "ecc_refinement": 125.56682800000019,
+        "lk_structure": 9.083464000000152,
+        "alignment_other": 9.368567999999726,
+        "difference_arithmetic": 0.2963870000001201,
+        "ssim": 6.894650000000002,
+        "defect_extraction": 1.2405480000001745,
+        "inspection_other": 5.907287999999539
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 6,
+      "output_sha256": "63bfabc2c5556038d8aba1bcbecf7f731e529a9685338c7a63f2c7f01ca01c6a"
+    },
+    {
+      "part_id": 13,
+      "fov_id": "12100040",
+      "total_ms": 137.30315599999977,
+      "wall_ms": 137.28914700186579,
+      "stages_ms": {
+        "feature_matching": 27.20767100000021,
+        "warp_quality": 11.918142999999937,
+        "ecc_refinement": 59.2900089999997,
+        "lk_structure": 3.5427989999998744,
+        "alignment_other": 13.77135699999998,
+        "difference_arithmetic": 0.667721000000121,
+        "ssim": 12.146452999999724,
+        "defect_extraction": 1.8636310000004208,
+        "inspection_other": 6.89537199999981
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "36a9b897695026bd591799d86319a9207a522f8f99337eae731a7152d7e038bd"
+    },
+    {
+      "part_id": 14,
+      "fov_id": "50600066",
+      "total_ms": 172.0282379999998,
+      "wall_ms": 172.060529999726,
+      "stages_ms": {
+        "feature_matching": 26.682354000000075,
+        "warp_quality": 14.803911999999642,
+        "ecc_refinement": 83.48498299999996,
+        "lk_structure": 2.6510879999999126,
+        "alignment_other": 16.382886000000155,
+        "difference_arithmetic": 0.6964540000002906,
+        "ssim": 16.362954999999957,
+        "defect_extraction": 2.6670090000000535,
+        "inspection_other": 8.296596999999736
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "eaf1acdf48e68be144ec5768f56c75a7fb311e09e4e05db323d05e2c9b12efbe"
+    },
+    {
+      "part_id": 15,
+      "fov_id": "12300226",
+      "total_ms": 151.13658700000033,
+      "wall_ms": 151.1677080015943,
+      "stages_ms": {
+        "feature_matching": 42.57957999999995,
+        "warp_quality": 10.788996000000495,
+        "ecc_refinement": 63.73205699999973,
+        "lk_structure": 2.7954279999997667,
+        "alignment_other": 13.716570000000132,
+        "difference_arithmetic": 0.3468709999996378,
+        "ssim": 8.66556499999982,
+        "defect_extraction": 1.404181000000282,
+        "inspection_other": 7.107339000000508
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "b97c4566b45ee715b1aa45f133b5b1e674c9beb70ad8099fbb32e7d7ee22d34d"
+    },
+    {
+      "part_id": 16,
+      "fov_id": "20085310",
+      "total_ms": 116.92824299999982,
+      "wall_ms": 116.91729499943904,
+      "stages_ms": {
+        "feature_matching": 36.724992999999984,
+        "warp_quality": 10.134927000000182,
+        "ecc_refinement": 45.03783600000011,
+        "lk_structure": 1.610916999999823,
+        "alignment_other": 11.423997000000071,
+        "difference_arithmetic": 0.2764349999999638,
+        "ssim": 5.759618999999994,
+        "defect_extraction": 0.863575999999977,
+        "inspection_other": 5.095942999999721
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "cc92a7060996e111d4c771d9025199bd02883cea3cd1c8c6172e89fdebb4a061"
+    },
+    {
+      "part_id": 17,
+      "fov_id": "13000205",
+      "total_ms": 172.2462509999998,
+      "wall_ms": 172.23498900057166,
+      "stages_ms": {
+        "feature_matching": 5.988085000000254,
+        "warp_quality": 10.631629000000142,
+        "ecc_refinement": 122.38488100000033,
+        "lk_structure": 1.1372029999998645,
+        "alignment_other": 9.438956999999078,
+        "difference_arithmetic": 0.9266310000004552,
+        "ssim": 12.488486000000076,
+        "defect_extraction": 1.5893439999996595,
+        "inspection_other": 7.661034999999941
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "db0c6424f70529774540c10841a7811791c29ba1266c25c8587fcf8ac2bb1ac8"
+    },
+    {
+      "part_id": 18,
+      "fov_id": "50600075",
+      "total_ms": 105.16537700000006,
+      "wall_ms": 105.15616299744579,
+      "stages_ms": {
+        "feature_matching": 26.043518999999904,
+        "warp_quality": 10.759488999999789,
+        "ecc_refinement": 39.42112500000006,
+        "lk_structure": 2.0671150000000083,
+        "alignment_other": 10.877067000000011,
+        "difference_arithmetic": 0.4164229999998881,
+        "ssim": 8.63655600000035,
+        "defect_extraction": 1.3151749999997797,
+        "inspection_other": 5.62890800000028
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "d1b0ef1c2986e1633919e40a012359240b61f17feb2311d2350d06136aa842cc"
+    },
+    {
+      "part_id": 19,
+      "fov_id": "77000104",
+      "total_ms": 144.3245080000004,
+      "wall_ms": 144.30501600145362,
+      "stages_ms": {
+        "feature_matching": 10.78654400000012,
+        "warp_quality": 14.524916000000054,
+        "ecc_refinement": 65.75161799999974,
+        "lk_structure": 3.7067249999997998,
+        "alignment_other": 17.26710100000028,
+        "difference_arithmetic": 0.6933139999998339,
+        "ssim": 20.76422500000019,
+        "defect_extraction": 2.3308980000003032,
+        "inspection_other": 8.499167000000085
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "9e5cf0342eb50aefaab80e81d3a335dba2a2a84002835dd9563103c146edc6a4"
+    },
+    {
+      "part_id": 20,
+      "fov_id": "90100074",
+      "total_ms": 102.5872179999996,
+      "wall_ms": 102.58691900162376,
+      "stages_ms": {
+        "feature_matching": 42.0894220000001,
+        "warp_quality": 4.87276099999967,
+        "lk_structure": 3.5889639999999723,
+        "alignment_other": 39.15274800000023,
+        "difference_arithmetic": 0.23826699999984768,
+        "ssim": 5.343486000000119,
+        "defect_extraction": 0.9722729999999125,
+        "inspection_other": 6.329296999999741
+      },
+      "method": "template",
+      "error_code": 0,
+      "defects": 6,
+      "output_sha256": "60f0a9ef185de31143da7b494ffcf452ac3be9f7f85ad1a7409f66ccc51efd2a"
+    },
+    {
+      "part_id": 21,
+      "fov_id": "12100032",
+      "total_ms": 176.46458900000005,
+      "wall_ms": 176.63511499995366,
+      "stages_ms": {
+        "feature_matching": 35.184212999999964,
+        "warp_quality": 10.403597999999903,
+        "ecc_refinement": 97.72605599999994,
+        "lk_structure": 12.903762999999735,
+        "alignment_other": 7.652500000000288,
+        "difference_arithmetic": 0.253787999999755,
+        "ssim": 5.356707999999877,
+        "defect_extraction": 1.3001169999999895,
+        "inspection_other": 5.683846000000585
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 8,
+      "output_sha256": "609c43f7af6936afce93de90e7af877e07e4b1d1eadb16fd8b1b814edb108494"
+    },
+    {
+      "part_id": 22,
+      "fov_id": "13000203",
+      "total_ms": 46.64526299999983,
+      "wall_ms": 46.64410099940142,
+      "stages_ms": {
+        "feature_matching": 8.243583999999693,
+        "warp_quality": 4.908071000000458,
+        "lk_structure": 4.408504000000146,
+        "alignment_other": 17.394122999999873,
+        "difference_arithmetic": 0.25602599999974274,
+        "ssim": 5.557897000000089,
+        "defect_extraction": 1.0902320000001353,
+        "inspection_other": 4.786825999999692
+      },
+      "method": "template",
+      "error_code": 0,
+      "defects": 10,
+      "output_sha256": "de0d677aa4770e8b22881bcaf60a04cd00125d9effbb6122f3458b532e347853"
+    },
+    {
+      "part_id": 23,
+      "fov_id": "44000042",
+      "total_ms": 211.80402600000025,
+      "wall_ms": 211.91407500009518,
+      "stages_ms": {
+        "feature_matching": 7.677845999999988,
+        "warp_quality": 11.796761000000267,
+        "ecc_refinement": 155.14413199999976,
+        "lk_structure": 2.6859369999998606,
+        "alignment_other": 11.439502000000005,
+        "difference_arithmetic": 0.5297459999997756,
+        "ssim": 14.708989000000283,
+        "defect_extraction": 1.0361759999999443,
+        "inspection_other": 6.784937000000355
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "a30d002c522d45bf1250f2a584cfbf6667e5d05f86a878af4a0c757a4c321613"
+    },
+    {
+      "part_id": 24,
+      "fov_id": "44000017",
+      "total_ms": 167.19935600000025,
+      "wall_ms": 167.2389919986017,
+      "stages_ms": {
+        "feature_matching": 8.302562999999985,
+        "warp_quality": 11.514027000000038,
+        "ecc_refinement": 127.7951540000002,
+        "lk_structure": 0.1441339999992408,
+        "alignment_other": 7.9138490000003685,
+        "difference_arithmetic": 0.2572720000006967,
+        "ssim": 5.3428769999994685,
+        "defect_extraction": 0.9975930000001298,
+        "inspection_other": 4.931887000000131
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 5,
+      "output_sha256": "44206401113526f4be6066b5394ea0707085fb0c731a5821a10ee72fa9f6f80a"
+    },
+    {
+      "part_id": 25,
+      "fov_id": "12300217",
+      "total_ms": 111.64335899999944,
+      "wall_ms": 111.64446100156056,
+      "stages_ms": {
+        "feature_matching": 32.40443799999948,
+        "warp_quality": 10.820390999999319,
+        "ecc_refinement": 39.712793000000524,
+        "lk_structure": 2.7104079999995534,
+        "alignment_other": 10.371304000001317,
+        "difference_arithmetic": 0.343944999999124,
+        "ssim": 8.602194999999924,
+        "defect_extraction": 1.0626360000003388,
+        "inspection_other": 5.615248999999864
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "afd684a130f8570f13ad706655a3f99febfd3812616cf7c59615544f29ee8e91"
+    },
+    {
+      "part_id": 26,
+      "fov_id": "12300243",
+      "total_ms": 316.5814600000001,
+      "wall_ms": 316.7186930004391,
+      "stages_ms": {
+        "feature_matching": 40.34103499999997,
+        "warp_quality": 11.257442999999867,
+        "ecc_refinement": 210.07607000000039,
+        "lk_structure": 31.888913999999602,
+        "alignment_other": 8.07327500000008,
+        "difference_arithmetic": 0.34061099999949107,
+        "ssim": 7.57946699999934,
+        "defect_extraction": 1.1433140000001174,
+        "inspection_other": 5.881331000001239
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 12,
+      "output_sha256": "93786ea8e2669cfcb59d7b78b0cd8fe25fc21a913b18924900d04087af63d61e"
+    },
+    {
+      "part_id": 27,
+      "fov_id": "12100034",
+      "total_ms": 132.2546959999995,
+      "wall_ms": 132.25129900092725,
+      "stages_ms": {
+        "feature_matching": 37.76798500000034,
+        "warp_quality": 10.676237999999394,
+        "ecc_refinement": 45.89327599999926,
+        "lk_structure": 4.233118000000147,
+        "alignment_other": 12.116168000000371,
+        "difference_arithmetic": 0.48953899999926165,
+        "ssim": 11.739767999999984,
+        "defect_extraction": 2.4300999999997686,
+        "inspection_other": 6.908504000000988
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "df05666a90f6bca29ffb6153db10b38e5bc2cba5213df82e37e90523196eb080"
+    },
+    {
+      "part_id": 28,
+      "fov_id": "12100062",
+      "total_ms": 200.3275950000001,
+      "wall_ms": 200.45731499703834,
+      "stages_ms": {
+        "feature_matching": 63.80259899999974,
+        "warp_quality": 17.48402999999943,
+        "ecc_refinement": 84.4912330000005,
+        "lk_structure": 3.490992000000581,
+        "alignment_other": 17.69824099999971,
+        "difference_arithmetic": 0.28691800000046896,
+        "ssim": 5.93606400000013,
+        "defect_extraction": 0.8983740000001461,
+        "inspection_other": 6.239143999999385
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "5c9e146daaa7edb74ac48d55665980c8bbb2d7569c79228a8320318dab371dec"
+    },
+    {
+      "part_id": 29,
+      "fov_id": "12300108",
+      "total_ms": 168.76249600000025,
+      "wall_ms": 168.75692299799994,
+      "stages_ms": {
+        "feature_matching": 13.344051999999884,
+        "warp_quality": 10.160248999999233,
+        "ecc_refinement": 124.76302900000036,
+        "lk_structure": 1.3916470000001624,
+        "alignment_other": 8.077185000000298,
+        "difference_arithmetic": 0.2535449999996331,
+        "ssim": 5.17946600000041,
+        "defect_extraction": 0.9127950000005214,
+        "inspection_other": 4.680527999999754
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "28a7b11058ce4ff3f74da008145c63c6795de46a0fc66de2528f16233d967c96"
+    },
+    {
+      "part_id": 30,
+      "fov_id": "20085316",
+      "total_ms": 130.35130200000023,
+      "wall_ms": 130.34559700099635,
+      "stages_ms": {
+        "feature_matching": 8.845038999999666,
+        "warp_quality": 12.639882999999408,
+        "ecc_refinement": 62.9637970000001,
+        "lk_structure": 4.887017999999799,
+        "alignment_other": 14.311159000001794,
+        "difference_arithmetic": 0.6065209999990273,
+        "ssim": 15.9129250000003,
+        "defect_extraction": 2.7911820000001697,
+        "inspection_other": 7.393777999999969
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "255d6083523c5a29855ea7102abc1792ae6dee1bdcc2fd6e2be0f467865002cc"
+    },
+    {
+      "part_id": 31,
+      "fov_id": "90100021",
+      "total_ms": 139.0994680000004,
+      "wall_ms": 140.07500300067477,
+      "stages_ms": {
+        "feature_matching": 36.42553499999934,
+        "warp_quality": 12.122626000000025,
+        "ecc_refinement": 62.66263000000016,
+        "lk_structure": 2.354152999999748,
+        "alignment_other": 11.619625000000681,
+        "difference_arithmetic": 0.3167010000000303,
+        "ssim": 6.388574000000702,
+        "defect_extraction": 0.995406000000365,
+        "inspection_other": 6.2142179999993346
+      },
+      "method": "orb+ecc-coarse",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "25e38c67de17676a6bd79ded8f465b2b69b1657418386ebc01ae263b7aa2745e"
+    },
+    {
+      "part_id": 32,
+      "fov_id": "90100057",
+      "total_ms": 154.99172999999988,
+      "wall_ms": 155.52943000147934,
+      "stages_ms": {
+        "feature_matching": 19.028712999999975,
+        "warp_quality": 10.326036999999566,
+        "ecc_refinement": 101.96600999999994,
+        "lk_structure": 1.6839180000003395,
+        "alignment_other": 8.133915000000144,
+        "difference_arithmetic": 0.3060779999994878,
+        "ssim": 7.351593000000101,
+        "defect_extraction": 1.0523060000000584,
+        "inspection_other": 5.143160000000279
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 0,
+      "output_sha256": "a36d48a2f38b71582990503edba13c1acef0448d0c1f372aa13007efcb016b32"
+    },
+    {
+      "part_id": 33,
+      "fov_id": "12100050",
+      "total_ms": 146.55828299999916,
+      "wall_ms": 146.93452199935564,
+      "stages_ms": {
+        "feature_matching": 25.104827999999912,
+        "warp_quality": 10.10973399999937,
+        "ecc_refinement": 79.10047399999965,
+        "lk_structure": 12.515732999999862,
+        "alignment_other": 7.9504850000011515,
+        "difference_arithmetic": 0.2791250000004908,
+        "ssim": 5.41914800000054,
+        "defect_extraction": 1.0778909999995534,
+        "inspection_other": 5.00086499999864
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 4,
+      "output_sha256": "96f6c94a8ef121d962dc3c27e7b7146503c617a84d814bbd8aeaed1d66d8c48a"
+    },
+    {
+      "part_id": 34,
+      "fov_id": "12100044",
+      "total_ms": 151.94852200000054,
+      "wall_ms": 152.27001899984316,
+      "stages_ms": {
+        "feature_matching": 24.103500999999916,
+        "warp_quality": 10.315698999999512,
+        "ecc_refinement": 80.90347399999942,
+        "lk_structure": 14.82216199999975,
+        "alignment_other": 8.830982000001882,
+        "difference_arithmetic": 0.2909820000001062,
+        "ssim": 6.005208000000373,
+        "defect_extraction": 1.175960000000309,
+        "inspection_other": 5.500553999999283
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 5,
+      "output_sha256": "b3262052bbf4f271c23041be3fd85f4095269aecd83cffffb851a74ffc6f73a6"
+    },
+    {
+      "part_id": 35,
+      "fov_id": "90100054",
+      "total_ms": 211.22060300000012,
+      "wall_ms": 211.22099700005492,
+      "stages_ms": {
+        "feature_matching": 33.50397599999955,
+        "warp_quality": 10.682168999999853,
+        "ecc_refinement": 97.81112199999953,
+        "lk_structure": 26.862365000000388,
+        "alignment_other": 16.023747000001094,
+        "difference_arithmetic": 0.7823070000005927,
+        "ssim": 15.325905000000084,
+        "defect_extraction": 2.4193099999996193,
+        "inspection_other": 7.809701999999419
+      },
+      "method": "orb+ecc",
+      "error_code": 0,
+      "defects": 8,
+      "output_sha256": "7e6e2d954a2ddcfc0dc93a18d7ea55a9f3b4e5e5cf2d0afd738eed2689c2d88c"
+    }
+  ]
+}

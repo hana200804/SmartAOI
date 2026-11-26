@@ -7,8 +7,15 @@ import pytest
 from core.errors import ErrorCode, ModelNotFoundError
 from core.models import BBox, DefectSource, InspectionContext
 from core.recipe import Recipe
-from evaluation.detection_eval import ImageResult, average_precision, operating_metrics
-from vision.detection.inspector import DetectorInspector
+from evaluation.detection_eval import (
+    ImageResult,
+    average_precision,
+    data_paths,
+    image_files,
+    operating_metrics,
+)
+from vision.detection import inspector as detection_inspector
+from vision.detection.inspector import DetectorInspector, load_detector
 from vision.detection.tiling import predict_tiled
 from vision.detection.yolo_onnx import Detection, YoloOnnxDetector, class_nms, decode_yolo, letterbox
 from vision.golden.library import GoldenLibrary
@@ -61,11 +68,13 @@ def test_tiles_merge_global_boxes() -> None:
 def test_invalid_image_is_fail_safe(tmp_path: Path) -> None:
     model = tmp_path / "fake.onnx"
     model.write_bytes(b"fake checkpoint")
-    inspector = DetectorInspector(SimpleNamespace(model_path=model, input_mode="test"))
+    detector = SimpleNamespace(model_path=model, input_mode="test", backend="onnxruntime", device="cpu")
+    inspector = DetectorInspector(detector)
     output = inspector.inspect(np.empty((0, 30, 3), np.uint8), InspectionContext("demo"))
     assert not output.ok
     assert output.error_code == ErrorCode.IMAGE_INVALID
     assert not output.defects
+    assert output.extra == {"backend": "onnxruntime", "device": "cpu"}
 
 
 def test_missing_model_from_recipe(tmp_path: Path) -> None:
@@ -84,12 +93,97 @@ def test_composite_uses_fov_and_fails_if_missing(tmp_path: Path) -> None:
         np.testing.assert_array_equal(image[0, 0], [100, 60, 40])
         return [Detection(0, "open", 0.9, BBox(0, 0, 2, 2))]
 
-    detector = SimpleNamespace(model_path=model, input_mode="composite", predict=predict)
+    detector = SimpleNamespace(
+        model_path=model, input_mode="composite", predict=predict, backend="onnxruntime", device="cpu"
+    )
     inspector = DetectorInspector(detector, golden=GoldenLibrary(library_dir=tmp_path))
     output = inspector.inspect(test, InspectionContext("demo", fov_id="one"))
     assert output.ok and output.defects[0].source is DefectSource.DETECTOR
     failed = inspector.inspect(test, InspectionContext("demo", fov_id="unknown"))
     assert not failed.ok and failed.error_code == ErrorCode.IMAGE_INVALID
+
+
+def test_cuda_unavailable_falls_back_to_onnx_with_warning(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture, tmp_path: Path
+) -> None:
+    model = tmp_path / "detector.onnx"
+    model.write_bytes(b"fake ONNX model")
+    onnx = SimpleNamespace(
+        model_path=model, backend="onnxruntime", device="cpu", input_mode="test", predict=lambda image: []
+    )
+    monkeypatch.setattr(detection_inspector, "YoloOnnxDetector", lambda *args, **kwargs: onnx)
+    monkeypatch.setattr(detection_inspector, "cuda_available", lambda: False)
+
+    recipe = Recipe(name="demo", inspectors={"detector_model": model.name, "detector_backend": "cuda"})
+    inspector = DetectorInspector.from_recipe(recipe, tmp_path)
+    result = inspector.inspect(np.zeros((8, 8, 3), np.uint8), InspectionContext("demo"))
+    assert result.ok
+    assert result.extra == {"backend": "onnxruntime", "device": "cpu"}
+    assert inspector.version.endswith("(onnxruntime/cpu)")
+    assert "falling back to ONNX CPU" in caplog.text
+
+
+def test_missing_cuda_checkpoint_does_not_fall_back(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    model = tmp_path / "detector.onnx"
+    onnx = SimpleNamespace(model_path=model, imgsz=640, input_mode="test")
+    monkeypatch.setattr(detection_inspector, "YoloOnnxDetector", lambda *args, **kwargs: onnx)
+    monkeypatch.setattr(detection_inspector, "cuda_available", lambda: True)
+
+    with pytest.raises(ModelNotFoundError, match="detector.pt"):
+        load_detector(model, backend="cuda")
+
+
+def test_cuda_inference_error_returns_failed_inspector_output(tmp_path: Path) -> None:
+    model = tmp_path / "detector.pt"
+    model.write_bytes(b"fake checkpoint")
+
+    def fail(image: np.ndarray) -> list[Detection]:
+        raise RuntimeError("CUDA inference failed")
+
+    detector = SimpleNamespace(
+        model_path=model, input_mode="test", predict=fail, backend="pytorch", device="cuda:0"
+    )
+    output = DetectorInspector(detector).inspect(np.zeros((8, 8, 3), np.uint8), InspectionContext("demo"))
+    assert not output.ok and output.error_code == ErrorCode.MODEL_INFERENCE_FAILED
+    assert not output.defects
+    assert output.extra == {"backend": "pytorch", "device": "cuda:0"}
+
+
+@pytest.mark.data
+def test_cuda_and_onnx_parity_on_official_deeppcb() -> None:
+    data = Path("datasets/processed/deeppcb_yolo/official/data.yaml")
+    checkpoint = Path("models/deeppcb_yolo11n_official.pt")
+    onnx_path = checkpoint.with_suffix(".onnx")
+    if not all(path.is_file() for path in (data, checkpoint, onnx_path)):
+        pytest.skip("Local official DeepPCB data or matching YOLO11n artifacts are absent")
+    _, directory, names = data_paths(data)
+    paths = image_files(directory) if directory.is_dir() else []
+    if len(paths) < 5:
+        pytest.skip("The official DeepPCB test images are absent or incomplete")
+    torch = pytest.importorskip("torch")
+    if not torch.cuda.is_available():
+        pytest.skip("PyTorch CUDA is unavailable")
+    pytest.importorskip("onnxruntime")
+    pytest.importorskip("ultralytics")
+    onnx_recipe = Recipe(name="deeppcb", inspectors={"detector_model": str(onnx_path)})
+    cuda_recipe = Recipe(
+        name="deeppcb", inspectors={"detector_model": str(onnx_path), "detector_backend": "cuda"}
+    )
+    onnx = DetectorInspector.from_recipe(onnx_recipe, Path.cwd()).detector
+    cuda = DetectorInspector.from_recipe(cuda_recipe, Path.cwd()).detector
+    assert onnx.device == "cpu"
+    assert cuda.device == "cuda:0"
+    assert cuda.names == onnx.names == names
+
+    for index in range(5):
+        path = paths[index * (len(paths) - 1) // 4]
+        image = load_image(path)
+        expected, actual = onnx.predict(image), cuda.predict(image)
+        assert actual and len(actual) == len(expected), path.name
+        for found, baseline in zip(actual, expected, strict=True):
+            assert (found.class_id, found.class_name) == (baseline.class_id, baseline.class_name), path.name
+            assert found.confidence == pytest.approx(baseline.confidence, abs=1e-3), path.name
+            np.testing.assert_allclose(found.bbox.xyxy, baseline.bbox.xyxy, rtol=0, atol=1, err_msg=path.name)
 
 
 def test_operating_metrics_and_confusion_include_misses() -> None:

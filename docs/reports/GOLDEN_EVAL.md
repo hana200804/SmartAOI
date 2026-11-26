@@ -76,6 +76,116 @@ Các ca bị từ chối ở bản ban đầu thiếu descriptor, thiếu cặp 
 
 Phần lớn ảnh loại nhầm ở bản ban đầu có phát hiện giả. Với cấu hình mới đã khóa, tắt dung sai cạnh trên cùng 100 ảnh tổng hợp vẫn cho 1 ảnh có phát hiện giả và 2 ảnh có lỗi căn chỉnh. Do đó dữ liệu tổng hợp này chưa cho thấy dung sai cạnh riêng lẻ làm giảm tỷ lệ loại nhầm. Mức giảm giữa hai bản đi kèm thay đổi cả ngưỡng phát hiện, hình thái học và đường dự phòng căn chỉnh. [Hai phép đo tổng hợp, bản ban đầu](../../evaluation/reports/golden_deeppcb_baseline.json) · [Bản mới và đối chứng](../../evaluation/reports/golden_deeppcb.json)
 
+## Kiểm tra độc lập sau căn chỉnh
+
+Sau kiểm tra hình học, độ phủ và tương quan, inspector theo dõi các điểm góc Shi–Tomasi của ảnh mẫu trên ảnh xám đã căn chỉnh bằng Lucas–Kanade hai chiều. RANSAC dùng các điểm theo dõi nhất quán và phân bố trên bo để ước lượng chuyển động dư. Inspector loại ứng viên khi sai lệch góc do chuyển động dư vượt ngưỡng sau khi cộng sai số khớp điểm. Với vùng ảnh ít điểm, kết quả dựa vào các bước kiểm tra hình học, độ phủ và tương quan đã có.
+
+Ở chế độ ORB hoặc AKAZE, khi ứng viên có chuyển động dư, inspector có thể thử lại bằng phép đồng dạng gồm tịnh tiến, xoay và co giãn đều, hoặc dùng ứng viên đặc trưng trước bước ECC. Biến đổi dự phòng cần có kết cấu đủ để kiểm tra lại và vượt qua các ngưỡng kiểm tra. Nếu vẫn không xác nhận được một biến đổi sau khi bác ứng viên ban đầu, inspector trả `ALIGNMENT_FAILED` và recipe demo đưa ảnh tới `REVIEW`.
+
+Thư viện ảnh mẫu dùng lại ảnh xám, điểm kiểm tra cấu trúc và descriptor theo ảnh mẫu của FOV. Inspector dùng lại ảnh xám đã warp ở bước kiểm tra tương quan. Với ứng viên đặc trưng cho ảnh xám trùng từng pixel với mẫu, bước tinh chỉnh ECC được bỏ qua.
+
+Lần đo này khóa tham số phát hiện từ báo cáo hiện có. Lệnh dưới đây chạy cùng script đánh giá với mã căn chỉnh và inspector của phiên bản trước trong thư mục tạm, rồi chạy trên mã hiện tại. Script ghép các mẫu tổng hợp theo thứ tự cố định và ghi số ca bản trước sai bị chặn, được căn đúng, hoặc vẫn sai. [Tham số và kết quả trước đợt thay đổi](../../evaluation/reports/golden_deeppcb.json)
+
+```bash
+baseline_dir=$(mktemp -d /tmp/smartaoi-w1-baseline.XXXXXX)
+git archive 2be473702764571f59eaaa11494942c300d43d54 core vision/preprocessing vision/alignment vision/golden vision/__init__.py evaluation/common_metrics.py evaluation/__init__.py |
+  tar -x -C "$baseline_dir"
+cp evaluation/golden_eval_deeppcb.py "$baseline_dir/evaluation/golden_eval_deeppcb.py"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH="$baseline_dir" \
+  .venv/bin/python -P -m evaluation.golden_eval_deeppcb \
+  --dataset "$PWD/datasets/raw/deeppcb/PCBData" \
+  --locked-from evaluation/reports/golden_deeppcb.json \
+  --output evaluation/reports/golden_deeppcb_before_alignment_guard.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python -m evaluation.golden_eval_deeppcb \
+  --locked-from evaluation/reports/golden_deeppcb.json \
+  --compare-to evaluation/reports/golden_deeppcb_before_alignment_guard.json \
+  --output evaluation/reports/golden_deeppcb_after_alignment_guard.json
+```
+
+| Phép đo với ORB | Trước | Sau |
+| --- | ---: | ---: |
+| Mẫu tổng hợp có sai số góc tối đa ≤ 1,5 px | 88 / 100 | 96 / 100 |
+| Mẫu tổng hợp trả biến đổi vượt 1,5 px | 9 / 100 | 1 / 100 |
+| Mẫu tổng hợp kết thúc bằng lỗi căn chỉnh | 3 / 100 | 3 / 100 |
+| Bo tốt mô phỏng bị loại nhầm | 3 / 100 | 3 / 100 |
+| Bo test có lỗi và qua inspector mà không có phát hiện (escape) | 0 / 500 | 0 / 500 |
+| Bo test có lỗi với ít nhất một phát hiện | 494 / 500 | 491 / 500 |
+| Bo test có lỗi căn chỉnh | 6 / 500 | 9 / 500 |
+| Hộp sát, TP / FP / FN | 196 / 2.981 / 2.944 | 196 / 2.967 / 2.944 |
+| Hộp theo quy ước nhãn, TP / FP / FN | 2.931 / 246 / 209 | 2.917 / 246 / 223 |
+
+Đối chiếu từng mẫu cho thấy phép kiểm tra phát hiện 8 trong 9 ứng viên sai trước đây và phép đồng dạng căn lại đúng cả 8. Không ca nào trong 9 ca cũ kết thúc bằng lỗi căn chỉnh. Một ca vẫn trả biến đổi vượt ngưỡng. Trong 88 ca đạt ngưỡng trước đây, phép kiểm tra loại nhầm 0 ca và không làm ca nào vượt ngưỡng. Trên tập test, thêm 3 bo lỗi có `ALIGNMENT_FAILED`. Recipe demo sẽ đưa các ảnh có mã này tới `REVIEW`. Độ phủ phát hiện theo quy ước hộp nhãn giảm, trong khi số escape và số bo tốt bị loại nhầm giữ nguyên. [JSON trước](../../evaluation/reports/golden_deeppcb_before_alignment_guard.json) · [JSON sau](../../evaluation/reports/golden_deeppcb_after_alignment_guard.json)
+
+Ca còn sót là nhiễu mô phỏng trên mẫu `13000206_test.jpg`. Phương pháp `phase+ecc` trả về sai số góc tối đa 5,992 px và vùng có kết cấu chưa cung cấp đủ điểm để xác nhận chuyển động dư. [Chi tiết từng mẫu mô phỏng](../../evaluation/reports/golden_deeppcb_after_alignment_guard.json)
+
+Bản thử có thêm quy tắc bác biến đổi phối cảnh khi thiếu điểm cấu trúc. Quy tắc này làm tăng số lỗi căn chỉnh trên tập test và số ca loại nhầm trên ảnh tốt mô phỏng, nên đã được bỏ. Bản thử chạy lại cùng lệnh đánh giá và khóa cùng bộ tham số ở trên. [JSON của bản thử](../../evaluation/reports/golden_deeppcb_strict_alignment_trial.json)
+
+### Độ trễ trên dây chuyền mô phỏng
+
+Điều phối viên chạy hai lượt `benchmarks.e2e_latency` trên máy rảnh, chỉ dùng CPU và cùng recipe `deeppcb_demo` chỉ bật Golden. Lượt trước dùng mã `2be4737`. Lượt sau có cả kiểm tra cấu trúc và tối ưu ECC. Các phân vị dưới đây được tính lại từ 100 dòng đo sau 5 mẫu khởi động trong mỗi JSON. [E2E Golden trước](../../benchmarks/reports/e2e_latency_golden_only_before.json) · [E2E Golden sau tối ưu](../../benchmarks/reports/e2e_latency_golden_only_optimized.json)
+
+| Chỉ số | Trước P50 / P95 (ms) | Sau tối ưu P50 / P95 (ms) |
+| --- | ---: | ---: |
+| Golden inspector (`inspector_ms.golden`) | 107,4 / 204,2 | 97,7 / 215,5 |
+| Từ lúc thu ảnh đến lúc có kết quả (`acquisition_to_result`) | 141,3 / 233,0 | 119,2 / 238,0 |
+
+Kết quả từng bo giống nhau ở hai lượt. Trong 100 mẫu đo có 65 `PASS`, 32 `FAIL` và 3 `REVIEW`. Tính cả khởi động, hai lượt đều có 67 `PASS`, 35 `FAIL` và 3 `REVIEW`. [E2E Golden trước](../../benchmarks/reports/e2e_latency_golden_only_before.json) · [E2E Golden sau tối ưu](../../benchmarks/reports/e2e_latency_golden_only_optimized.json)
+
+**Mục 2 của roadmap đạt một phần.** Trung vị Golden giảm khoảng 10 ms dù bản sau có thêm kiểm tra cấu trúc. P95 chưa cải thiện và dao động trong khoảng 204–216 ms giữa hai lượt. P95 từ lúc thu ảnh đến lúc có kết quả cũng tăng. [E2E Golden trước](../../benchmarks/reports/e2e_latency_golden_only_before.json) · [E2E Golden sau tối ưu](../../benchmarks/reports/e2e_latency_golden_only_optimized.json)
+
+Hai lượt Golden-only thay thế nhóm báo cáo E2E cũ có 30 mẫu. Hai báo cáo cũ trước và sau khi thêm kiểm tra cấu trúc bật detector, còn báo cáo tối ưu cũ chỉ bật Golden. [Báo cáo cũ trước](../../benchmarks/reports/e2e_latency_golden_before.json) · [Báo cáo cũ sau](../../benchmarks/reports/e2e_latency_golden_after.json) · [Báo cáo tối ưu cũ](../../benchmarks/reports/e2e_latency_golden_optimized.json)
+
+```bash
+baseline_align=$(mktemp -d /tmp/smartaoi-w1-e2e-before.XXXXXX)
+git archive 2be473702764571f59eaaa11494942c300d43d54 vision/__init__.py vision/alignment vision/golden |
+  tar -x -C "$baseline_align"
+ln -s "$PWD"/vision/{anomaly,detection,ocr,preprocessing} "$baseline_align/vision/"
+PYTHONPATH="$baseline_align:$PWD" .venv/bin/python -P -m benchmarks.e2e_latency \
+  --case deeppcb --samples 100 --warmup-units 5 \
+  --output benchmarks/reports/e2e_latency_golden_only_before.json
+.venv/bin/python -m benchmarks.e2e_latency \
+  --case deeppcb --samples 100 --warmup-units 5 \
+  --output benchmarks/reports/e2e_latency_golden_only_optimized.json
+```
+
+#### Tối ưu và đo từng khâu trên CPU
+
+Với ứng viên đặc trưng gần đồng nhất và chỉ có chênh lệch cục bộ nhỏ, ECC thử căn chỉnh ở 75% kích thước ảnh với giới hạn ba vòng lặp. Biến đổi chỉ được dùng khi vượt các kiểm tra hình học, tương quan và sai số điểm đặc trưng ở kích thước gốc, đồng thời phép kiểm tra Lucas–Kanade đầy đủ xác nhận sai số dư ở góc không quá 0,6 px. ECC ở kích thước gốc xử lý các ứng viên còn lại. Inspector cũng dùng lại mặt nạ độ phủ từ bước căn chỉnh và dùng lại bộ nhớ trung gian trong SSIM.
+
+Script dưới đây xây dựng inspector từ cùng recipe và đọc cùng luồng camera mô phỏng với E2E. Script đo thời gian CPU của từng khâu trên một luồng OpenCV và loại các mẫu khởi động. Lượt trước tối ưu dùng bản sao mã Golden có kiểm tra cấu trúc `golden-cv-1.2` qua `guard_overlay`.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH="$guard_overlay:$PWD" \
+  .venv/bin/python -P -m evaluation.golden_profile_demo --clock thread \
+  --output evaluation/reports/golden_profile_demo_before.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python -m evaluation.golden_profile_demo --clock thread \
+  --output evaluation/reports/golden_profile_demo_optimized.json
+```
+
+| Khâu | Trước tối ưu P50/P95 (ms CPU) | Sau tối ưu P50/P95 (ms CPU) |
+| --- | ---: | ---: |
+| Toàn bộ Golden inspector | 179,28 / 250,88 | 151,54 / 225,21 |
+| Tìm và ghép đặc trưng ORB | 23,98 / 36,41 | 25,57 / 42,36 |
+| Tinh chỉnh ECC | 114,28 / 161,73 | 80,00 / 170,77 |
+| Kiểm tra cấu trúc Lucas–Kanade | 2,37 / 20,42 | 2,83 / 21,44 |
+| Tính bản đồ chênh lệch | 0,34 / 0,71 | 0,32 / 0,74 |
+| SSIM | 10,03 / 17,90 | 7,47 / 16,16 |
+| Trích xuất phát hiện | 1,18 / 2,56 | 1,12 / 2,56 |
+
+ECC vẫn chiếm phần lớn thời gian CPU. ECC thu nhỏ được dùng ở 13/30 khung hình. Số phát hiện và mã lỗi từng khung giữ nguyên. Kết quả phản ánh chi phí tính toán của inspector trên luồng mô phỏng. [JSON đo trước](../../evaluation/reports/golden_profile_demo_before.json) · [JSON đo bản tối ưu](../../evaluation/reports/golden_profile_demo_optimized.json)
+
+Lượt đánh giá DeepPCB của bản tối ưu giữ nguyên tất cả chỉ số phát hiện trên tập test so với bản có kiểm tra cấu trúc. Phép kiểm tra vẫn phát hiện và căn sửa 8/9 ứng viên sai, không loại nhầm ca nào trong 88 ca đạt trước đây và vẫn còn một ca vượt ngưỡng. Escape giữ ở 0/500, số bo tốt mô phỏng bị loại nhầm giữ ở 3/100. [JSON có kiểm tra cấu trúc](../../evaluation/reports/golden_deeppcb_after_alignment_guard.json) · [JSON sau tối ưu](../../evaluation/reports/golden_deeppcb_after_latency_optimization.json)
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python -m evaluation.golden_eval_deeppcb \
+  --locked-from evaluation/reports/golden_deeppcb.json \
+  --compare-to evaluation/reports/golden_deeppcb_before_alignment_guard.json \
+  --output evaluation/reports/golden_deeppcb_after_latency_optimization.json
+```
+
 ## Phân tích lỗi và giới hạn
 
 - Với `none`, một nhãn open trong `90100009_test.jpg` có IoU tốt nhất 0,028 khi dùng hộp sát. Trên toàn test, tỷ lệ trúng theo tâm cao cùng recall hộp sát thấp cho thấy ảnh hưởng của lề nhãn.

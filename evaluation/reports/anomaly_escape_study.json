@@ -1,0 +1,1074 @@
+{
+  "command": "'/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/.venv/bin/python' -m evaluation.anomaly_escape_study --device cpu",
+  "dataset": "VisA official split_csv/1cls.csv",
+  "historical_line_report": "evaluation/reports/anomaly_line_operating_point.json",
+  "historical_line_operating_point": {
+    "pcb1": {
+      "escape_rate": 0.12,
+      "false_reject_rate": 0.12
+    },
+    "pcb2": {
+      "escape_rate": 0.2,
+      "false_reject_rate": 0.02
+    },
+    "pcb3": {
+      "escape_rate": 0.22,
+      "false_reject_rate": 0.0
+    },
+    "pcb4": {
+      "escape_rate": 0.02,
+      "false_reject_rate": 0.04950495049504951
+    }
+  },
+  "config": {
+    "device": "cpu",
+    "gpu": null,
+    "torch": "2.15.0+cu132",
+    "opencv": "4.14.0",
+    "fit_seed": 42,
+    "labeled_seed": 2026,
+    "labeled_validation_fraction": 0.4,
+    "small_normal_calibration_fraction": 0.1,
+    "large_normal_calibration_fraction": 0.3,
+    "fit_batch_size": 4,
+    "image_size": 256,
+    "candidate_limit": 262144,
+    "coreset_ratio": 0.031982421875,
+    "backbone_candidates": [
+      "resnet18",
+      "wide_resnet50_2"
+    ],
+    "backbone_selection": "maximum whole-image PatchCore AUROC on labeled validation",
+    "threshold_selection": "normal calibration only: REVIEW at p90, FAIL at p99 + 0.5 * robust scale",
+    "roi_starts": [
+      0,
+      1,
+      2
+    ],
+    "roi_divisions_per_axis": 4,
+    "roi_width_in_divisions": 2,
+    "golden_reference_count": 15,
+    "golden_fusion_weight": 0.5,
+    "golden_alignment_error_verdict": "REVIEW",
+    "min_escape_reduction": 0.05,
+    "max_false_reject_increase": 0.02,
+    "max_normal_hold_increase": 0.05,
+    "paired_escape_bonferroni_alpha": 0.016666666666666666,
+    "verdict_scope": "offline image-score rules; normal hold includes both REVIEW and FAIL",
+    "held_out_scope": "disjoint within this study; prior work reported on the full official test"
+  },
+  "split_csv_sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995",
+  "golden_source_sha256": {
+    "evaluation/golden_eval_visa.py": "c902e0a7c42f275e677f05dbbcf6308c22f09d385724785684e5123efdee6978",
+    "vision/alignment/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vision/alignment/registration.py": "ebe0591fe0f8c6ea7af84373d32eb7a45589ada5d97db2f347dbbc24e254be2f",
+    "vision/alignment/validation.py": "e2d95c3e7f67a0bff5f57ec59eab3914e6b43593dd197d93f4348b6d1eb31b51"
+  },
+  "classes": {
+    "pcb1": {
+      "split": {
+        "fit": {
+          "normal": 632,
+          "anomalous": 0,
+          "paths_sha256": "cd44704e47d1c606c886f70daddf1b7cfbce6b6588575a4c5e993bb03ce1baf5"
+        },
+        "small_normal_calibration": {
+          "normal": 91,
+          "anomalous": 0,
+          "paths_sha256": "c366ce80b9e68c954267b3e491d9dcfab68c8e4d3fb725a901d4b9b53d4908a6"
+        },
+        "large_normal_calibration": {
+          "normal": 272,
+          "anomalous": 0,
+          "paths_sha256": "d7a847abb194fdde998412317ca9995941ea36a216fd87843c4df2746fceb837"
+        },
+        "labeled_validation": {
+          "normal": 40,
+          "anomalous": 40,
+          "paths_sha256": "fd7648b3bcab329555ab9f92118acbfc29fff160551a432c6aa10279f81ce140"
+        },
+        "held_out_test": {
+          "normal": 60,
+          "anomalous": 60,
+          "paths_sha256": "fcc006cb4cce86cb2380d5d70b3849848abdf90f57aa9e9660afe6de7bbbb9bb"
+        }
+      },
+      "backbone": "wide_resnet50_2",
+      "backbone_validation_auroc": {
+        "resnet18": 0.95125,
+        "wide_resnet50_2": 0.955
+      },
+      "golden_fit_images": [
+        "pcb1/Data/Images/Normal/0142.JPG",
+        "pcb1/Data/Images/Normal/0389.JPG",
+        "pcb1/Data/Images/Normal/0213.JPG",
+        "pcb1/Data/Images/Normal/0279.JPG",
+        "pcb1/Data/Images/Normal/0038.JPG",
+        "pcb1/Data/Images/Normal/0673.JPG",
+        "pcb1/Data/Images/Normal/0181.JPG",
+        "pcb1/Data/Images/Normal/0664.JPG",
+        "pcb1/Data/Images/Normal/0941.JPG",
+        "pcb1/Data/Images/Normal/0152.JPG",
+        "pcb1/Data/Images/Normal/0780.JPG",
+        "pcb1/Data/Images/Normal/0702.JPG",
+        "pcb1/Data/Images/Normal/0757.JPG",
+        "pcb1/Data/Images/Normal/0419.JPG",
+        "pcb1/Data/Images/Normal/0063.JPG"
+      ],
+      "validation_nominee": null,
+      "confirmed_variant": null,
+      "methods": {
+        "baseline": {
+          "calibration": {
+            "median": 12.757944107055664,
+            "mad": 0.40097904205322266,
+            "scale": 0.5944915277481079,
+            "review_raw": 13.98207950592041,
+            "p99": 14.750206661224357,
+            "count": 91,
+            "fail_raw": 15.047452425098411
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 32,
+                "FAIL": 2,
+                "REVIEW": 6
+              },
+              "defective": {
+                "PASS": 3,
+                "FAIL": 32,
+                "REVIEW": 5
+              }
+            },
+            "units": 80,
+            "escape_rate": 0.075,
+            "false_reject_rate": 0.05,
+            "review_rate": 0.1375,
+            "first_pass_auto_decision_rate": 0.8625,
+            "normal_hold_rate": 0.2,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 0,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 1.0
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 53,
+                "FAIL": 3,
+                "REVIEW": 4
+              },
+              "defective": {
+                "PASS": 14,
+                "FAIL": 36,
+                "REVIEW": 10
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.23333333333333334,
+            "false_reject_rate": 0.05,
+            "review_rate": 0.11666666666666667,
+            "first_pass_auto_decision_rate": 0.8833333333333333,
+            "normal_hold_rate": 0.11666666666666667,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 0,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 1.0
+          }
+        },
+        "larger_calibration": {
+          "calibration": {
+            "median": 12.72591257095337,
+            "mad": 0.3619070053100586,
+            "scale": 0.5365633260726929,
+            "review_raw": 13.813283443450928,
+            "p99": 15.745421514511113,
+            "count": 272,
+            "fail_raw": 16.01370317754746
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 32,
+                "FAIL": 2,
+                "REVIEW": 6
+              },
+              "defective": {
+                "PASS": 2,
+                "FAIL": 23,
+                "REVIEW": 15
+              }
+            },
+            "units": 80,
+            "escape_rate": 0.05,
+            "false_reject_rate": 0.05,
+            "review_rate": 0.2625,
+            "first_pass_auto_decision_rate": 0.7375,
+            "normal_hold_rate": 0.2,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 1,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 0.5
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 52,
+                "FAIL": 1,
+                "REVIEW": 7
+              },
+              "defective": {
+                "PASS": 13,
+                "FAIL": 31,
+                "REVIEW": 16
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.21666666666666667,
+            "false_reject_rate": 0.016666666666666666,
+            "review_rate": 0.19166666666666668,
+            "first_pass_auto_decision_rate": 0.8083333333333333,
+            "normal_hold_rate": 0.13333333333333333,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 1,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 0.5
+          }
+        },
+        "roi_ensemble": {
+          "calibration": {
+            "median": 0.9692645825455584,
+            "mad": 0.03017744852005566,
+            "scale": 0.04474108517583452,
+            "review_raw": 1.0568389911108502,
+            "p99": 1.2089326513331942,
+            "count": 272,
+            "fail_raw": 1.2313031939211114
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 33,
+                "FAIL": 2,
+                "REVIEW": 5
+              },
+              "defective": {
+                "PASS": 2,
+                "FAIL": 24,
+                "REVIEW": 14
+              }
+            },
+            "units": 80,
+            "escape_rate": 0.05,
+            "false_reject_rate": 0.05,
+            "review_rate": 0.2375,
+            "first_pass_auto_decision_rate": 0.7625,
+            "normal_hold_rate": 0.175,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 1,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 0.5
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 50,
+                "FAIL": 1,
+                "REVIEW": 9
+              },
+              "defective": {
+                "PASS": 12,
+                "FAIL": 31,
+                "REVIEW": 17
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.2,
+            "false_reject_rate": 0.016666666666666666,
+            "review_rate": 0.21666666666666667,
+            "first_pass_auto_decision_rate": 0.7833333333333333,
+            "normal_hold_rate": 0.16666666666666666,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 2,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 0.25
+          }
+        },
+        "golden_fusion": {
+          "calibration": {
+            "median": 0.11277525469799606,
+            "mad": 0.06008576389655351,
+            "scale": 0.08908315355303023,
+            "review_raw": 0.4471964577478955,
+            "p99": 0.6812069229007763,
+            "count": 271,
+            "fail_raw": 0.7257484996772915
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 34,
+                "FAIL": 0,
+                "REVIEW": 6
+              },
+              "defective": {
+                "PASS": 2,
+                "FAIL": 19,
+                "REVIEW": 19
+              }
+            },
+            "units": 80,
+            "escape_rate": 0.05,
+            "false_reject_rate": 0.0,
+            "review_rate": 0.3125,
+            "first_pass_auto_decision_rate": 0.6875,
+            "normal_hold_rate": 0.15,
+            "golden_alignment_errors": 4,
+            "defective_escapes_prevented_vs_baseline": 1,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 0.5
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 51,
+                "FAIL": 1,
+                "REVIEW": 8
+              },
+              "defective": {
+                "PASS": 7,
+                "FAIL": 19,
+                "REVIEW": 34
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.11666666666666667,
+            "false_reject_rate": 0.016666666666666666,
+            "review_rate": 0.35,
+            "first_pass_auto_decision_rate": 0.65,
+            "normal_hold_rate": 0.15,
+            "golden_alignment_errors": 7,
+            "defective_escapes_prevented_vs_baseline": 8,
+            "defective_escapes_added_vs_baseline": 1,
+            "paired_escape_one_sided_p": 0.01953125
+          }
+        }
+      },
+      "roi_p90": [
+        12.495900440216065,
+        12.328327083587647,
+        12.176506805419923,
+        12.487065029144286,
+        12.550730228424072,
+        12.407724571228027,
+        12.432513618469239,
+        12.610564041137696,
+        12.43447732925415
+      ],
+      "golden_selected_score": "mean_tolerance_diff",
+      "golden_score_candidates": [
+        {
+          "variant": "mean_tolerance_diff",
+          "threshold": 0.05296445860997599,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04779411764705882,
+          "cross_validated_normal_frr": 0.051470588235294115
+        },
+        {
+          "variant": "max_blob_fraction",
+          "threshold": 0.015836729123203806,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04779411764705882,
+          "cross_validated_normal_frr": 0.05514705882352941
+        },
+        {
+          "variant": "mean_ssim_drop",
+          "threshold": 0.1912393569946289,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04779411764705882,
+          "cross_validated_normal_frr": 0.05514705882352941
+        }
+      ],
+      "golden_normal_calibration": {
+        "median": 0.03136341202237685,
+        "mad": 0.003977231673343559,
+        "scale": 0.005896643678899161,
+        "review_raw": 0.04641713106697572,
+        "p99": 0.062426281827047736,
+        "count": 271
+      },
+      "golden_calibration_alignment_errors": 1
+    },
+    "pcb2": {
+      "split": {
+        "fit": {
+          "normal": 630,
+          "anomalous": 0,
+          "paths_sha256": "7547499012496d65cd946e1c8bae734a3a41f4b4c196bc93dce074fc74d5902c"
+        },
+        "small_normal_calibration": {
+          "normal": 91,
+          "anomalous": 0,
+          "paths_sha256": "7c124b650ce2c2ea62ee7ba9374f2c92aba1e24e11bdabd1d258b2ac47c20998"
+        },
+        "large_normal_calibration": {
+          "normal": 271,
+          "anomalous": 0,
+          "paths_sha256": "4824bc98bc43d57b49a86b16dd0453ba37ba4848cf72d4b0079914c45d76f0fd"
+        },
+        "labeled_validation": {
+          "normal": 40,
+          "anomalous": 40,
+          "paths_sha256": "1ffe64eeddd4efbdf936734ba06ac064b7e9ee2bfa6a66185500370054249f8e"
+        },
+        "held_out_test": {
+          "normal": 60,
+          "anomalous": 60,
+          "paths_sha256": "bccb70c202b6ccfc979b9ab7e43fbac988939172341107c4a9821d4dc5f4fa53"
+        }
+      },
+      "backbone": "resnet18",
+      "backbone_validation_auroc": {
+        "resnet18": 0.90875,
+        "wide_resnet50_2": 0.9075
+      },
+      "golden_fit_images": [
+        "pcb2/Data/Images/Normal/0750.JPG",
+        "pcb2/Data/Images/Normal/0573.JPG",
+        "pcb2/Data/Images/Normal/0949.JPG",
+        "pcb2/Data/Images/Normal/0386.JPG",
+        "pcb2/Data/Images/Normal/0347.JPG",
+        "pcb2/Data/Images/Normal/0850.JPG",
+        "pcb2/Data/Images/Normal/0911.JPG",
+        "pcb2/Data/Images/Normal/0655.JPG",
+        "pcb2/Data/Images/Normal/0899.JPG",
+        "pcb2/Data/Images/Normal/0391.JPG",
+        "pcb2/Data/Images/Normal/0827.JPG",
+        "pcb2/Data/Images/Normal/0891.JPG",
+        "pcb2/Data/Images/Normal/0661.JPG",
+        "pcb2/Data/Images/Normal/0788.JPG",
+        "pcb2/Data/Images/Normal/0877.JPG"
+      ],
+      "validation_nominee": "golden_fusion",
+      "confirmed_variant": null,
+      "methods": {
+        "baseline": {
+          "calibration": {
+            "median": 1.4736415147781372,
+            "mad": 0.028519272804260254,
+            "scale": 0.04228267385959625,
+            "review_raw": 1.5789116621017456,
+            "p99": 1.9205130219459527,
+            "count": 91,
+            "fail_raw": 1.9416543588757509
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 36,
+                "FAIL": 2,
+                "REVIEW": 2
+              },
+              "defective": {
+                "PASS": 6,
+                "FAIL": 15,
+                "REVIEW": 19
+              }
+            },
+            "units": 80,
+            "escape_rate": 0.15,
+            "false_reject_rate": 0.05,
+            "review_rate": 0.2625,
+            "first_pass_auto_decision_rate": 0.7375,
+            "normal_hold_rate": 0.1,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 0,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 1.0
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 55,
+                "FAIL": 0,
+                "REVIEW": 5
+              },
+              "defective": {
+                "PASS": 14,
+                "FAIL": 29,
+                "REVIEW": 17
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.23333333333333334,
+            "false_reject_rate": 0.0,
+            "review_rate": 0.18333333333333332,
+            "first_pass_auto_decision_rate": 0.8166666666666667,
+            "normal_hold_rate": 0.08333333333333333,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 0,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 1.0
+          }
+        },
+        "larger_calibration": {
+          "calibration": {
+            "median": 1.477516770362854,
+            "mad": 0.03377687931060791,
+            "scale": 0.05007760126590728,
+            "review_raw": 1.5819401741027832,
+            "p99": 1.7891098260879523,
+            "count": 271,
+            "fail_raw": 1.814148626720906
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 36,
+                "FAIL": 2,
+                "REVIEW": 2
+              },
+              "defective": {
+                "PASS": 6,
+                "FAIL": 23,
+                "REVIEW": 11
+              }
+            },
+            "units": 80,
+            "escape_rate": 0.15,
+            "false_reject_rate": 0.05,
+            "review_rate": 0.1625,
+            "first_pass_auto_decision_rate": 0.8375,
+            "normal_hold_rate": 0.1,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 0,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 1.0
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 55,
+                "FAIL": 0,
+                "REVIEW": 5
+              },
+              "defective": {
+                "PASS": 15,
+                "FAIL": 35,
+                "REVIEW": 10
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.25,
+            "false_reject_rate": 0.0,
+            "review_rate": 0.125,
+            "first_pass_auto_decision_rate": 0.875,
+            "normal_hold_rate": 0.08333333333333333,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 0,
+            "defective_escapes_added_vs_baseline": 1,
+            "paired_escape_one_sided_p": 1.0
+          }
+        },
+        "roi_ensemble": {
+          "calibration": {
+            "median": 0.9783262091973675,
+            "mad": 0.025372569209297424,
+            "scale": 0.03761737110970436,
+            "review_raw": 1.0465315058493108,
+            "p99": 1.1838459275008464,
+            "count": 271,
+            "fail_raw": 1.2026546130556985
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 34,
+                "FAIL": 2,
+                "REVIEW": 4
+              },
+              "defective": {
+                "PASS": 5,
+                "FAIL": 23,
+                "REVIEW": 12
+              }
+            },
+            "units": 80,
+            "escape_rate": 0.125,
+            "false_reject_rate": 0.05,
+            "review_rate": 0.2,
+            "first_pass_auto_decision_rate": 0.8,
+            "normal_hold_rate": 0.15,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 1,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 0.5
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 54,
+                "FAIL": 0,
+                "REVIEW": 6
+              },
+              "defective": {
+                "PASS": 14,
+                "FAIL": 36,
+                "REVIEW": 10
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.23333333333333334,
+            "false_reject_rate": 0.0,
+            "review_rate": 0.13333333333333333,
+            "first_pass_auto_decision_rate": 0.8666666666666667,
+            "normal_hold_rate": 0.1,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 1,
+            "defective_escapes_added_vs_baseline": 1,
+            "paired_escape_one_sided_p": 0.75
+          }
+        },
+        "golden_fusion": {
+          "calibration": {
+            "median": 0.16926219318419433,
+            "mad": 0.07783601487515468,
+            "scale": 0.11539967565390433,
+            "review_raw": 0.4389726842078639,
+            "p99": 0.7411461432812345,
+            "count": 271,
+            "fail_raw": 0.7988459811081867
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 37,
+                "FAIL": 0,
+                "REVIEW": 3
+              },
+              "defective": {
+                "PASS": 3,
+                "FAIL": 17,
+                "REVIEW": 20
+              }
+            },
+            "units": 80,
+            "escape_rate": 0.075,
+            "false_reject_rate": 0.0,
+            "review_rate": 0.2875,
+            "first_pass_auto_decision_rate": 0.7125,
+            "normal_hold_rate": 0.075,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 4,
+            "defective_escapes_added_vs_baseline": 1,
+            "paired_escape_one_sided_p": 0.1875
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 54,
+                "FAIL": 0,
+                "REVIEW": 6
+              },
+              "defective": {
+                "PASS": 9,
+                "FAIL": 32,
+                "REVIEW": 19
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.15,
+            "false_reject_rate": 0.0,
+            "review_rate": 0.20833333333333334,
+            "first_pass_auto_decision_rate": 0.7916666666666666,
+            "normal_hold_rate": 0.1,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 5,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 0.03125
+          }
+        }
+      },
+      "roi_p90": [
+        1.4056838750839233,
+        1.4207327365875244,
+        1.4272757768630981,
+        1.4410125017166138,
+        1.4601523876190186,
+        1.4570965766906738,
+        1.4381870031356812,
+        1.452614426612854,
+        1.4415931701660156
+      ],
+      "golden_selected_score": "max_blob_fraction",
+      "golden_score_candidates": [
+        {
+          "variant": "mean_tolerance_diff",
+          "threshold": 0.02842813623818484,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04797047970479705,
+          "cross_validated_normal_frr": 0.05166051660516605
+        },
+        {
+          "variant": "max_blob_fraction",
+          "threshold": 0.008646964311797069,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04797047970479705,
+          "cross_validated_normal_frr": 0.04797047970479705
+        },
+        {
+          "variant": "mean_ssim_drop",
+          "threshold": 0.09783530235290527,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04797047970479705,
+          "cross_validated_normal_frr": 0.06273062730627306
+        }
+      ],
+      "golden_normal_calibration": {
+        "median": 0.0035736890793125276,
+        "mad": 0.0013632601392472858,
+        "scale": 0.0020211694824480257,
+        "review_raw": 0.006728662544427674,
+        "p99": 0.013517319575270349,
+        "count": 271
+      },
+      "golden_calibration_alignment_errors": 0
+    },
+    "pcb3": {
+      "split": {
+        "fit": {
+          "normal": 633,
+          "anomalous": 0,
+          "paths_sha256": "2e6f2985219e2f1d19164239314f9ca03a30d93afeebeeada6fa884d23958d51"
+        },
+        "small_normal_calibration": {
+          "normal": 91,
+          "anomalous": 0,
+          "paths_sha256": "bb0c9fdb70264024dd006b8fe2423e64afd5d9cf1e45c89a9a93a58c49658e0f"
+        },
+        "large_normal_calibration": {
+          "normal": 272,
+          "anomalous": 0,
+          "paths_sha256": "e6c2e2a1719cfa323e1d962ada04078f90097e1df54ca20e6a477c391e6293cf"
+        },
+        "labeled_validation": {
+          "normal": 41,
+          "anomalous": 40,
+          "paths_sha256": "3e123d0ba476b254666038c7020ce8ea4493877afa9e7e64efeb8fa3b931aea3"
+        },
+        "held_out_test": {
+          "normal": 60,
+          "anomalous": 60,
+          "paths_sha256": "c03c09b6345122234e63e00c82287c977a48981aedd264dfacfeb5d8f9c4858b"
+        }
+      },
+      "backbone": "resnet18",
+      "backbone_validation_auroc": {
+        "resnet18": 0.9304878048780488,
+        "wide_resnet50_2": 0.927439024390244
+      },
+      "golden_fit_images": [
+        "pcb3/Data/Images/Normal/0298.JPG",
+        "pcb3/Data/Images/Normal/0151.JPG",
+        "pcb3/Data/Images/Normal/0823.JPG",
+        "pcb3/Data/Images/Normal/0213.JPG",
+        "pcb3/Data/Images/Normal/0347.JPG",
+        "pcb3/Data/Images/Normal/0953.JPG",
+        "pcb3/Data/Images/Normal/0384.JPG",
+        "pcb3/Data/Images/Normal/0181.JPG",
+        "pcb3/Data/Images/Normal/0582.JPG",
+        "pcb3/Data/Images/Normal/0202.JPG",
+        "pcb3/Data/Images/Normal/0088.JPG",
+        "pcb3/Data/Images/Normal/0821.JPG",
+        "pcb3/Data/Images/Normal/0433.JPG",
+        "pcb3/Data/Images/Normal/0590.JPG",
+        "pcb3/Data/Images/Normal/0389.JPG"
+      ],
+      "validation_nominee": null,
+      "confirmed_variant": null,
+      "methods": {
+        "baseline": {
+          "calibration": {
+            "median": 1.561308741569519,
+            "mad": 0.052289366722106934,
+            "scale": 0.07752421510219573,
+            "review_raw": 1.6542905569076538,
+            "p99": 1.8679879188537594,
+            "count": 91,
+            "fail_raw": 1.9067500264048571
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 36,
+                "FAIL": 0,
+                "REVIEW": 5
+              },
+              "defective": {
+                "PASS": 5,
+                "FAIL": 18,
+                "REVIEW": 17
+              }
+            },
+            "units": 81,
+            "escape_rate": 0.125,
+            "false_reject_rate": 0.0,
+            "review_rate": 0.2716049382716049,
+            "first_pass_auto_decision_rate": 0.7283950617283951,
+            "normal_hold_rate": 0.12195121951219512,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 0,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 1.0
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 49,
+                "FAIL": 1,
+                "REVIEW": 10
+              },
+              "defective": {
+                "PASS": 11,
+                "FAIL": 24,
+                "REVIEW": 25
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.18333333333333332,
+            "false_reject_rate": 0.016666666666666666,
+            "review_rate": 0.2916666666666667,
+            "first_pass_auto_decision_rate": 0.7083333333333334,
+            "normal_hold_rate": 0.18333333333333332,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 0,
+            "defective_escapes_added_vs_baseline": 0,
+            "paired_escape_one_sided_p": 1.0
+          }
+        },
+        "larger_calibration": {
+          "calibration": {
+            "median": 1.5531543493270874,
+            "mad": 0.05419868230819702,
+            "scale": 0.0803549663901329,
+            "review_raw": 1.6860485672950745,
+            "p99": 1.8687148416042332,
+            "count": 272,
+            "fail_raw": 1.9088923247992997
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 38,
+                "FAIL": 0,
+                "REVIEW": 3
+              },
+              "defective": {
+                "PASS": 8,
+                "FAIL": 18,
+                "REVIEW": 14
+              }
+            },
+            "units": 81,
+            "escape_rate": 0.2,
+            "false_reject_rate": 0.0,
+            "review_rate": 0.20987654320987653,
+            "first_pass_auto_decision_rate": 0.7901234567901234,
+            "normal_hold_rate": 0.07317073170731707,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 0,
+            "defective_escapes_added_vs_baseline": 3,
+            "paired_escape_one_sided_p": 1.0
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 53,
+                "FAIL": 1,
+                "REVIEW": 6
+              },
+              "defective": {
+                "PASS": 14,
+                "FAIL": 23,
+                "REVIEW": 23
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.23333333333333334,
+            "false_reject_rate": 0.016666666666666666,
+            "review_rate": 0.24166666666666667,
+            "first_pass_auto_decision_rate": 0.7583333333333333,
+            "normal_hold_rate": 0.11666666666666667,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 0,
+            "defective_escapes_added_vs_baseline": 3,
+            "paired_escape_one_sided_p": 1.0
+          }
+        },
+        "roi_ensemble": {
+          "calibration": {
+            "median": 0.9716918336069267,
+            "mad": 0.02769712261312174,
+            "scale": 0.041063753986214285,
+            "review_raw": 1.043726147570739,
+            "p99": 1.1608405173556353,
+            "count": 272,
+            "fail_raw": 1.1813723943487424
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 39,
+                "FAIL": 0,
+                "REVIEW": 2
+              },
+              "defective": {
+                "PASS": 6,
+                "FAIL": 19,
+                "REVIEW": 15
+              }
+            },
+            "units": 81,
+            "escape_rate": 0.15,
+            "false_reject_rate": 0.0,
+            "review_rate": 0.20987654320987653,
+            "first_pass_auto_decision_rate": 0.7901234567901234,
+            "normal_hold_rate": 0.04878048780487805,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 2,
+            "defective_escapes_added_vs_baseline": 3,
+            "paired_escape_one_sided_p": 0.8125
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 54,
+                "FAIL": 1,
+                "REVIEW": 5
+              },
+              "defective": {
+                "PASS": 9,
+                "FAIL": 28,
+                "REVIEW": 23
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.15,
+            "false_reject_rate": 0.016666666666666666,
+            "review_rate": 0.23333333333333334,
+            "first_pass_auto_decision_rate": 0.7666666666666667,
+            "normal_hold_rate": 0.1,
+            "golden_alignment_errors": 0,
+            "defective_escapes_prevented_vs_baseline": 4,
+            "defective_escapes_added_vs_baseline": 2,
+            "paired_escape_one_sided_p": 0.34375
+          }
+        },
+        "golden_fusion": {
+          "calibration": {
+            "median": 0.17976040646567604,
+            "mad": 0.0722356586951516,
+            "scale": 0.10709658758143176,
+            "review_raw": 0.46090443398316233,
+            "p99": 0.7564719894822001,
+            "count": 272,
+            "fail_raw": 0.810020283272916
+          },
+          "validation": {
+            "confusion": {
+              "good": {
+                "PASS": 38,
+                "FAIL": 1,
+                "REVIEW": 2
+              },
+              "defective": {
+                "PASS": 13,
+                "FAIL": 9,
+                "REVIEW": 18
+              }
+            },
+            "units": 81,
+            "escape_rate": 0.325,
+            "false_reject_rate": 0.024390243902439025,
+            "review_rate": 0.24691358024691357,
+            "first_pass_auto_decision_rate": 0.7530864197530864,
+            "normal_hold_rate": 0.07317073170731707,
+            "golden_alignment_errors": 3,
+            "defective_escapes_prevented_vs_baseline": 1,
+            "defective_escapes_added_vs_baseline": 9,
+            "paired_escape_one_sided_p": 0.9990234375
+          },
+          "test": {
+            "confusion": {
+              "good": {
+                "PASS": 53,
+                "FAIL": 0,
+                "REVIEW": 7
+              },
+              "defective": {
+                "PASS": 19,
+                "FAIL": 12,
+                "REVIEW": 29
+              }
+            },
+            "units": 120,
+            "escape_rate": 0.31666666666666665,
+            "false_reject_rate": 0.0,
+            "review_rate": 0.3,
+            "first_pass_auto_decision_rate": 0.7,
+            "normal_hold_rate": 0.11666666666666667,
+            "golden_alignment_errors": 6,
+            "defective_escapes_prevented_vs_baseline": 0,
+            "defective_escapes_added_vs_baseline": 8,
+            "paired_escape_one_sided_p": 1.0
+          }
+        }
+      },
+      "roi_p90": [
+        1.447771179676056,
+        1.5253542184829711,
+        1.5398337841033936,
+        1.449794590473175,
+        1.5595951318740844,
+        1.573539960384369,
+        1.4267412662506103,
+        1.5495320558547974,
+        1.5653288960456848
+      ],
+      "golden_selected_score": "max_blob_fraction",
+      "golden_score_candidates": [
+        {
+          "variant": "mean_tolerance_diff",
+          "threshold": 0.036115841807793155,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04779411764705882,
+          "cross_validated_normal_frr": 0.051470588235294115
+        },
+        {
+          "variant": "max_blob_fraction",
+          "threshold": 0.00924182033200473,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04779411764705882,
+          "cross_validated_normal_frr": 0.04411764705882353
+        },
+        {
+          "variant": "mean_ssim_drop",
+          "threshold": 0.12216553092002869,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04779411764705882,
+          "cross_validated_normal_frr": 0.051470588235294115
+        }
+      ],
+      "golden_normal_calibration": {
+        "median": 0.003684683106302834,
+        "mad": 0.0015111033244273138,
+        "scale": 0.0022403617887959354,
+        "review_raw": 0.007048530506767115,
+        "p99": 0.019507467916429606,
+        "count": 272
+      },
+      "golden_calibration_alignment_errors": 0
+    }
+  }
+}
