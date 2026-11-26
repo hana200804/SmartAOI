@@ -39,7 +39,7 @@ Mỗi worker thêm một mục cho tài nguyên mình đưa vào. Dataset không
 
 ## SolDef_AI
 
-- Nguồn phân phối Kaggle ghi GPL-3.0 theo thông tin của mục dữ liệu. Endpoint ẩn danh trả HTTP 404 trong lần kiểm tra tại máy, nên chưa đối chiếu được nội dung giấy phép trong ZIP. [Mục dữ liệu Kaggle](https://www.kaggle.com/datasets/mauriziocalabrese/soldef-ai-pcb-dataset-for-defect-detection)
+- Giấy phép GPL-3.0, xác nhận ngày 2026-11-26 qua metadata của Kaggle API (`kaggle datasets metadata`, trường `licenses`). Tải ẩn danh trả HTTP 404, nên dữ liệu chỉ được dùng bên trong kernel Kaggle (gắn trực tiếp vào kernel) và không được đưa vào repo. Trọng số `soldef_yolo11n` huấn luyện từ dữ liệu này nằm ngoài Git; nếu phân phối lại trọng số, cần xem xét điều kiện GPL-3.0 và trích dẫn bài báo. [Mục dữ liệu Kaggle](https://www.kaggle.com/datasets/mauriziocalabrese/soldef-ai-pcb-dataset-for-defect-detection)
 - Fontana, G., Calabrese, M., Agnusdei, L., Papadia, G. và Del Prete, A. (2024). *SolDef_AI: An Open Source PCB Dataset for Mask R-CNN Defect Detection in Soldering Processes of Electronic Components*. Journal of Manufacturing and Materials Processing, 8(3), 117. Dòng bản quyền của bài báo ghi CC BY 4.0 cho bài báo. Đối chiếu điều khoản của bản dữ liệu Kaggle cụ thể trước khi phân phối lại. [Bài báo và điều khoản CC BY](https://doi.org/10.3390/jmmp8030117)
 
 ## Ultralytics pretrained weights

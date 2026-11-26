@@ -1,8 +1,8 @@
 # Đánh giá detector YOLO trên DeepPCB
 
-Kết quả từ lần **huấn luyện đầy đủ 120 epoch trên Kaggle** (GPU Tesla T4, Python 3.13, ultralytics 8.4.218, ảnh 640, batch 8, seed 1234). Huấn luyện ba model YOLO11n, YOLOv8n, YOLO11s với giao thức `official` và YOLO11n, YOLOv8n với giao thức `group_holdout`. Cả 5 model được đánh giá lại bằng ONNX trên máy phát triển (Python 3.12, CPU) và cho số đo **trùng khớp hoàn toàn** với lần chạy trên Kaggle. [Cách huấn luyện](../TRAINING.md) · [Trạng thái từng bước của kernel](../../benchmarks/reports/kaggle/kernel_status_run1.json)
+Kết quả từ lần **huấn luyện đầy đủ 120 epoch trên Kaggle** (GPU Tesla T4, Python 3.13, ultralytics 8.4.218, ảnh 640, batch 8, seed 1234). Huấn luyện ba model YOLO11n, YOLOv8n, YOLO11s với cả hai giao thức `official` và `group_holdout`. Cả 6 model được đánh giá lại bằng ONNX trên máy phát triển (Python 3.12, CPU) và cho số đo **trùng khớp hoàn toàn** với lần chạy trên Kaggle. [Cách huấn luyện](../TRAINING.md) · [Trạng thái kernel lần 1](../../benchmarks/reports/kaggle/kernel_status_run1.json) · [lần chạy bù](../../benchmarks/reports/kaggle/kernel_status_rerun.json)
 
-<!-- RERUN -->
+Lần chạy đầu gặp lỗi GPU của Kaggle (`CUDA error: unspecified launch failure`) ở epoch 71 của YOLO11s `group_holdout`. Model này và SolDef_AI được chạy lại trọn vẹn trong một kernel riêng.
 
 ## Kiểm toán dữ liệu
 
@@ -37,7 +37,7 @@ Script tính dHash 64 bit cho tất cả ảnh kiểm tra và đếm các cặp 
   --output evaluation/reports/detection_deeppcb_yolo11n_official.json
 ```
 
-ONNX dùng `DetectorInspector.inspect()` và CPUExecutionProvider. Điểm vận hành dùng confidence ≥ 0,25, ghép một-một đúng lớp với IoU ≥ 0,50. AP dùng dự đoán từ confidence 0,001 và nội suy 101 điểm. Ảnh mẫu tốt (template DeepPCB, không lỗi) bị tính là **loại oan** khi detector trả ít nhất một dự đoán trên ngưỡng. Trên Kaggle, checkpoint PyTorch CUDA chấm cùng quy tắc và lệch ONNX tối đa 4,3e-07 mAP@50. [JSON YOLO11n](../../evaluation/reports/detection_deeppcb_yolo11n_official.json) · [YOLOv8n](../../evaluation/reports/detection_deeppcb_yolov8n_official.json) · [YOLO11s](../../evaluation/reports/detection_deeppcb_yolo11s_official.json) · [YOLO11n holdout](../../evaluation/reports/detection_deeppcb_yolo11n_group_holdout.json) · [YOLOv8n holdout](../../evaluation/reports/detection_deeppcb_yolov8n_group_holdout.json)
+ONNX dùng `DetectorInspector.inspect()` và CPUExecutionProvider. Điểm vận hành dùng confidence ≥ 0,25, ghép một-một đúng lớp với IoU ≥ 0,50. AP dùng dự đoán từ confidence 0,001 và nội suy 101 điểm. Ảnh mẫu tốt (template DeepPCB, không lỗi) bị tính là **loại oan** khi detector trả ít nhất một dự đoán trên ngưỡng. Trên Kaggle, checkpoint PyTorch CUDA chấm cùng quy tắc và lệch ONNX tối đa 4,3e-07 mAP@50. [JSON YOLO11n](../../evaluation/reports/detection_deeppcb_yolo11n_official.json) · [YOLOv8n](../../evaluation/reports/detection_deeppcb_yolov8n_official.json) · [YOLO11s](../../evaluation/reports/detection_deeppcb_yolo11s_official.json) · [YOLO11n holdout](../../evaluation/reports/detection_deeppcb_yolo11n_group_holdout.json) · [YOLOv8n holdout](../../evaluation/reports/detection_deeppcb_yolov8n_group_holdout.json) · [YOLO11s holdout](../../evaluation/reports/detection_deeppcb_yolo11s_group_holdout.json)
 
 | Model | Giao thức | Ảnh test | mAP@50 | mAP@50:95 | Precision | Recall | F1 | Mẫu tốt bị loại oan |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -46,8 +46,9 @@ ONNX dùng `DetectorInspector.inspect()` và CPUExecutionProvider. Điểm vận
 | YOLO11s | `official` | 500 | 0,9638 | 0,7848 | 0,8870 | 0,9777 | 0,9302 | 179 / 500 (35,8%) |
 | YOLO11n | `group_holdout` | 300 | 0,9749 | 0,7574 | 0,8150 | 0,9875 | 0,8930 | 196 / 300 (65,3%) |
 | YOLOv8n | `group_holdout` | 300 | 0,9706 | 0,7260 | 0,8644 | 0,9865 | 0,9214 | 131 / 300 (43,7%) |
+| YOLO11s | `group_holdout` | 300 | 0,9285 | 0,7268 | 0,5576 | 0,9870 | 0,7126 | 284 / 300 (94,7%) |
 
-So với bản chạy thử 4 epoch (mAP@50 0,8868, loại oan 52,40% — [JSON](../../evaluation/reports/detection_deeppcb_smoke.json)), huấn luyện đầy đủ nâng mAP@50 lên 0,96–0,97 và giảm loại oan, nhưng **ở ngưỡng 0,25 vẫn loại oan 30–65% bo tốt**. Ngưỡng này không dùng được cho trạm thật. Hai giao thức có tập test khác nhau (500 và 300 ảnh), nên không so trực tiếp số tuyệt đối giữa hai nhóm dòng.
+So với bản chạy thử 4 epoch (mAP@50 0,8868, loại oan 52,40% — [JSON](../../evaluation/reports/detection_deeppcb_smoke.json)), huấn luyện đầy đủ nâng mAP@50 lên 0,93–0,97, nhưng **ở ngưỡng 0,25 vẫn loại oan 30–95% bo tốt**. YOLO11s `group_holdout` kém nhất: precision 0,5576 và loại oan 94,7% trên thiết kế bo chưa thấy khi học, nên model lớn hơn không tổng quát tốt hơn ở đây. Ngưỡng này không dùng được cho trạm thật. Hai giao thức có tập test khác nhau (500 và 300 ảnh), nên không so trực tiếp số tuyệt đối giữa hai nhóm dòng.
 
 ## Chọn ngưỡng vận hành trên tập validation
 
@@ -67,6 +68,7 @@ Trạm ra quyết định theo **ảnh**: chỉ cần một dự đoán qua ngư
 | YOLO11s | `official` | 0,85 | 1 / 100 (1,0%) | 4 / 100 (4,0%) | 4 / 500 (0,8%) | 21 / 500 (4,2%) | 0,5315 | 0,9586 |
 | YOLO11n | `group_holdout` | 0,80 | 0 / 120 (0,0%) | 24 / 120 (20,0%) | 0 / 300 (0,0%) | 24 / 300 (8,0%) | 0,8669 | 0,9841 |
 | YOLOv8n | `group_holdout` | 0,85 | 0 / 120 (0,0%) | 11 / 120 (9,2%) | 1 / 300 (0,3%) | 32 / 300 (10,7%) | 0,7266 | 0,9760 |
+| YOLO11s | `group_holdout` | 0,80 | 0 / 120 (0,0%) | 49 / 120 (40,8%) | 0 / 300 (0,0%) | 51 / 300 (17,0%) | 0,6779 | 0,9565 |
 
 Đường quét trên validation của YOLO11n `official`:
 
@@ -74,6 +76,8 @@ Trạm ra quyết định theo **ảnh**: chỉ cần một dự đoán qua ngư
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Ảnh lỗi bị lọt (/100) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 69 | 100 |
 | Mẫu tốt bị loại oan (/100) | 32 | 29 | 27 | 27 | 22 | 19 | 18 | 17 | 14 | 11 | 10 | 8 | 7 | 3 | 0 |
+
+**Model chọn cho SmartAOI: YOLO11n `official` ở ngưỡng 0,80.** Model này có tỷ lệ loại oan trên test thấp nhất (4,0%), nhỏ nhất trong ba model, và recall theo hộp cao hơn YOLO11s ở cùng mức loại oan. Trên giao thức `group_holdout`, cùng kiến trúc ở ngưỡng 0,80 loại oan 8,0%, nên với thiết kế bo mới cần chờ số loại oan cao hơn.
 
 Đọc kết quả cho đúng:
 - Với YOLO11n `official` ở ngưỡng 0,80, loại oan trên test giảm từ 30,0% xuống **4,0%**, ảnh lỗi bị lọt 2/500 (0,4%).
@@ -141,4 +145,32 @@ Cùng tập test `official`, bỏ lớp khi ghép hộp một-một theo IoU gi�
 
 YOLO11n và Golden `orb` (hộp theo nhãn) có F1 gần nhau. Golden không cần dữ liệu lỗi có nhãn nhưng cần ảnh mẫu và căn chỉnh. YOLO cần nhãn nhưng cho tên lớp lỗi. Tỷ lệ loại oan chưa so trực tiếp được: Golden dùng mẫu tốt **mô phỏng** bằng nhiễu tổng hợp, YOLO dùng template DeepPCB. Kết quả chỉ bao phủ PCB trần (DeepPCB).
 
-<!-- SOLDEF -->
+## SolDef_AI — mối hàn linh kiện SMT
+
+```bash
+# Trên Kaggle (dataset gắn trực tiếp vào kernel): training/kaggle/kaggle_train.py
+.venv/bin/python -m scripts.prepare_soldef_yolo --source <thư mục SolDef_AI>
+.venv/bin/python -m training.train_yolo training/configs/deeppcb_yolo11n.yaml \
+  --data datasets/processed/soldef_yolo/data.yaml --device 0 --name soldef_yolo11n
+.venv/bin/python -m evaluation.detection_eval --data datasets/processed/soldef_yolo/data.yaml \
+  --onnx models/soldef_yolo11n.onnx --pt models/soldef_yolo11n.pt --pt-device 0 \
+  --output evaluation/reports/detection_soldef_yolo11n.json
+```
+
+SolDef_AI là ảnh chụp linh kiện SMT đã hàn, gần nhất với dây chuyền lắp ráp trong các dataset công khai đã dùng. Giấy phép trên Kaggle là GPL-3.0. YOLO11n được huấn luyện 120 epoch trên T4 với cùng cấu hình DeepPCB. Sau chuyển đổi LabelMe có 308 / 34 / 86 ảnh cho train / val / test và 5 lớp nhãn: `exc_solder`, `good`, `no_good`, `poor_solder`, `spike`. `good` là **nhãn mối hàn đạt**, không phải ảnh bo tốt riêng, nên báo cáo không có tỷ lệ loại oan. [JSON đánh giá](../../evaluation/reports/detection_soldef_yolo11n.json) · [JSON kiểm toán dữ liệu](../../evaluation/reports/detection_soldef_data_audit.json)
+
+| Lớp | Số hộp test | AP@50 | AP@50:95 | Precision | Recall |
+|---|---:|---:|---:|---:|---:|
+| exc_solder | 37 | 0,9009 | 0,7580 | 0,8293 | 0,9189 |
+| good | 36 | 0,6224 | 0,5669 | 0,6667 | 0,7222 |
+| no_good | 25 | 0,7221 | 0,7068 | 0,7692 | 0,8000 |
+| poor_solder | 7 | 0,8114 | 0,5035 | 0,5385 | 1,0000 |
+| spike | 30 | 0,8385 | 0,5048 | 0,7742 | 0,8000 |
+
+Tất cả lớp: mAP@50 **0,7791**, mAP@50:95 0,6080. Ở confidence 0,25: precision 0,7400, recall 0,8222. 78/86 ảnh test có ít nhất một phát hiện đúng.
+
+Giới hạn quan trọng:
+- **Chia tập theo ảnh, có thể rò rỉ.** Mỗi linh kiện được chụp từ ba góc, nhưng dữ liệu không ghi mã bo hay mã linh kiện. Script chia theo ảnh (`soldef_image_split`), nên các góc chụp của cùng linh kiện có thể nằm cả ở train lẫn test. Kiểm toán dHash còn tìm thấy 2 cặp gần trùng giữa train và test. Số đo có thể lạc quan.
+- Tập test nhỏ: `poor_solder` chỉ có 7 hộp, nên AP từng lớp dao động mạnh.
+- Lớp `good` có AP@50 thấp nhất (0,6224): model khó phân biệt mối hàn đạt với lỗi. Muốn dùng ở trạm, cần quy tắc riêng cho `good` trong Decision Engine.
+

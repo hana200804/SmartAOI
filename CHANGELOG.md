@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## [0.2.0] - 2026-11-26
+
+### Thêm mới
+- Huấn luyện đầy đủ 120 epoch trên Kaggle T4: YOLO11n, YOLOv8n, YOLO11s × giao thức `official`/`group_holdout`, và YOLO11n trên SolDef_AI (mối hàn SMT). Kernel `training/kaggle/kaggle_train.py`.
+- `evaluation/detection_threshold_sweep.py`: chọn ngưỡng vận hành trên validation, chấm test một lần.
+- Benchmark độ trễ YOLO11n trên máy phát triển.
+
+### Sửa lỗi
+- Kernel Kaggle chỉ nhận mã nguồn từ dataset đã ghim (security review); chấp nhận bản zip đã được Kaggle giải nén.
+
 ## [0.1.0] - 2026-11-26
 
 ### Thêm mới

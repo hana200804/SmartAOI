@@ -2,8 +2,8 @@
 
 Ký hiệu: ✅ xong & đã kiểm chứng · 🟡 làm một phần · ⬜ chưa làm · ❌ bị chặn (ghi lý do)
 
-Trạng thái chốt ngày 2026-11-26 (nhánh `feat/phase7-8-polish-docs`).
-Kiểm chứng cuối của coordinator: `QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q` → **331 passed**;
+Trạng thái chốt ngày 2026-11-26 (nhánh `feat/kaggle-training`, sau khi huấn luyện đầy đủ trên Kaggle).
+Kiểm chứng cuối của coordinator: `QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q` → **333 passed**;
 `ruff check .` và `ruff format --check .` sạch; ~21.500 dòng Python, 260 file trong git.
 
 ## Môi trường (đo 2026-11-25)
@@ -16,7 +16,7 @@ Python 3.12 (uv, hardlink từ cache): torch 2.15.0+cu132, ultralytics 8.4.218, 
 |---:|---|---|---|
 | 1 | Khảo sát, kiến trúc, hợp đồng interface | ✅ | `docs/ARCHITECTURE.md`, `AGENTS.md`, `core/models.py` |
 | 2 | Golden sample (OpenCV), Decision Engine, recipe, DB | ✅ | `docs/reports/GOLDEN_EVAL.md`, `docs/DATABASE.md` |
-| 3 | DeepPCB → YOLO, script huấn luyện, notebook Colab, ONNX | 🟡 | pipeline chạy đầu-cuối; **chỉ huấn luyện thử 4 epoch** — huấn luyện đầy đủ chờ Colab |
+| 3 | DeepPCB → YOLO, huấn luyện, Kaggle/Colab, ONNX | ✅ | huấn luyện đầy đủ 120 epoch trên Kaggle T4: 6 model DeepPCB + YOLO11n SolDef_AI — `docs/reports/DETECTION_EVAL.md` |
 | 4 | Anomaly (PatchCore/PaDiM, VisA PCB1–4), OCR | ✅ | `docs/reports/ANOMALY_EVAL.md`, `docs/OCR.md` |
 | 5 | GUI HMI 11 màn hình, dashboard, lịch sử, xuất báo cáo | ✅ | `assets/screenshots/` (22 ảnh chụp từ app thật, VI/EN) |
 | 6 | Camera adapter, PLC simulator Modbus TCP, station, dây chuyền demo | ✅ | `docs/PLC_INTERFACE.md`, test tích hợp đầu-cuối |
@@ -32,7 +32,10 @@ Python 3.12 (uv, hardlink từ cache): torch 2.15.0+cu132, ultralytics 8.4.218, 
 | PatchCore WRN50 trên VisA (AUROC ảnh) | PCB1 0,942 · PCB2 0,919 · PCB3 0,935 · PCB4 0,991 | `evaluation/reports/anomaly_visa.json` |
 | Ablation memory bank PatchCore | AUROC ảnh trung bình 0,858 → 0,923 | `anomaly_visa_ablation.json` |
 | Điểm vận hành cấp dây chuyền VisA (DecisionEngine thật) | tỷ lệ lọt lỗi PCB1–4: 12% / 20% / 22% / 2% | `anomaly_line_operating_point.json` |
-| YOLO11n **chạy thử 4 epoch** (ONNX, DeepPCB test) | mAP50 0,887 · recall 0,878 · **loại oan 52,4%** template tốt | `detection_deeppcb_smoke.json` |
+| YOLO11n 120 epoch (ONNX, DeepPCB `official` test) | mAP50 0,9674 · ở ngưỡng 0,25 **loại oan 30,0%** mẫu tốt | `detection_deeppcb_yolo11n_official.json` |
+| YOLO11n, ngưỡng 0,80 chọn trên validation | test: loại oan 4,0% · 2/500 ảnh lỗi bị lọt · recall hộp 0,7666 | `detection_threshold_deeppcb_yolo11n_official.json` |
+| YOLO11n SolDef_AI (mối hàn SMT, chia theo ảnh — có thể rò rỉ) | mAP50 0,7791 trên 86 ảnh test | `detection_soldef_yolo11n.json` |
+| Độ trễ YOLO11n 640 px trên máy phát triển | P95 74,27 ms ONNX CPU · 13,94 ms PyTorch CUDA | `detector_benchmark_yolo11n_official.json` |
 | OCR trên nhãn **tổng hợp** | QR 80,3% · EAN-13 57,5% · serial OCR 89,6% | `ocr_synthetic.json` |
 | Soak 10 phút (DeepPCB, VisA CUDA) + 5 phút tiêm lỗi | 745/744/372 part khớp PLC = station = DB; 0 timeout; 0 PASS khi lỗi camera; không thấy RSS tăng sau khởi động | `benchmarks/reports/soak_*.json` |
 | Độ trễ trigger → PLC nhận (P95) | ~207 ms (golden CPU / PatchCore CUDA) — **chưa đạt** < 100 ms | `benchmarks/reports/e2e_latency.json` |
@@ -45,19 +48,20 @@ Python 3.12 (uv, hardlink từ cache): torch 2.15.0+cu132, ultralytics 8.4.218, 
 | Phần mềm khởi động | ✅ | `python -m app.gui.main`, `python -m app.cli demo …` |
 | Pipeline kiểm tra ảnh thật hoạt động | ✅ | golden + anomaly + OCR + detector ONNX |
 | Phát hiện / định vị lỗi | ✅ | bounding box, heatmap, contour |
-| Kết quả đánh giá từ dữ liệu phù hợp | ✅ | DeepPCB, VisA (công khai); YOLO mới smoke |
+| Kết quả đánh giá từ dữ liệu phù hợp | ✅ | DeepPCB, VisA, SolDef_AI (công khai); YOLO huấn luyện đầy đủ |
 | Decision Engine đúng | ✅ | test theo bảng quyết định + fail-safe NaN |
 | Nguồn ảnh mô phỏng | ✅ | `DatasetConveyorSource`, có tiêm lỗi |
 | PLC Simulator | ✅ | Modbus TCP, handshake, heartbeat, chống trùng theo phiên |
 | DB lưu & truy xuất | ✅ | SQLite, truy xuất theo serial, audit log |
 | Dashboard dữ liệu thật | ✅ | KPI, FPY, Pareto, xu hướng theo giờ VN |
-| Test cốt lõi qua | ✅ | 331 passed |
+| Test cốt lõi qua | ✅ | 333 passed |
 | Chế độ demo dễ dùng | ✅ | `scripts/setup.sh`, `app.cli demo`, GUI `--start-line` |
 | Tài liệu kỹ thuật | ✅ | 17 tài liệu + 6 báo cáo đánh giá |
 | Ghi rõ phần chưa xong | ✅ | mục dưới + `docs/LIMITATIONS.md` |
 
 ## Chưa hoàn thành / hạn chế quan trọng
-- ⬜ **Huấn luyện YOLO đầy đủ** (DeepPCB, SolDef_AI) trên Colab — notebook `training/colab/SmartAOI_Train_Colab.ipynb` đã sẵn; SolDef_AI cần tài khoản Kaggle (tải ẩn danh trả 404).
+- 🟡 **Detector YOLO chưa đủ để tự cho PASS:** ở ngưỡng 0,80 loại oan 4,0% nhưng sót ~23% hộp lỗi; validation chỉ 100 mẫu tốt. Recipe demo vẫn tắt detector (`configs/recipes/deeppcb_demo.yaml`).
+- 🟡 SolDef_AI chia theo ảnh (không có mã bo, mỗi linh kiện 3 góc chụp) → số đo có thể lạc quan; chưa có ảnh bo tốt riêng để đo loại oan.
 - ⬜ Camera công nghiệp, PLC thật, MES/OPC UA, PostgreSQL chạy thật: chưa thử (chỉ có adapter/khung).
 - ⬜ Data Matrix chưa hỗ trợ; barcode EAN-13 yếu (57,5% trên nhãn tổng hợp).
 - 🟡 Tỷ lệ lọt lỗi anomaly 12–22% (PCB1–3) → chưa đủ để PASS tự động; cần dữ liệu dây chuyền có nhãn.
@@ -77,6 +81,8 @@ Python 3.12 (uv, hardlink từ cache): torch 2.15.0+cu132, ultralytics 8.4.218, 
 9. **Race khi dừng dây chuyền:** sản phẩm hoàn tất sau `stop()` (test flaky) → `stop()` chờ sản phẩm đang xử lý.
 10. **KPI:** lượt/giờ ngoại suy từ 9 giây; xu hướng theo UTC → chỉ tính khi ≥ 10 phút; giờ địa phương cấu hình được.
 11. **Test flaky float32:** batch vs đơn lệch 1e-5 do kernel → dung sai 1e-4 có ghi chú.
+12. **Lỗi GPU Kaggle giữa chừng** (`CUDA unspecified launch failure`) làm hỏng 2 bước → kernel ghi trạng thái từng bước, đóng gói kết quả sau mỗi model, chạy lại riêng bước lỗi.
+13. **Kernel có thể chạy mã từ dataset khác** (security review) → ghim nguồn mã vào đúng dataset `smartaoi-code`; sửa thêm vì Kaggle tự giải nén zip.
 
 ## Phiên làm việc sau
-Đọc `AGENTS.md` (luật + phân công), `ROADMAP.md` (việc tiếp theo), mục "Chưa hoàn thành" ở trên. PR #1 (GĐ 2–6) chờ người dùng merge; GĐ 7–8 trên nhánh `feat/phase7-8-polish-docs`.
+Đọc `AGENTS.md` (luật + phân công), `ROADMAP.md` (việc tiếp theo), mục "Chưa hoàn thành" ở trên. PR #1, #2 đã merge vào `main`; kết quả huấn luyện Kaggle trên nhánh `feat/kaggle-training`.
