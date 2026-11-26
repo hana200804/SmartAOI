@@ -1,0 +1,774 @@
+{
+  "command": [
+    "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/.venv/bin/python",
+    "-m",
+    "evaluation.detection_eval",
+    "--data",
+    "datasets/processed/deeppcb_yolo/official/data.yaml",
+    "--onnx",
+    "models/deeppcb_yolo11n_smoke.onnx",
+    "--pt",
+    "models/deeppcb_yolo11n_smoke.pt",
+    "--pt-device",
+    "0",
+    "--output",
+    "evaluation/reports/detection_deeppcb_smoke.json"
+  ],
+  "data": "datasets/processed/deeppcb_yolo/official/data.yaml",
+  "dataset": {
+    "protocol": "official",
+    "input_mode": "test",
+    "seed": 1234
+  },
+  "training_run": {
+    "model": "yolo11n.pt",
+    "dataset": {
+      "protocol": "official",
+      "input_mode": "test"
+    },
+    "local_short_run": true,
+    "process_argv": [
+      "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/training/train_yolo.py",
+      "training/configs/deeppcb_yolo11n.yaml",
+      "--smoke",
+      "--batch",
+      "4",
+      "--workers",
+      "1",
+      "--device",
+      "0",
+      "--export"
+    ],
+    "training": {
+      "task": "detect",
+      "mode": "train",
+      "model": "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/models/yolo11n.pt",
+      "data": "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/datasets/processed/deeppcb_yolo/official/data.yaml",
+      "epochs": 4,
+      "time": null,
+      "patience": 100,
+      "batch": 4,
+      "imgsz": 640,
+      "save": true,
+      "save_period": -1,
+      "cache": false,
+      "device": "0",
+      "workers": 1,
+      "project": "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/runs/detect",
+      "name": "deeppcb_yolo11n_smoke",
+      "exist_ok": false,
+      "pretrained": true,
+      "cls_remap": true,
+      "optimizer": "AdamW",
+      "verbose": true,
+      "seed": 1234,
+      "deterministic": true,
+      "single_cls": false,
+      "rect": false,
+      "cos_lr": false,
+      "close_mosaic": 1,
+      "resume": false,
+      "amp": true,
+      "fraction": 1.0,
+      "profile": false,
+      "freeze": null,
+      "multi_scale": 0.0,
+      "compile": false,
+      "channels_last": null,
+      "overlap_mask": true,
+      "mask_ratio": 4,
+      "dropout": 0.0,
+      "val": true,
+      "split": "val",
+      "save_json": false,
+      "conf": null,
+      "iou": null,
+      "max_det": 300,
+      "quantize": null,
+      "dnn": false,
+      "plots": true,
+      "nms": null,
+      "tile": false,
+      "tile_overlap": 0.2,
+      "source": null,
+      "vid_stride": 1,
+      "stream_buffer": false,
+      "visualize": false,
+      "augment": false,
+      "agnostic_nms": false,
+      "classes": null,
+      "retina_masks": false,
+      "embed": null,
+      "show": false,
+      "save_frames": false,
+      "save_txt": false,
+      "save_conf": false,
+      "save_crop": false,
+      "show_labels": true,
+      "show_conf": true,
+      "show_boxes": true,
+      "line_width": null,
+      "format": "torchscript",
+      "optimize": false,
+      "dynamic": false,
+      "simplify": true,
+      "opset": null,
+      "workspace": null,
+      "lr0": 0.001,
+      "lrf": 0.01,
+      "momentum": 0.937,
+      "weight_decay": 0.0005,
+      "warmup_epochs": 3.0,
+      "warmup_momentum": 0.8,
+      "warmup_bias_lr": 0.1,
+      "distill_model": null,
+      "dis": 6.0,
+      "box": 7.5,
+      "cls": 0.5,
+      "cls_pw": 0.0,
+      "dfl": 1.5,
+      "pose": 12.0,
+      "kobj": 1.0,
+      "rle": 1.0,
+      "angle": 1.0,
+      "dlog": 1.0,
+      "dgrad": 0.5,
+      "dlam": 1.0,
+      "nbs": 64,
+      "hsv_h": 0.0,
+      "hsv_s": 0.0,
+      "hsv_v": 0.0,
+      "degrees": 0.0,
+      "translate": 0.05,
+      "scale": 0.15,
+      "shear": 0.0,
+      "perspective": 0.0,
+      "flipud": 0.5,
+      "fliplr": 0.5,
+      "bgr": 0.0,
+      "mosaic": 1.0,
+      "mixup": 0.0,
+      "cutmix": 0.0,
+      "copy_paste": 0.0,
+      "copy_paste_mode": "flip",
+      "auto_augment": "randaugment",
+      "erasing": 0.4,
+      "cfg": null,
+      "tracker": "tracktrack.yaml",
+      "save_dir": "/home/hau/M\u00e0n h\u00ecnh n\u1ec1n/Quanta/SmartAOI/runs/detect/deeppcb_yolo11n_smoke"
+    },
+    "environment": {
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+      "python": "3.12.15",
+      "ultralytics": "8.4.218",
+      "torch": "2.15.0+cu132",
+      "cuda": "13.2",
+      "device": "cuda:0",
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+    }
+  },
+  "test_images": 500,
+  "arguments": {
+    "imgsz": 640,
+    "operating_conf": 0.25,
+    "ap_min_conf": 0.001,
+    "nms_iou": 0.5,
+    "operating_match_iou_min": 0.5,
+    "tile": null,
+    "threads": 2
+  },
+  "environment": {
+    "python": "3.12.15",
+    "onnxruntime": "1.32.0"
+  },
+  "onnx_inspector": {
+    "model": "deeppcb_yolo11n_smoke.onnx+dd86b5f3745e",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "ap": {
+      "map50": 0.8867587173480825,
+      "map50_95": 0.6355769248323128,
+      "per_class": {
+        "open": {
+          "instances": 659,
+          "ap50": 0.8988026388660871,
+          "ap50_95": 0.5605703664643964
+        },
+        "short": {
+          "instances": 478,
+          "ap50": 0.6804862050628564,
+          "ap50_95": 0.42365133533557975
+        },
+        "mousebite": {
+          "instances": 586,
+          "ap50": 0.9112246373346945,
+          "ap50_95": 0.6179409154847442
+        },
+        "spur": {
+          "instances": 483,
+          "ap50": 0.9081832184200894,
+          "ap50_95": 0.6156430058713404
+        },
+        "spurious_copper": {
+          "instances": 464,
+          "ap50": 0.9650571580669076,
+          "ap50_95": 0.8170264817194799
+        },
+        "pin_hole": {
+          "instances": 470,
+          "ap50": 0.9567984463378602,
+          "ap50_95": 0.7786294441183353
+        }
+      }
+    },
+    "operating": {
+      "tp": 2758,
+      "fp": 891,
+      "fn": 382,
+      "precision": 0.7558235132913127,
+      "recall": 0.878343949044586,
+      "f1": 0.8124907939313596,
+      "per_class": {
+        "open": {
+          "tp": 575,
+          "fp": 102,
+          "fn": 84,
+          "precision": 0.8493353028064993,
+          "recall": 0.8725341426403642,
+          "f1": 0.8607784431137725
+        },
+        "short": {
+          "tp": 348,
+          "fp": 324,
+          "fn": 130,
+          "precision": 0.5178571428571429,
+          "recall": 0.7280334728033473,
+          "f1": 0.6052173913043478
+        },
+        "mousebite": {
+          "tp": 527,
+          "fp": 186,
+          "fn": 59,
+          "precision": 0.7391304347826086,
+          "recall": 0.8993174061433447,
+          "f1": 0.8113933795227097
+        },
+        "spur": {
+          "tp": 412,
+          "fp": 64,
+          "fn": 71,
+          "precision": 0.865546218487395,
+          "recall": 0.8530020703933747,
+          "f1": 0.8592283628779979
+        },
+        "spurious_copper": {
+          "tp": 442,
+          "fp": 52,
+          "fn": 22,
+          "precision": 0.8947368421052632,
+          "recall": 0.9525862068965517,
+          "f1": 0.9227557411273486
+        },
+        "pin_hole": {
+          "tp": 454,
+          "fp": 163,
+          "fn": 16,
+          "precision": 0.7358184764991896,
+          "recall": 0.9659574468085106,
+          "f1": 0.8353265869365225
+        }
+      },
+      "golden_comparison_localization": {
+        "strict_iou_above": 0.33,
+        "tp": 2881,
+        "fp": 768,
+        "fn": 259,
+        "precision": 0.789531378459852,
+        "recall": 0.9175159235668789,
+        "f1": 0.848725880100162,
+        "localized_images": 500,
+        "localized_image_rate": 1.0
+      },
+      "confusion_matrix": {
+        "rows": "truth",
+        "columns": "prediction",
+        "labels": [
+          "open",
+          "short",
+          "mousebite",
+          "spur",
+          "spurious_copper",
+          "pin_hole",
+          "background"
+        ],
+        "values": [
+          [
+            552,
+            2,
+            46,
+            2,
+            8,
+            0,
+            49
+          ],
+          [
+            7,
+            342,
+            4,
+            11,
+            1,
+            4,
+            109
+          ],
+          [
+            6,
+            0,
+            512,
+            7,
+            1,
+            16,
+            44
+          ],
+          [
+            2,
+            5,
+            25,
+            399,
+            6,
+            0,
+            46
+          ],
+          [
+            2,
+            1,
+            3,
+            0,
+            442,
+            1,
+            15
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            0,
+            452,
+            14
+          ],
+          [
+            108,
+            321,
+            120,
+            57,
+            36,
+            144,
+            0
+          ]
+        ]
+      },
+      "image_level": {
+        "defective_images": 500,
+        "images_with_correct_detection": 500,
+        "images_with_any_prediction": 500,
+        "detection_rate": 1.0,
+        "missed_image_rate": 0.0,
+        "missed_defect_rate": 0.12165605095541401
+      },
+      "error_examples": {
+        "missed_images": [],
+        "class_substitutions": [
+          {
+            "image": "group12000_12000001",
+            "expected": "open",
+            "predicted": "mousebite",
+            "iou": 0.6647173489278753,
+            "confidence": 0.3847258985042572
+          },
+          {
+            "image": "group12000_12000017",
+            "expected": "spur",
+            "predicted": "spurious_copper",
+            "iou": 0.9030910609857978,
+            "confidence": 0.713218629360199
+          },
+          {
+            "image": "group12000_12000038",
+            "expected": "open",
+            "predicted": "mousebite",
+            "iou": 0.7589531680440771,
+            "confidence": 0.7966675162315369
+          },
+          {
+            "image": "group12000_12000052",
+            "expected": "short",
+            "predicted": "mousebite",
+            "iou": 0.8769230769230769,
+            "confidence": 0.2708923816680908
+          },
+          {
+            "image": "group12000_12000119",
+            "expected": "open",
+            "predicted": "mousebite",
+            "iou": 0.896551724137931,
+            "confidence": 0.26635539531707764
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "image": "group00041_00041203",
+            "class": "mousebite",
+            "confidence": 0.34109270572662354
+          },
+          {
+            "image": "group00041_00041209",
+            "class": "open",
+            "confidence": 0.6825231313705444
+          },
+          {
+            "image": "group00041_00041210",
+            "class": "mousebite",
+            "confidence": 0.3404555320739746
+          },
+          {
+            "image": "group00041_00041212",
+            "class": "short",
+            "confidence": 0.2716491222381592
+          },
+          {
+            "image": "group00041_00041215",
+            "class": "mousebite",
+            "confidence": 0.4204469323158264
+          }
+        ]
+      }
+    },
+    "negative_templates": {
+      "images": 500,
+      "rejected": 262,
+      "false_reject_rate": 0.524,
+      "examples": [
+        {
+          "image": "group00041_00041208",
+          "prediction": "pin_hole",
+          "confidence": 0.33408790826797485
+        },
+        {
+          "image": "group00041_00041216",
+          "prediction": "pin_hole",
+          "confidence": 0.42175740003585815
+        },
+        {
+          "image": "group12000_12000001",
+          "prediction": "pin_hole",
+          "confidence": 0.5227308869361877
+        },
+        {
+          "image": "group12000_12000017",
+          "prediction": "pin_hole",
+          "confidence": 0.4885028600692749
+        },
+        {
+          "image": "group12000_12000038",
+          "prediction": "open",
+          "confidence": 0.3785914480686188
+        }
+      ]
+    }
+  },
+  "pytorch_comparison": {
+    "weights": "models/deeppcb_yolo11n_smoke.pt",
+    "device": "cuda:0",
+    "ap": {
+      "map50": 0.8867228097355739,
+      "map50_95": 0.635521739978718,
+      "per_class": {
+        "open": {
+          "instances": 659,
+          "ap50": 0.8987471822991799,
+          "ap50_95": 0.5602223388945359
+        },
+        "short": {
+          "instances": 478,
+          "ap50": 0.6803659012122426,
+          "ap50_95": 0.4237281929037458
+        },
+        "mousebite": {
+          "instances": 586,
+          "ap50": 0.9111239886511909,
+          "ap50_95": 0.6177589701557
+        },
+        "spur": {
+          "instances": 483,
+          "ap50": 0.9083195747054956,
+          "ap50_95": 0.6161591427013428
+        },
+        "spurious_copper": {
+          "instances": 464,
+          "ap50": 0.9649602708471723,
+          "ap50_95": 0.8165082901078892
+        },
+        "pin_hole": {
+          "instances": 470,
+          "ap50": 0.9568199406981612,
+          "ap50_95": 0.7787535051090942
+        }
+      }
+    },
+    "operating": {
+      "tp": 2758,
+      "fp": 894,
+      "fn": 382,
+      "precision": 0.7552026286966046,
+      "recall": 0.878343949044586,
+      "f1": 0.8121319199057715,
+      "per_class": {
+        "open": {
+          "tp": 575,
+          "fp": 102,
+          "fn": 84,
+          "precision": 0.8493353028064993,
+          "recall": 0.8725341426403642,
+          "f1": 0.8607784431137725
+        },
+        "short": {
+          "tp": 348,
+          "fp": 324,
+          "fn": 130,
+          "precision": 0.5178571428571429,
+          "recall": 0.7280334728033473,
+          "f1": 0.6052173913043478
+        },
+        "mousebite": {
+          "tp": 527,
+          "fp": 186,
+          "fn": 59,
+          "precision": 0.7391304347826086,
+          "recall": 0.8993174061433447,
+          "f1": 0.8113933795227097
+        },
+        "spur": {
+          "tp": 412,
+          "fp": 64,
+          "fn": 71,
+          "precision": 0.865546218487395,
+          "recall": 0.8530020703933747,
+          "f1": 0.8592283628779979
+        },
+        "spurious_copper": {
+          "tp": 442,
+          "fp": 53,
+          "fn": 22,
+          "precision": 0.8929292929292929,
+          "recall": 0.9525862068965517,
+          "f1": 0.921793534932221
+        },
+        "pin_hole": {
+          "tp": 454,
+          "fp": 165,
+          "fn": 16,
+          "precision": 0.7334410339256866,
+          "recall": 0.9659574468085106,
+          "f1": 0.8337924701561065
+        }
+      },
+      "golden_comparison_localization": {
+        "strict_iou_above": 0.33,
+        "tp": 2881,
+        "fp": 771,
+        "fn": 259,
+        "precision": 0.7888828039430449,
+        "recall": 0.9175159235668789,
+        "f1": 0.8483510011778563,
+        "localized_images": 500,
+        "localized_image_rate": 1.0
+      },
+      "confusion_matrix": {
+        "rows": "truth",
+        "columns": "prediction",
+        "labels": [
+          "open",
+          "short",
+          "mousebite",
+          "spur",
+          "spurious_copper",
+          "pin_hole",
+          "background"
+        ],
+        "values": [
+          [
+            552,
+            2,
+            46,
+            2,
+            8,
+            0,
+            49
+          ],
+          [
+            7,
+            342,
+            4,
+            11,
+            1,
+            4,
+            109
+          ],
+          [
+            6,
+            0,
+            512,
+            7,
+            1,
+            16,
+            44
+          ],
+          [
+            2,
+            5,
+            25,
+            399,
+            6,
+            0,
+            46
+          ],
+          [
+            2,
+            1,
+            3,
+            0,
+            442,
+            1,
+            15
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            0,
+            452,
+            14
+          ],
+          [
+            108,
+            321,
+            120,
+            57,
+            37,
+            146,
+            0
+          ]
+        ]
+      },
+      "image_level": {
+        "defective_images": 500,
+        "images_with_correct_detection": 500,
+        "images_with_any_prediction": 500,
+        "detection_rate": 1.0,
+        "missed_image_rate": 0.0,
+        "missed_defect_rate": 0.12165605095541401
+      },
+      "error_examples": {
+        "missed_images": [],
+        "class_substitutions": [
+          {
+            "image": "group12000_12000001",
+            "expected": "open",
+            "predicted": "mousebite",
+            "iou": 0.6647173489278753,
+            "confidence": 0.38725167512893677
+          },
+          {
+            "image": "group12000_12000017",
+            "expected": "spur",
+            "predicted": "spurious_copper",
+            "iou": 0.9030910609857978,
+            "confidence": 0.7142622470855713
+          },
+          {
+            "image": "group12000_12000038",
+            "expected": "open",
+            "predicted": "mousebite",
+            "iou": 0.7589531680440771,
+            "confidence": 0.7971372008323669
+          },
+          {
+            "image": "group12000_12000052",
+            "expected": "short",
+            "predicted": "mousebite",
+            "iou": 0.8769230769230769,
+            "confidence": 0.2715108096599579
+          },
+          {
+            "image": "group12000_12000119",
+            "expected": "open",
+            "predicted": "mousebite",
+            "iou": 0.896551724137931,
+            "confidence": 0.26620355248451233
+          }
+        ],
+        "unmatched_predictions": [
+          {
+            "image": "group00041_00041203",
+            "class": "mousebite",
+            "confidence": 0.34109023213386536
+          },
+          {
+            "image": "group00041_00041209",
+            "class": "open",
+            "confidence": 0.6815459132194519
+          },
+          {
+            "image": "group00041_00041210",
+            "class": "mousebite",
+            "confidence": 0.34066006541252136
+          },
+          {
+            "image": "group00041_00041212",
+            "class": "short",
+            "confidence": 0.2730054259300232
+          },
+          {
+            "image": "group00041_00041215",
+            "class": "mousebite",
+            "confidence": 0.41934582591056824
+          }
+        ]
+      }
+    },
+    "negative_templates": {
+      "images": 500,
+      "rejected": 262,
+      "false_reject_rate": 0.524,
+      "examples": [
+        {
+          "image": "group00041_00041208",
+          "prediction": "pin_hole",
+          "confidence": 0.3344605565071106
+        },
+        {
+          "image": "group00041_00041216",
+          "prediction": "pin_hole",
+          "confidence": 0.4229370653629303
+        },
+        {
+          "image": "group12000_12000001",
+          "prediction": "pin_hole",
+          "confidence": 0.5231947898864746
+        },
+        {
+          "image": "group12000_12000017",
+          "prediction": "pin_hole",
+          "confidence": 0.4886989891529083
+        },
+        {
+          "image": "group12000_12000038",
+          "prediction": "open",
+          "confidence": 0.3786280155181885
+        }
+      ]
+    }
+  }
+}

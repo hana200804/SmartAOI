@@ -1,0 +1,13 @@
+name: visa_pcb1_demo
+version: "1.0.0"
+description: "Demo kiểm tra bất thường trên bo đã gắn linh kiện VisA PCB1."
+board_type: assembled_pcba
+alignment: none
+inspectors:
+  golden: false
+  anomaly: true
+  anomaly_model: models/patchcore_visa_pcb1.pt
+rules:
+  anomaly_review_threshold: 0.40
+  anomaly_fail_threshold: 0.60
+  on_system_error: REVIEW

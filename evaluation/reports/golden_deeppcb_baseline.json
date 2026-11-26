@@ -1,0 +1,346 @@
+{
+  "started_at_utc": "2026-11-25T17:12:18.977282+00:00",
+  "wall_seconds": 182.56092477699895,
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.12.15",
+    "opencv": "4.14.0",
+    "numpy": "2.2.6",
+    "logical_cpu_count": 12,
+    "opencv_threads": 1,
+    "opencv_opencl": false
+  },
+  "dataset": "/home/hau/Màn hình nền/Quanta/SmartAOI/datasets/raw/deeppcb/PCBData",
+  "split_sizes": {
+    "trainval": 1000,
+    "test": 500
+  },
+  "limit": null,
+  "seed": 1234,
+  "iou_strictly_above": 0.33,
+  "params": {
+    "diff_threshold": 25,
+    "min_defect_area_px": 25,
+    "morph_kernel": 3,
+    "ssim_threshold": 0.8
+  },
+  "tuning": {
+    "split": "trainval",
+    "target": "class-agnostic F1; ties prefer fewer FP",
+    "grid": [
+      {
+        "params": {
+          "diff_threshold": 25,
+          "min_defect_area_px": 8,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 1149,
+        "fp": 65896,
+        "fn": 5724,
+        "precision": 0.017137743306734284,
+        "recall": 0.16717590571802707,
+        "f1": 0.031088503476825673
+      },
+      {
+        "params": {
+          "diff_threshold": 25,
+          "min_defect_area_px": 8,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 1092,
+        "fp": 49462,
+        "fn": 5781,
+        "precision": 0.02160066463583495,
+        "recall": 0.15888258402444347,
+        "f1": 0.038030891392550545
+      },
+      {
+        "params": {
+          "diff_threshold": 25,
+          "min_defect_area_px": 25,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 1149,
+        "fp": 41375,
+        "fn": 5724,
+        "precision": 0.02702003574452074,
+        "recall": 0.16717590571802707,
+        "f1": 0.0465210437880843
+      },
+      {
+        "params": {
+          "diff_threshold": 25,
+          "min_defect_area_px": 25,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 1092,
+        "fp": 33176,
+        "fn": 5781,
+        "precision": 0.03186646433990895,
+        "recall": 0.15888258402444347,
+        "f1": 0.05308572956418171
+      },
+      {
+        "params": {
+          "diff_threshold": 55,
+          "min_defect_area_px": 8,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 1018,
+        "fp": 65650,
+        "fn": 5855,
+        "precision": 0.015269694606107878,
+        "recall": 0.14811581550996653,
+        "f1": 0.027685236806679267
+      },
+      {
+        "params": {
+          "diff_threshold": 55,
+          "min_defect_area_px": 8,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 969,
+        "fp": 46104,
+        "fn": 5904,
+        "precision": 0.020585048754062838,
+        "recall": 0.140986468790921,
+        "f1": 0.03592481370259148
+      },
+      {
+        "params": {
+          "diff_threshold": 55,
+          "min_defect_area_px": 25,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 1018,
+        "fp": 39726,
+        "fn": 5855,
+        "precision": 0.0249852739053603,
+        "recall": 0.14811581550996653,
+        "f1": 0.04275783858705924
+      },
+      {
+        "params": {
+          "diff_threshold": 55,
+          "min_defect_area_px": 25,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 969,
+        "fp": 30589,
+        "fn": 5904,
+        "precision": 0.030705367894036377,
+        "recall": 0.140986468790921,
+        "f1": 0.05042803986365174
+      }
+    ]
+  },
+  "test": {
+    "alignment": "none (prealigned DeepPCB)",
+    "class_agnostic": {
+      "tp": 444,
+      "fp": 21166,
+      "fn": 2696,
+      "precision": 0.02054604349838038,
+      "recall": 0.14140127388535031,
+      "f1": 0.03587878787878788
+    },
+    "per_polarity": {
+      "missing_material": {
+        "tp": 5,
+        "fp": 10404,
+        "fn": 1710,
+        "precision": 0.0004803535402055913,
+        "recall": 0.0029154518950437317,
+        "f1": 0.0008248102936324645
+      },
+      "extra_material": {
+        "tp": 1,
+        "fp": 11200,
+        "fn": 1424,
+        "precision": 8.927774305865548e-05,
+        "recall": 0.0007017543859649122,
+        "f1": 0.0001584032947885316
+      }
+    },
+    "per_original_class_localization_recall": {
+      "open": {
+        "matched": 125,
+        "total": 659,
+        "recall": 0.18968133535660092
+      },
+      "short": {
+        "matched": 66,
+        "total": 478,
+        "recall": 0.13807531380753138
+      },
+      "mousebite": {
+        "matched": 37,
+        "total": 586,
+        "recall": 0.06313993174061433
+      },
+      "spur": {
+        "matched": 23,
+        "total": 483,
+        "recall": 0.047619047619047616
+      },
+      "copper": {
+        "matched": 138,
+        "total": 464,
+        "recall": 0.2974137931034483
+      },
+      "pin-hole": {
+        "matched": 55,
+        "total": 470,
+        "recall": 0.11702127659574468
+      }
+    },
+    "boards": {
+      "defect_boards": 500,
+      "predicted_defect_boards": 500,
+      "localized_defect_boards": 280,
+      "detected_rate": 1.0,
+      "localized_rate": 0.56
+    },
+    "inspector_latency_ms": {
+      "mean": 17.595413607978116,
+      "p50": 17.147514499811223,
+      "p95": 21.099823650911272,
+      "p99": 24.45062338951172,
+      "max": 37.27586900095048
+    },
+    "failure_cases": {
+      "missed": {
+        "image": "group90100/90100/90100009_test.jpg",
+        "count": 11,
+        "example": {
+          "label": "open",
+          "box": {
+            "x": 365,
+            "y": 9,
+            "w": 38,
+            "h": 40
+          }
+        },
+        "best_iou": 0.14802631578947367
+      },
+      "false_positives": {
+        "image": "group90100/90100/90100028_test.jpg",
+        "count": 329,
+        "example": {
+          "defect_type": "extra_material",
+          "confidence": 0.5492,
+          "bbox": {
+            "x": 356,
+            "y": 616,
+            "w": 48,
+            "h": 24
+          },
+          "source": "golden",
+          "roi_name": null,
+          "area_px": 182,
+          "extra": {
+            "mean_abs_diff": 121.1178861788618,
+            "mean_signed_diff": 121.09349593495936,
+            "ssim": 0.37655226307792394
+          }
+        },
+        "best_iou": 0.0
+      },
+      "wrong_polarity": {
+        "image": "group90100/90100/90100005_test.jpg",
+        "count": 6,
+        "expected": {
+          "label": "open",
+          "polarity": "missing_material",
+          "box": {
+            "x": 530,
+            "y": 161,
+            "w": 54,
+            "h": 140
+          }
+        },
+        "prediction": {
+          "defect_type": "extra_material",
+          "confidence": 0.8324,
+          "bbox": {
+            "x": 539,
+            "y": 173,
+            "w": 40,
+            "h": 119
+          },
+          "source": "golden",
+          "roi_name": null,
+          "area_px": 798,
+          "extra": {
+            "mean_abs_diff": 178.08934337997846,
+            "mean_signed_diff": 178.08934337997846,
+            "ssim": 0.03350908825816179
+          }
+        },
+        "iou": 0.6296296296296297
+      }
+    }
+  },
+  "alignment_robustness": {
+    "label": "synthetic perturbation",
+    "samples": 100,
+    "rotation_deg": 2.0,
+    "shift_px_per_axis": 15.0,
+    "scale_delta": 0.02,
+    "success_max_corner_error_px": 1.5,
+    "successes": 88,
+    "success_rate": 0.88,
+    "returned_transforms": 96,
+    "registration_rejections": 4,
+    "returned_above_corner_limit": 8,
+    "mean_corner_error_px": {
+      "mean": 0.3769124382767283,
+      "p50": 0.26572389900684357,
+      "p95": 1.027769923210144,
+      "p99": 1.779356873035427,
+      "max": 3.110853433609009
+    },
+    "max_corner_error_px": {
+      "mean": 0.7085688838803131,
+      "p50": 0.4713684022426605,
+      "p95": 2.2369720339775085,
+      "p99": 4.124988639354697,
+      "max": 6.873290061950684
+    },
+    "methods": {
+      "orb+ecc": 93,
+      "orb": 3
+    },
+    "rejection_reasons": {
+      "orb registration failed: Only 10 distinct registration matches; fallback: Ambiguous template registration peak": 1,
+      "orb registration failed: No registration descriptors; fallback: Ambiguous template registration peak": 1,
+      "orb registration failed: Registration inliers are confined to a small part of the board; fallback: Ambiguous template registration peak": 1,
+      "orb registration failed: No registration descriptors; fallback: Insufficient texture for template registration": 1
+    }
+  },
+  "synthetic_good_false_rejects": {
+    "label": "synthetic perturbation of defect-free DeepPCB templates",
+    "samples": 100,
+    "rotation_deg": 1.0,
+    "shift_px_per_axis": 5.0,
+    "scale_delta": 0.01,
+    "contrast_delta": 0.1,
+    "brightness_offset_fraction_of_255": 0.1,
+    "noise_sigma_gray_levels": 3,
+    "boards_with_false_findings": 31,
+    "system_errors": 4,
+    "system_error_codes": {
+      "30": 4
+    },
+    "false_rejects": 35,
+    "false_reject_rate": 0.35
+  }
+}

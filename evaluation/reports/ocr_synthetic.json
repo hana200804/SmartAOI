@@ -1,0 +1,245 @@
+{
+  "simulated": true,
+  "label_sets": 200,
+  "seed": 2026,
+  "opencv": "4.14.0",
+  "opencv_threads": 1,
+  "rapidocr_onnxruntime": "1.4.4",
+  "onnxruntime": "1.32.0",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "code_budget_ms": 60,
+  "perturbations": {
+    "blur_sigma_px": [
+      0,
+      2
+    ],
+    "noise_sigma_levels": [
+      3,
+      18
+    ],
+    "rotation_degrees": [
+      -10,
+      10
+    ],
+    "scale": [
+      0.5,
+      1.0
+    ],
+    "contrast_multiplier": [
+      0.16,
+      0.45
+    ],
+    "contrast_offset_levels": 110,
+    "jpeg_quality": 30,
+    "combined": "rotation, scale, blur, low contrast, noise, JPEG in that order"
+  },
+  "overall": {
+    "qr": {
+      "samples": 1600,
+      "exact_matches": 1285,
+      "exact_match_rate": 0.803125,
+      "mean_ms": 60.19875230628827,
+      "p95_ms": 60.28115690132836
+    },
+    "barcode": {
+      "samples": 1600,
+      "exact_matches": 920,
+      "exact_match_rate": 0.575,
+      "mean_ms": 60.18309767749088,
+      "p95_ms": 60.262199348926515
+    },
+    "ocr": {
+      "samples": 1600,
+      "exact_matches": 1433,
+      "exact_match_rate": 0.895625,
+      "mean_ms": 97.88774344995772,
+      "p95_ms": 155.1176138992559
+    }
+  },
+  "by_scenario": {
+    "clean": {
+      "qr": {
+        "samples": 200,
+        "exact_matches": 200,
+        "exact_match_rate": 1.0,
+        "mean_ms": 60.17126236006334,
+        "p95_ms": 60.27543914924536
+      },
+      "barcode": {
+        "samples": 200,
+        "exact_matches": 111,
+        "exact_match_rate": 0.555,
+        "mean_ms": 60.148863894937676,
+        "p95_ms": 60.22542145137777
+      },
+      "ocr": {
+        "samples": 200,
+        "exact_matches": 170,
+        "exact_match_rate": 0.85,
+        "mean_ms": 102.06750847490184,
+        "p95_ms": 158.06330294890356
+      }
+    },
+    "blur": {
+      "qr": {
+        "samples": 200,
+        "exact_matches": 114,
+        "exact_match_rate": 0.57,
+        "mean_ms": 60.17953802513148,
+        "p95_ms": 60.2677822991609
+      },
+      "barcode": {
+        "samples": 200,
+        "exact_matches": 81,
+        "exact_match_rate": 0.405,
+        "mean_ms": 60.16147996492691,
+        "p95_ms": 60.223392200350645
+      },
+      "ocr": {
+        "samples": 200,
+        "exact_matches": 189,
+        "exact_match_rate": 0.945,
+        "mean_ms": 101.25252633003583,
+        "p95_ms": 148.07366819886735
+      }
+    },
+    "noise": {
+      "qr": {
+        "samples": 200,
+        "exact_matches": 200,
+        "exact_match_rate": 1.0,
+        "mean_ms": 60.19157845996233,
+        "p95_ms": 60.29044649849311
+      },
+      "barcode": {
+        "samples": 200,
+        "exact_matches": 180,
+        "exact_match_rate": 0.9,
+        "mean_ms": 60.177946124968,
+        "p95_ms": 60.2626057996531
+      },
+      "ocr": {
+        "samples": 200,
+        "exact_matches": 166,
+        "exact_match_rate": 0.83,
+        "mean_ms": 100.77234723498805,
+        "p95_ms": 162.08348020090847
+      }
+    },
+    "rotation": {
+      "qr": {
+        "samples": 200,
+        "exact_matches": 172,
+        "exact_match_rate": 0.86,
+        "mean_ms": 60.18704269996306,
+        "p95_ms": 60.293499149793206
+      },
+      "barcode": {
+        "samples": 200,
+        "exact_matches": 157,
+        "exact_match_rate": 0.785,
+        "mean_ms": 60.177616155078795,
+        "p95_ms": 60.27257189944066
+      },
+      "ocr": {
+        "samples": 200,
+        "exact_matches": 177,
+        "exact_match_rate": 0.885,
+        "mean_ms": 101.0575242849518,
+        "p95_ms": 147.4499470009505
+      }
+    },
+    "scale": {
+      "qr": {
+        "samples": 200,
+        "exact_matches": 178,
+        "exact_match_rate": 0.89,
+        "mean_ms": 60.20921523500874,
+        "p95_ms": 60.28507465025541
+      },
+      "barcode": {
+        "samples": 200,
+        "exact_matches": 97,
+        "exact_match_rate": 0.485,
+        "mean_ms": 60.17185492494718,
+        "p95_ms": 60.26406300052258
+      },
+      "ocr": {
+        "samples": 200,
+        "exact_matches": 190,
+        "exact_match_rate": 0.95,
+        "mean_ms": 104.87960694998037,
+        "p95_ms": 171.70505059984848
+      }
+    },
+    "low_contrast": {
+      "qr": {
+        "samples": 200,
+        "exact_matches": 196,
+        "exact_match_rate": 0.98,
+        "mean_ms": 60.23050806500578,
+        "p95_ms": 60.270944199783116
+      },
+      "barcode": {
+        "samples": 200,
+        "exact_matches": 113,
+        "exact_match_rate": 0.565,
+        "mean_ms": 60.2158012050495,
+        "p95_ms": 60.25649989996964
+      },
+      "ocr": {
+        "samples": 200,
+        "exact_matches": 191,
+        "exact_match_rate": 0.955,
+        "mean_ms": 104.06768824488609,
+        "p95_ms": 165.54296244958084
+      }
+    },
+    "jpeg": {
+      "qr": {
+        "samples": 200,
+        "exact_matches": 198,
+        "exact_match_rate": 0.99,
+        "mean_ms": 60.23074400012774,
+        "p95_ms": 60.3387681507229
+      },
+      "barcode": {
+        "samples": 200,
+        "exact_matches": 140,
+        "exact_match_rate": 0.7,
+        "mean_ms": 60.18514741004765,
+        "p95_ms": 60.272274149610894
+      },
+      "ocr": {
+        "samples": 200,
+        "exact_matches": 199,
+        "exact_match_rate": 0.995,
+        "mean_ms": 102.37595289995625,
+        "p95_ms": 157.98339484954337
+      }
+    },
+    "combined": {
+      "qr": {
+        "samples": 200,
+        "exact_matches": 27,
+        "exact_match_rate": 0.135,
+        "mean_ms": 60.190129605043694,
+        "p95_ms": 60.24987049950141
+      },
+      "barcode": {
+        "samples": 200,
+        "exact_matches": 41,
+        "exact_match_rate": 0.205,
+        "mean_ms": 60.2260717399713,
+        "p95_ms": 60.31918834969474
+      },
+      "ocr": {
+        "samples": 200,
+        "exact_matches": 151,
+        "exact_match_rate": 0.755,
+        "mean_ms": 66.62879317996158,
+        "p95_ms": 117.75179885025862
+      }
+    }
+  }
+}

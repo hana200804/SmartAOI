@@ -1,0 +1,29 @@
+db_url: sqlite:///data/smartaoi.db
+data_dir: data
+images:
+  save_raw: fail_review
+  save_result: true
+  retention_days: 30
+language: vi
+theme: dark
+line_name: LINE-SIM-01
+station_name: AOI-01
+shifts:
+  - {code: A, start: "06:00", end: "14:00"}
+  - {code: B, start: "14:00", end: "22:00"}
+  - {code: C, start: "22:00", end: "06:00"}
+active_recipe: deeppcb_demo
+camera:
+  kind: sim
+  source: null
+  fps: 10
+  timeout_s: 2
+plc:
+  mode: sim
+  host: 127.0.0.1
+  port: 5020
+  unit_id: 1
+  poll_ms: 50
+  heartbeat_timeout_ms: 1000
+  inspection_timeout_ms: 5000
+  allow_real_device: false

@@ -48,4 +48,4 @@ extend-exclude = ["datasets", "models", "runs", "logs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
-ignore = ["E501"]
+ignore = ["E501", "UP042"]  # keep (str, Enum) in frozen contracts

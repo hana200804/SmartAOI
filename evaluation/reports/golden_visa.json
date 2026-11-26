@@ -1,0 +1,1049 @@
+{
+  "command": "'/home/hau/Màn hình nền/Quanta/SmartAOI/.venv/bin/python' -m evaluation.golden_eval_visa",
+  "started_at_utc": "2026-11-25T17:44:07.321889+00:00",
+  "wall_seconds": 245.85416819300008,
+  "dataset": "/home/hau/Màn hình nền/Quanta/SmartAOI/datasets/raw/visa",
+  "split_csv": "split_csv/1cls.csv",
+  "limit": null,
+  "config": {
+    "seed": 42,
+    "golden_count": 15,
+    "work_image_long_side_px": 512,
+    "edge_radius_work_px": 1,
+    "blob_threshold": 25,
+    "minimum_roi_coverage": 0.9,
+    "calibration_fraction": 0.1,
+    "calibration_folds": 5,
+    "target_max_calibration_frr": 0.05,
+    "max_pixels_sampled_per_image": 8192,
+    "registration_failure_score": 2.0,
+    "calibration_score_rule": "Flag scores strictly above threshold and all registration failures",
+    "variant_selection_rule": "Minimize five-fold normal-only validation FRR, ties in declared order"
+  },
+  "environment": {
+    "device": "cpu",
+    "opencv_threads": 1,
+    "opencv": "4.14.0",
+    "python": "3.12.15",
+    "numpy": "2.2.6",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35"
+  },
+  "results": [
+    {
+      "class": "pcb1",
+      "fit": {
+        "reference": "pcb1/Data/Images/Normal/0111.JPG",
+        "used_train_images": [
+          "pcb1/Data/Images/Normal/0111.JPG",
+          "pcb1/Data/Images/Normal/0177.JPG",
+          "pcb1/Data/Images/Normal/0408.JPG",
+          "pcb1/Data/Images/Normal/0221.JPG",
+          "pcb1/Data/Images/Normal/0189.JPG",
+          "pcb1/Data/Images/Normal/0590.JPG",
+          "pcb1/Data/Images/Normal/0090.JPG",
+          "pcb1/Data/Images/Normal/0047.JPG",
+          "pcb1/Data/Images/Normal/0541.JPG",
+          "pcb1/Data/Images/Normal/0795.JPG",
+          "pcb1/Data/Images/Normal/0147.JPG",
+          "pcb1/Data/Images/Normal/0511.JPG",
+          "pcb1/Data/Images/Normal/0240.JPG",
+          "pcb1/Data/Images/Normal/0650.JPG",
+          "pcb1/Data/Images/Normal/0847.JPG"
+        ],
+        "canonical_size_wh": [
+          512,
+          390
+        ],
+        "board_roi_fraction": 0.5013521634615384,
+        "registration_methods": {
+          "orb+ecc": 10,
+          "orb": 4
+        },
+        "rotated_180": 2,
+        "registration_rejections": 0,
+        "registration_rejection_reasons": {},
+        "fit_seconds": 2.9044259459988098
+      },
+      "fit_normal_pool": 813,
+      "calibration_normal_count": 91,
+      "calibration_normal_images": [
+        "pcb1/Data/Images/Normal/0960.JPG",
+        "pcb1/Data/Images/Normal/0818.JPG",
+        "pcb1/Data/Images/Normal/0726.JPG",
+        "pcb1/Data/Images/Normal/0809.JPG",
+        "pcb1/Data/Images/Normal/0492.JPG",
+        "pcb1/Data/Images/Normal/0383.JPG",
+        "pcb1/Data/Images/Normal/0600.JPG",
+        "pcb1/Data/Images/Normal/0588.JPG",
+        "pcb1/Data/Images/Normal/0878.JPG",
+        "pcb1/Data/Images/Normal/0550.JPG",
+        "pcb1/Data/Images/Normal/0048.JPG",
+        "pcb1/Data/Images/Normal/0253.JPG",
+        "pcb1/Data/Images/Normal/0433.JPG",
+        "pcb1/Data/Images/Normal/0124.JPG",
+        "pcb1/Data/Images/Normal/0052.JPG",
+        "pcb1/Data/Images/Normal/0563.JPG",
+        "pcb1/Data/Images/Normal/0905.JPG",
+        "pcb1/Data/Images/Normal/0251.JPG",
+        "pcb1/Data/Images/Normal/0533.JPG",
+        "pcb1/Data/Images/Normal/0635.JPG",
+        "pcb1/Data/Images/Normal/0618.JPG",
+        "pcb1/Data/Images/Normal/0307.JPG",
+        "pcb1/Data/Images/Normal/0202.JPG",
+        "pcb1/Data/Images/Normal/0649.JPG",
+        "pcb1/Data/Images/Normal/0888.JPG",
+        "pcb1/Data/Images/Normal/0512.JPG",
+        "pcb1/Data/Images/Normal/0494.JPG",
+        "pcb1/Data/Images/Normal/0709.JPG",
+        "pcb1/Data/Images/Normal/0276.JPG",
+        "pcb1/Data/Images/Normal/0870.JPG",
+        "pcb1/Data/Images/Normal/0834.JPG",
+        "pcb1/Data/Images/Normal/0853.JPG",
+        "pcb1/Data/Images/Normal/0070.JPG",
+        "pcb1/Data/Images/Normal/0734.JPG",
+        "pcb1/Data/Images/Normal/0578.JPG",
+        "pcb1/Data/Images/Normal/0399.JPG",
+        "pcb1/Data/Images/Normal/0247.JPG",
+        "pcb1/Data/Images/Normal/0130.JPG",
+        "pcb1/Data/Images/Normal/0341.JPG",
+        "pcb1/Data/Images/Normal/0972.JPG",
+        "pcb1/Data/Images/Normal/0887.JPG",
+        "pcb1/Data/Images/Normal/0342.JPG",
+        "pcb1/Data/Images/Normal/0117.JPG",
+        "pcb1/Data/Images/Normal/0627.JPG",
+        "pcb1/Data/Images/Normal/0071.JPG",
+        "pcb1/Data/Images/Normal/0665.JPG",
+        "pcb1/Data/Images/Normal/0441.JPG",
+        "pcb1/Data/Images/Normal/0914.JPG",
+        "pcb1/Data/Images/Normal/0217.JPG",
+        "pcb1/Data/Images/Normal/0045.JPG",
+        "pcb1/Data/Images/Normal/0284.JPG",
+        "pcb1/Data/Images/Normal/0927.JPG",
+        "pcb1/Data/Images/Normal/0122.JPG",
+        "pcb1/Data/Images/Normal/0948.JPG",
+        "pcb1/Data/Images/Normal/0825.JPG",
+        "pcb1/Data/Images/Normal/0568.JPG",
+        "pcb1/Data/Images/Normal/0493.JPG",
+        "pcb1/Data/Images/Normal/0426.JPG",
+        "pcb1/Data/Images/Normal/0714.JPG",
+        "pcb1/Data/Images/Normal/0822.JPG",
+        "pcb1/Data/Images/Normal/0162.JPG",
+        "pcb1/Data/Images/Normal/0609.JPG",
+        "pcb1/Data/Images/Normal/0944.JPG",
+        "pcb1/Data/Images/Normal/0846.JPG",
+        "pcb1/Data/Images/Normal/0849.JPG",
+        "pcb1/Data/Images/Normal/0973.JPG",
+        "pcb1/Data/Images/Normal/0288.JPG",
+        "pcb1/Data/Images/Normal/0467.JPG",
+        "pcb1/Data/Images/Normal/0666.JPG",
+        "pcb1/Data/Images/Normal/0565.JPG",
+        "pcb1/Data/Images/Normal/0235.JPG",
+        "pcb1/Data/Images/Normal/0163.JPG",
+        "pcb1/Data/Images/Normal/0395.JPG",
+        "pcb1/Data/Images/Normal/0950.JPG",
+        "pcb1/Data/Images/Normal/0084.JPG",
+        "pcb1/Data/Images/Normal/0706.JPG",
+        "pcb1/Data/Images/Normal/0265.JPG",
+        "pcb1/Data/Images/Normal/0548.JPG",
+        "pcb1/Data/Images/Normal/0997.JPG",
+        "pcb1/Data/Images/Normal/0954.JPG",
+        "pcb1/Data/Images/Normal/0378.JPG",
+        "pcb1/Data/Images/Normal/0161.JPG",
+        "pcb1/Data/Images/Normal/0057.JPG",
+        "pcb1/Data/Images/Normal/0601.JPG",
+        "pcb1/Data/Images/Normal/0424.JPG",
+        "pcb1/Data/Images/Normal/0355.JPG",
+        "pcb1/Data/Images/Normal/0821.JPG",
+        "pcb1/Data/Images/Normal/0079.JPG",
+        "pcb1/Data/Images/Normal/0643.JPG",
+        "pcb1/Data/Images/Normal/0194.JPG",
+        "pcb1/Data/Images/Normal/0140.JPG"
+      ],
+      "calibration_registration_failures": 0,
+      "calibration_failure_reasons": {},
+      "calibration_variants": [
+        {
+          "variant": "mean_tolerance_diff",
+          "threshold": 0.06721222341698642,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.054945054945054944
+        },
+        {
+          "variant": "max_blob_fraction",
+          "threshold": 0.02455798621516332,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.04395604395604396
+        },
+        {
+          "variant": "mean_ssim_drop",
+          "threshold": 0.19701534509658813,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.04395604395604396
+        }
+      ],
+      "selected_variant": "max_blob_fraction",
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "test_variants": {
+        "mean_tolerance_diff": {
+          "auroc": 0.872,
+          "f1_max_selected_on_test": 0.8434782608695652
+        },
+        "max_blob_fraction": {
+          "auroc": 0.80115,
+          "f1_max_selected_on_test": 0.7717842323651453
+        },
+        "mean_ssim_drop": {
+          "auroc": 0.83,
+          "f1_max_selected_on_test": 0.8132780082987552
+        }
+      },
+      "test_image_auroc": 0.80115,
+      "test_f1_max_selected_on_test": 0.7717842323651453,
+      "test_registered_only": {
+        "auroc": 0.766260162601626,
+        "f1_max_selected_on_test": 0.7352941176470589
+      },
+      "test_at_normal_calibration_threshold": {
+        "threshold": 0.02455798621516332,
+        "recall": 0.34,
+        "false_reject_rate": 0.03,
+        "confusion": {
+          "tp": 34,
+          "fp": 3,
+          "fn": 66,
+          "tn": 97
+        },
+        "defect_score_recall_excluding_registration_failures": 0.16
+      },
+      "test_fail_safe_operating_point": {
+        "threshold": 0.02455798621516332,
+        "recall": 0.34,
+        "false_reject_rate": 0.03,
+        "confusion": {
+          "tp": 34,
+          "fp": 3,
+          "fn": 66,
+          "tn": 97
+        },
+        "defect_score_recall_excluding_registration_failures": 0.16
+      },
+      "test_pixel": {
+        "full_image_auroc_registered_only": 0.9230480231184015,
+        "roi_auroc_registered_only": 0.8792003815715291,
+        "sampled": 1482752,
+        "positives": 4048,
+        "roi_sampled": 741072,
+        "roi_positives": 3946
+      },
+      "test_registration": {
+        "failure_rate": 0.095,
+        "failed_normal": 1,
+        "failed_anomaly": 18,
+        "failure_reasons": {
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.727); template: Template registration peak is too low (0.729); phase/ECC: Registered image correlation is too low (0.813) | orb registration failed: Registered image correlation is too low (0.734); template: Template registration peak is too low (0.479); phase/ECC: Weak or out-of-range phase estimate (0.028)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.727); template: Template registration peak is too low (0.765); phase/ECC: Registered image correlation is too low (0.822) | orb registration failed: Registered image correlation is too low (0.697); template: Template registration peak is too low (0.487); phase/ECC: Weak or out-of-range phase estimate (0.017)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.666); template: Ambiguous template registration peak; phase/ECC: Registered image correlation is too low (0.770) | orb registration failed: Registered image correlation is too low (0.701); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.036)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.691); template: Template registration peak is too low (0.737); phase/ECC: Registered image correlation is too low (0.808) | orb registration failed: Registered image correlation is too low (0.713); template: Template registration peak is too low (0.480); phase/ECC: Weak or out-of-range phase estimate (0.101)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.743); template: Template registration peak is too low (0.800); phase/ECC: Registered image correlation is too low (0.836) | orb registration failed: Registered image correlation is too low (0.748); template: Template registration peak is too low (0.472); phase/ECC: Weak or out-of-range phase estimate (0.033)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.731); template: Ambiguous template registration peak; phase/ECC: Registered image correlation is too low (0.835) | orb registration failed: Registered image correlation is too low (0.743); template: Template registration peak is too low (0.483); phase/ECC: Weak or out-of-range phase estimate (0.057)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.722); template: Template registration peak is too low (0.788); phase/ECC: Registered image correlation is too low (0.845) | orb registration failed: Registered image correlation is too low (0.747); template: Template registration peak is too low (0.483); phase/ECC: Weak or out-of-range phase estimate (0.002)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.701); template: Ambiguous template registration peak; phase/ECC: Registered image correlation is too low (0.819) | orb registration failed: Registered image correlation is too low (0.703); template: Template registration peak is too low (0.484); phase/ECC: Weak or out-of-range phase estimate (0.030)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.701); template: Template registration peak is too low (0.668); phase/ECC: Registered image correlation is too low (0.746) | orb registration failed: Registered image correlation is too low (0.704); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.039)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.733); template: Template registration peak is too low (0.726); phase/ECC: Registered image correlation is too low (0.803) | orb registration failed: Registered image correlation is too low (0.671); template: Template registration peak is too low (0.499); phase/ECC: Weak or out-of-range phase estimate (0.040)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.474); template: Template registration peak is too low (0.631); phase/ECC: Weak or out-of-range phase estimate (0.149) | orb registration failed: Registered image correlation is too low (0.476); template: Template registration peak is too low (0.570); phase/ECC: Registered image correlation is too low (0.602)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.667); template: Template registration peak is too low (0.635); phase/ECC: Registered image correlation is too low (0.704) | orb registration failed: Registered image correlation is too low (0.665); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.018)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.723); template: Template registration peak is too low (0.699); phase/ECC: Registered image correlation is too low (0.766) | orb registration failed: Registered image correlation is too low (0.715); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.008)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.664); template: Ambiguous template registration peak; phase/ECC: Registered image correlation is too low (0.821) | orb registration failed: Registered image correlation is too low (0.704); template: Template registration peak is too low (0.465); phase/ECC: Weak or out-of-range phase estimate (0.052)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.730); template: Ambiguous template registration peak; phase/ECC: Registered image correlation is too low (0.836) | orb registration failed: Registered image correlation is too low (0.724); template: Template registration peak is too low (0.473); phase/ECC: Registered image correlation is too low (0.502)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.707); template: Ambiguous template registration peak; phase/ECC: Registered image correlation is too low (0.831) | orb registration failed: Registered image correlation is too low (0.699); template: Template registration peak is too low (0.501); phase/ECC: Registered image correlation is too low (0.541)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.614); template: Template registration peak is too low (0.679); phase/ECC: Registered image correlation is too low (0.702) | orb registration failed: Registered image correlation is too low (0.659); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.133)": 1,
+          "Both orientations rejected: orb registration failed: Homography has excessive perspective distortion; template: Template registration peak is too low (0.724); phase/ECC: Registered image correlation is too low (0.821) | orb registration failed: Homography has excessive perspective distortion; template: Template registration peak is too low (0.466); phase/ECC: Weak or out-of-range phase estimate (0.025)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.746); template: Template registration peak is too low (0.794); phase/ECC: Registered image correlation is too low (0.833) | orb registration failed: Registered image correlation is too low (0.742); template: Template registration peak is too low (0.480); phase/ECC: Weak or out-of-range phase estimate (-0.035)": 1
+        },
+        "methods": {
+          "orb": 84,
+          "orb+ecc": 96,
+          "template": 1
+        },
+        "rotated_180": 106
+      },
+      "test_latency_ms": {
+        "mean": 199.7025109299284,
+        "p50": 182.80812250031886,
+        "p95": 344.95741034897947,
+        "p99": 456.22498839105856,
+        "max": 721.1177209992456
+      },
+      "test_registered_only_latency_ms": {
+        "mean": 185.9930650993775,
+        "p50": 177.2847920001368,
+        "p95": 271.77710899923113,
+        "p99": 405.2579373998008,
+        "max": 508.2047790001525
+      },
+      "examples": {
+        "normal": {
+          "image": "pcb1/Data/Images/Normal/0174.JPG",
+          "mask": null,
+          "asset": "docs/reports/assets/golden_visa_pcb1_normal.jpg",
+          "bytes": 69241,
+          "score": 0.005603835780641294,
+          "method": "orb+ecc",
+          "rotated_180": false
+        },
+        "defect": {
+          "image": "pcb1/Data/Images/Anomaly/097.JPG",
+          "mask": "pcb1/Data/Masks/Anomaly/097.png",
+          "asset": "docs/reports/assets/golden_visa_pcb1_defect.jpg",
+          "bytes": 73929,
+          "score": 0.011931874937568674,
+          "method": "orb",
+          "rotated_180": true
+        }
+      }
+    },
+    {
+      "class": "pcb2",
+      "fit": {
+        "reference": "pcb2/Data/Images/Normal/0031.JPG",
+        "used_train_images": [
+          "pcb2/Data/Images/Normal/0031.JPG",
+          "pcb2/Data/Images/Normal/0706.JPG",
+          "pcb2/Data/Images/Normal/0318.JPG",
+          "pcb2/Data/Images/Normal/0197.JPG",
+          "pcb2/Data/Images/Normal/0190.JPG",
+          "pcb2/Data/Images/Normal/0121.JPG",
+          "pcb2/Data/Images/Normal/0857.JPG",
+          "pcb2/Data/Images/Normal/0791.JPG",
+          "pcb2/Data/Images/Normal/0228.JPG",
+          "pcb2/Data/Images/Normal/0017.JPG",
+          "pcb2/Data/Images/Normal/0890.JPG",
+          "pcb2/Data/Images/Normal/0516.JPG",
+          "pcb2/Data/Images/Normal/0682.JPG",
+          "pcb2/Data/Images/Normal/0995.JPG",
+          "pcb2/Data/Images/Normal/0772.JPG"
+        ],
+        "canonical_size_wh": [
+          512,
+          390
+        ],
+        "board_roi_fraction": 0.5232471955128205,
+        "registration_methods": {
+          "orb+ecc": 14
+        },
+        "rotated_180": 0,
+        "registration_rejections": 0,
+        "registration_rejection_reasons": {},
+        "fit_seconds": 2.0132735450006294
+      },
+      "fit_normal_pool": 810,
+      "calibration_normal_count": 91,
+      "calibration_normal_images": [
+        "pcb2/Data/Images/Normal/0265.JPG",
+        "pcb2/Data/Images/Normal/0485.JPG",
+        "pcb2/Data/Images/Normal/0369.JPG",
+        "pcb2/Data/Images/Normal/0846.JPG",
+        "pcb2/Data/Images/Normal/0156.JPG",
+        "pcb2/Data/Images/Normal/0477.JPG",
+        "pcb2/Data/Images/Normal/0606.JPG",
+        "pcb2/Data/Images/Normal/0667.JPG",
+        "pcb2/Data/Images/Normal/0406.JPG",
+        "pcb2/Data/Images/Normal/0163.JPG",
+        "pcb2/Data/Images/Normal/0491.JPG",
+        "pcb2/Data/Images/Normal/0895.JPG",
+        "pcb2/Data/Images/Normal/0658.JPG",
+        "pcb2/Data/Images/Normal/0585.JPG",
+        "pcb2/Data/Images/Normal/0593.JPG",
+        "pcb2/Data/Images/Normal/0290.JPG",
+        "pcb2/Data/Images/Normal/0845.JPG",
+        "pcb2/Data/Images/Normal/0839.JPG",
+        "pcb2/Data/Images/Normal/0288.JPG",
+        "pcb2/Data/Images/Normal/0673.JPG",
+        "pcb2/Data/Images/Normal/0637.JPG",
+        "pcb2/Data/Images/Normal/0591.JPG",
+        "pcb2/Data/Images/Normal/0951.JPG",
+        "pcb2/Data/Images/Normal/0910.JPG",
+        "pcb2/Data/Images/Normal/0605.JPG",
+        "pcb2/Data/Images/Normal/0408.JPG",
+        "pcb2/Data/Images/Normal/0718.JPG",
+        "pcb2/Data/Images/Normal/0816.JPG",
+        "pcb2/Data/Images/Normal/0463.JPG",
+        "pcb2/Data/Images/Normal/0366.JPG",
+        "pcb2/Data/Images/Normal/0340.JPG",
+        "pcb2/Data/Images/Normal/0305.JPG",
+        "pcb2/Data/Images/Normal/0296.JPG",
+        "pcb2/Data/Images/Normal/0049.JPG",
+        "pcb2/Data/Images/Normal/0805.JPG",
+        "pcb2/Data/Images/Normal/0728.JPG",
+        "pcb2/Data/Images/Normal/0792.JPG",
+        "pcb2/Data/Images/Normal/0074.JPG",
+        "pcb2/Data/Images/Normal/0837.JPG",
+        "pcb2/Data/Images/Normal/0675.JPG",
+        "pcb2/Data/Images/Normal/0446.JPG",
+        "pcb2/Data/Images/Normal/0723.JPG",
+        "pcb2/Data/Images/Normal/0429.JPG",
+        "pcb2/Data/Images/Normal/0645.JPG",
+        "pcb2/Data/Images/Normal/0860.JPG",
+        "pcb2/Data/Images/Normal/0194.JPG",
+        "pcb2/Data/Images/Normal/0114.JPG",
+        "pcb2/Data/Images/Normal/0672.JPG",
+        "pcb2/Data/Images/Normal/0176.JPG",
+        "pcb2/Data/Images/Normal/0614.JPG",
+        "pcb2/Data/Images/Normal/0439.JPG",
+        "pcb2/Data/Images/Normal/0704.JPG",
+        "pcb2/Data/Images/Normal/0622.JPG",
+        "pcb2/Data/Images/Normal/0931.JPG",
+        "pcb2/Data/Images/Normal/0526.JPG",
+        "pcb2/Data/Images/Normal/0291.JPG",
+        "pcb2/Data/Images/Normal/0803.JPG",
+        "pcb2/Data/Images/Normal/0088.JPG",
+        "pcb2/Data/Images/Normal/0350.JPG",
+        "pcb2/Data/Images/Normal/0086.JPG",
+        "pcb2/Data/Images/Normal/0732.JPG",
+        "pcb2/Data/Images/Normal/0222.JPG",
+        "pcb2/Data/Images/Normal/0147.JPG",
+        "pcb2/Data/Images/Normal/0969.JPG",
+        "pcb2/Data/Images/Normal/0555.JPG",
+        "pcb2/Data/Images/Normal/0808.JPG",
+        "pcb2/Data/Images/Normal/0278.JPG",
+        "pcb2/Data/Images/Normal/0436.JPG",
+        "pcb2/Data/Images/Normal/0901.JPG",
+        "pcb2/Data/Images/Normal/0944.JPG",
+        "pcb2/Data/Images/Normal/0893.JPG",
+        "pcb2/Data/Images/Normal/0530.JPG",
+        "pcb2/Data/Images/Normal/0578.JPG",
+        "pcb2/Data/Images/Normal/0537.JPG",
+        "pcb2/Data/Images/Normal/0608.JPG",
+        "pcb2/Data/Images/Normal/0443.JPG",
+        "pcb2/Data/Images/Normal/0234.JPG",
+        "pcb2/Data/Images/Normal/0849.JPG",
+        "pcb2/Data/Images/Normal/0042.JPG",
+        "pcb2/Data/Images/Normal/0999.JPG",
+        "pcb2/Data/Images/Normal/0058.JPG",
+        "pcb2/Data/Images/Normal/0468.JPG",
+        "pcb2/Data/Images/Normal/0449.JPG",
+        "pcb2/Data/Images/Normal/0756.JPG",
+        "pcb2/Data/Images/Normal/0727.JPG",
+        "pcb2/Data/Images/Normal/0220.JPG",
+        "pcb2/Data/Images/Normal/0492.JPG",
+        "pcb2/Data/Images/Normal/0726.JPG",
+        "pcb2/Data/Images/Normal/0012.JPG",
+        "pcb2/Data/Images/Normal/0609.JPG",
+        "pcb2/Data/Images/Normal/0478.JPG"
+      ],
+      "calibration_registration_failures": 0,
+      "calibration_failure_reasons": {},
+      "calibration_variants": [
+        {
+          "variant": "mean_tolerance_diff",
+          "threshold": 0.02808833569606323,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.04395604395604396
+        },
+        {
+          "variant": "max_blob_fraction",
+          "threshold": 0.009006336019601463,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.054945054945054944
+        },
+        {
+          "variant": "mean_ssim_drop",
+          "threshold": 0.10273274779319763,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.04395604395604396
+        }
+      ],
+      "selected_variant": "mean_tolerance_diff",
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "test_variants": {
+        "mean_tolerance_diff": {
+          "auroc": 0.9342,
+          "f1_max_selected_on_test": 0.8533333333333334
+        },
+        "max_blob_fraction": {
+          "auroc": 0.84945,
+          "f1_max_selected_on_test": 0.7789473684210526
+        },
+        "mean_ssim_drop": {
+          "auroc": 0.8528,
+          "f1_max_selected_on_test": 0.783410138248848
+        }
+      },
+      "test_image_auroc": 0.9342,
+      "test_f1_max_selected_on_test": 0.8533333333333334,
+      "test_registered_only": {
+        "auroc": 0.9342,
+        "f1_max_selected_on_test": 0.8533333333333334
+      },
+      "test_at_normal_calibration_threshold": {
+        "threshold": 0.02808833569606323,
+        "recall": 0.75,
+        "false_reject_rate": 0.06,
+        "confusion": {
+          "tp": 75,
+          "fp": 6,
+          "fn": 25,
+          "tn": 94
+        },
+        "defect_score_recall_excluding_registration_failures": 0.75
+      },
+      "test_fail_safe_operating_point": {
+        "threshold": 0.02808833569606323,
+        "recall": 0.75,
+        "false_reject_rate": 0.06,
+        "confusion": {
+          "tp": 75,
+          "fp": 6,
+          "fn": 25,
+          "tn": 94
+        },
+        "defect_score_recall_excluding_registration_failures": 0.75
+      },
+      "test_pixel": {
+        "full_image_auroc_registered_only": 0.9002416232695182,
+        "roi_auroc_registered_only": 0.852818318061271,
+        "sampled": 1638400,
+        "positives": 3408,
+        "roi_sampled": 861199,
+        "roi_positives": 3319
+      },
+      "test_registration": {
+        "failure_rate": 0.0,
+        "failed_normal": 0,
+        "failed_anomaly": 0,
+        "failure_reasons": {},
+        "methods": {
+          "orb+ecc": 200
+        },
+        "rotated_180": 5
+      },
+      "test_latency_ms": {
+        "mean": 195.45298644000468,
+        "p50": 189.4345165001141,
+        "p95": 277.5165962501887,
+        "p99": 337.2815884694864,
+        "max": 417.68104800030414
+      },
+      "test_registered_only_latency_ms": {
+        "mean": 195.45298644000468,
+        "p50": 189.4345165001141,
+        "p95": 277.5165962501887,
+        "p99": 337.2815884694864,
+        "max": 417.68104800030414
+      },
+      "examples": {}
+    },
+    {
+      "class": "pcb3",
+      "fit": {
+        "reference": "pcb3/Data/Images/Normal/0909.JPG",
+        "used_train_images": [
+          "pcb3/Data/Images/Normal/0909.JPG",
+          "pcb3/Data/Images/Normal/0053.JPG",
+          "pcb3/Data/Images/Normal/0153.JPG",
+          "pcb3/Data/Images/Normal/0831.JPG",
+          "pcb3/Data/Images/Normal/0341.JPG",
+          "pcb3/Data/Images/Normal/0677.JPG",
+          "pcb3/Data/Images/Normal/0331.JPG",
+          "pcb3/Data/Images/Normal/0463.JPG",
+          "pcb3/Data/Images/Normal/0391.JPG",
+          "pcb3/Data/Images/Normal/0327.JPG",
+          "pcb3/Data/Images/Normal/0650.JPG",
+          "pcb3/Data/Images/Normal/0403.JPG",
+          "pcb3/Data/Images/Normal/0770.JPG",
+          "pcb3/Data/Images/Normal/0698.JPG",
+          "pcb3/Data/Images/Normal/0568.JPG"
+        ],
+        "canonical_size_wh": [
+          512,
+          315
+        ],
+        "board_roi_fraction": 0.3021887400793651,
+        "registration_methods": {
+          "orb+ecc": 14
+        },
+        "rotated_180": 1,
+        "registration_rejections": 0,
+        "registration_rejection_reasons": {},
+        "fit_seconds": 3.7335999890001403
+      },
+      "fit_normal_pool": 814,
+      "calibration_normal_count": 91,
+      "calibration_normal_images": [
+        "pcb3/Data/Images/Normal/0611.JPG",
+        "pcb3/Data/Images/Normal/0255.JPG",
+        "pcb3/Data/Images/Normal/0596.JPG",
+        "pcb3/Data/Images/Normal/0523.JPG",
+        "pcb3/Data/Images/Normal/0522.JPG",
+        "pcb3/Data/Images/Normal/0571.JPG",
+        "pcb3/Data/Images/Normal/1003.JPG",
+        "pcb3/Data/Images/Normal/0162.JPG",
+        "pcb3/Data/Images/Normal/0756.JPG",
+        "pcb3/Data/Images/Normal/0563.JPG",
+        "pcb3/Data/Images/Normal/0717.JPG",
+        "pcb3/Data/Images/Normal/0762.JPG",
+        "pcb3/Data/Images/Normal/0337.JPG",
+        "pcb3/Data/Images/Normal/0651.JPG",
+        "pcb3/Data/Images/Normal/0459.JPG",
+        "pcb3/Data/Images/Normal/0069.JPG",
+        "pcb3/Data/Images/Normal/0505.JPG",
+        "pcb3/Data/Images/Normal/0961.JPG",
+        "pcb3/Data/Images/Normal/0443.JPG",
+        "pcb3/Data/Images/Normal/0776.JPG",
+        "pcb3/Data/Images/Normal/0692.JPG",
+        "pcb3/Data/Images/Normal/0595.JPG",
+        "pcb3/Data/Images/Normal/0535.JPG",
+        "pcb3/Data/Images/Normal/0186.JPG",
+        "pcb3/Data/Images/Normal/0625.JPG",
+        "pcb3/Data/Images/Normal/0708.JPG",
+        "pcb3/Data/Images/Normal/0508.JPG",
+        "pcb3/Data/Images/Normal/0200.JPG",
+        "pcb3/Data/Images/Normal/0837.JPG",
+        "pcb3/Data/Images/Normal/0532.JPG",
+        "pcb3/Data/Images/Normal/0371.JPG",
+        "pcb3/Data/Images/Normal/0761.JPG",
+        "pcb3/Data/Images/Normal/0429.JPG",
+        "pcb3/Data/Images/Normal/0810.JPG",
+        "pcb3/Data/Images/Normal/0524.JPG",
+        "pcb3/Data/Images/Normal/0412.JPG",
+        "pcb3/Data/Images/Normal/0176.JPG",
+        "pcb3/Data/Images/Normal/0845.JPG",
+        "pcb3/Data/Images/Normal/0190.JPG",
+        "pcb3/Data/Images/Normal/0436.JPG",
+        "pcb3/Data/Images/Normal/0001.JPG",
+        "pcb3/Data/Images/Normal/0217.JPG",
+        "pcb3/Data/Images/Normal/0882.JPG",
+        "pcb3/Data/Images/Normal/0421.JPG",
+        "pcb3/Data/Images/Normal/0367.JPG",
+        "pcb3/Data/Images/Normal/0081.JPG",
+        "pcb3/Data/Images/Normal/0264.JPG",
+        "pcb3/Data/Images/Normal/0576.JPG",
+        "pcb3/Data/Images/Normal/0015.JPG",
+        "pcb3/Data/Images/Normal/0895.JPG",
+        "pcb3/Data/Images/Normal/0973.JPG",
+        "pcb3/Data/Images/Normal/0746.JPG",
+        "pcb3/Data/Images/Normal/0541.JPG",
+        "pcb3/Data/Images/Normal/0777.JPG",
+        "pcb3/Data/Images/Normal/0212.JPG",
+        "pcb3/Data/Images/Normal/0891.JPG",
+        "pcb3/Data/Images/Normal/0494.JPG",
+        "pcb3/Data/Images/Normal/0226.JPG",
+        "pcb3/Data/Images/Normal/0056.JPG",
+        "pcb3/Data/Images/Normal/0482.JPG",
+        "pcb3/Data/Images/Normal/0259.JPG",
+        "pcb3/Data/Images/Normal/0447.JPG",
+        "pcb3/Data/Images/Normal/0040.JPG",
+        "pcb3/Data/Images/Normal/0197.JPG",
+        "pcb3/Data/Images/Normal/0861.JPG",
+        "pcb3/Data/Images/Normal/0607.JPG",
+        "pcb3/Data/Images/Normal/0634.JPG",
+        "pcb3/Data/Images/Normal/0793.JPG",
+        "pcb3/Data/Images/Normal/0584.JPG",
+        "pcb3/Data/Images/Normal/0045.JPG",
+        "pcb3/Data/Images/Normal/0140.JPG",
+        "pcb3/Data/Images/Normal/0163.JPG",
+        "pcb3/Data/Images/Normal/0124.JPG",
+        "pcb3/Data/Images/Normal/0905.JPG",
+        "pcb3/Data/Images/Normal/0230.JPG",
+        "pcb3/Data/Images/Normal/0734.JPG",
+        "pcb3/Data/Images/Normal/0767.JPG",
+        "pcb3/Data/Images/Normal/0425.JPG",
+        "pcb3/Data/Images/Normal/0846.JPG",
+        "pcb3/Data/Images/Normal/0930.JPG",
+        "pcb3/Data/Images/Normal/0942.JPG",
+        "pcb3/Data/Images/Normal/0324.JPG",
+        "pcb3/Data/Images/Normal/1001.JPG",
+        "pcb3/Data/Images/Normal/0048.JPG",
+        "pcb3/Data/Images/Normal/0221.JPG",
+        "pcb3/Data/Images/Normal/0122.JPG",
+        "pcb3/Data/Images/Normal/0918.JPG",
+        "pcb3/Data/Images/Normal/0925.JPG",
+        "pcb3/Data/Images/Normal/0838.JPG",
+        "pcb3/Data/Images/Normal/0014.JPG",
+        "pcb3/Data/Images/Normal/0879.JPG"
+      ],
+      "calibration_registration_failures": 0,
+      "calibration_failure_reasons": {},
+      "calibration_variants": [
+        {
+          "variant": "mean_tolerance_diff",
+          "threshold": 0.03761847804965185,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.054945054945054944
+        },
+        {
+          "variant": "max_blob_fraction",
+          "threshold": 0.010956767958635124,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.04395604395604396
+        },
+        {
+          "variant": "mean_ssim_drop",
+          "threshold": 0.12210270762443542,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.054945054945054944
+        }
+      ],
+      "selected_variant": "max_blob_fraction",
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "test_variants": {
+        "mean_tolerance_diff": {
+          "auroc": 0.8352475247524752,
+          "f1_max_selected_on_test": 0.7896995708154506
+        },
+        "max_blob_fraction": {
+          "auroc": 0.808910891089109,
+          "f1_max_selected_on_test": 0.7692307692307693
+        },
+        "mean_ssim_drop": {
+          "auroc": 0.7338613861386138,
+          "f1_max_selected_on_test": 0.71875
+        }
+      },
+      "test_image_auroc": 0.808910891089109,
+      "test_f1_max_selected_on_test": 0.7692307692307693,
+      "test_registered_only": {
+        "auroc": 0.7945278398807623,
+        "f1_max_selected_on_test": 0.7545454545454545
+      },
+      "test_at_normal_calibration_threshold": {
+        "threshold": 0.010956767958635124,
+        "recall": 0.26,
+        "false_reject_rate": 0.0594059405940594,
+        "confusion": {
+          "tp": 26,
+          "fp": 6,
+          "fn": 74,
+          "tn": 95
+        },
+        "defect_score_recall_excluding_registration_failures": 0.19
+      },
+      "test_fail_safe_operating_point": {
+        "threshold": 0.010956767958635124,
+        "recall": 0.26,
+        "false_reject_rate": 0.0594059405940594,
+        "confusion": {
+          "tp": 26,
+          "fp": 6,
+          "fn": 74,
+          "tn": 95
+        },
+        "defect_score_recall_excluding_registration_failures": 0.19
+      },
+      "test_pixel": {
+        "full_image_auroc_registered_only": 0.9004946004336125,
+        "roi_auroc_registered_only": 0.8878280047627171,
+        "sampled": 1589248,
+        "positives": 2957,
+        "roi_sampled": 481445,
+        "roi_positives": 2648
+      },
+      "test_registration": {
+        "failure_rate": 0.03482587064676617,
+        "failed_normal": 0,
+        "failed_anomaly": 7,
+        "failure_reasons": {
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.689); template: Template registration peak is too low (0.674); phase/ECC: Registered image correlation is too low (0.707) | orb registration failed: Registered image correlation is too low (0.688); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.035)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.533); template: Template registration peak is too low (0.540); phase/ECC: Homography has excessive perspective distortion | orb registration failed: Registered image correlation is too low (0.494); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.023)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.707); template: Template registration peak is too low (0.689); phase/ECC: Registered image correlation is too low (0.716) | orb registration failed: Registered image correlation is too low (0.706); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.041)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.720); template: Template registration peak is too low (0.704); phase/ECC: Registered image correlation is too low (0.733) | orb registration failed: Registered image correlation is too low (0.713); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.047)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.703); template: Template registration peak is too low (0.722); phase/ECC: Registered image correlation is too low (0.741) | orb registration failed: Registered image correlation is too low (0.727); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.087)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.743); template: Template registration peak is too low (0.726); phase/ECC: Registered image correlation is too low (0.749) | orb registration failed: Registered image correlation is too low (0.742); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.055)": 1,
+          "Both orientations rejected: orb registration failed: Registered image correlation is too low (0.692); template: Template registration peak is too low (0.636); phase/ECC: Registered image correlation is too low (0.701) | orb registration failed: Registered image correlation is too low (0.692); template: Ambiguous template registration peak; phase/ECC: Weak or out-of-range phase estimate (0.038)": 1
+        },
+        "methods": {
+          "orb+ecc": 189,
+          "template": 4,
+          "orb": 1
+        },
+        "rotated_180": 7
+      },
+      "test_latency_ms": {
+        "mean": 211.0836473083921,
+        "p50": 188.2864149993111,
+        "p95": 391.8254789987259,
+        "p99": 693.982570001026,
+        "max": 802.8197439998621
+      },
+      "test_registered_only_latency_ms": {
+        "mean": 207.55862482983315,
+        "p50": 187.10212599944498,
+        "p95": 387.3640876498029,
+        "p99": 642.6632253705972,
+        "max": 802.8197439998621
+      },
+      "examples": {
+        "normal": {
+          "image": "pcb3/Data/Images/Normal/0690.JPG",
+          "mask": null,
+          "asset": "docs/reports/assets/golden_visa_pcb3_normal.jpg",
+          "bytes": 34310,
+          "score": 0.0029956706403758953,
+          "method": "orb+ecc",
+          "rotated_180": false
+        },
+        "defect": {
+          "image": "pcb3/Data/Images/Anomaly/076.JPG",
+          "mask": "pcb3/Data/Masks/Anomaly/076.png",
+          "asset": "docs/reports/assets/golden_visa_pcb3_defect.jpg",
+          "bytes": 34300,
+          "score": 0.006463261998071281,
+          "method": "orb+ecc",
+          "rotated_180": false
+        }
+      }
+    },
+    {
+      "class": "pcb4",
+      "fit": {
+        "reference": "pcb4/Data/Images/Normal/0111.JPG",
+        "used_train_images": [
+          "pcb4/Data/Images/Normal/0111.JPG",
+          "pcb4/Data/Images/Normal/0177.JPG",
+          "pcb4/Data/Images/Normal/0408.JPG",
+          "pcb4/Data/Images/Normal/0221.JPG",
+          "pcb4/Data/Images/Normal/0189.JPG",
+          "pcb4/Data/Images/Normal/0590.JPG",
+          "pcb4/Data/Images/Normal/0090.JPG",
+          "pcb4/Data/Images/Normal/0047.JPG",
+          "pcb4/Data/Images/Normal/0541.JPG",
+          "pcb4/Data/Images/Normal/0795.JPG",
+          "pcb4/Data/Images/Normal/0147.JPG",
+          "pcb4/Data/Images/Normal/0511.JPG",
+          "pcb4/Data/Images/Normal/0240.JPG",
+          "pcb4/Data/Images/Normal/0650.JPG",
+          "pcb4/Data/Images/Normal/0847.JPG"
+        ],
+        "canonical_size_wh": [
+          512,
+          416
+        ],
+        "board_roi_fraction": 0.5554856520432693,
+        "registration_methods": {
+          "orb+ecc": 14
+        },
+        "rotated_180": 0,
+        "registration_rejections": 0,
+        "registration_rejection_reasons": {},
+        "fit_seconds": 2.362321239999801
+      },
+      "fit_normal_pool": 813,
+      "calibration_normal_count": 91,
+      "calibration_normal_images": [
+        "pcb4/Data/Images/Normal/0960.JPG",
+        "pcb4/Data/Images/Normal/0818.JPG",
+        "pcb4/Data/Images/Normal/0726.JPG",
+        "pcb4/Data/Images/Normal/0809.JPG",
+        "pcb4/Data/Images/Normal/0492.JPG",
+        "pcb4/Data/Images/Normal/0383.JPG",
+        "pcb4/Data/Images/Normal/0600.JPG",
+        "pcb4/Data/Images/Normal/0588.JPG",
+        "pcb4/Data/Images/Normal/0878.JPG",
+        "pcb4/Data/Images/Normal/0550.JPG",
+        "pcb4/Data/Images/Normal/0048.JPG",
+        "pcb4/Data/Images/Normal/0253.JPG",
+        "pcb4/Data/Images/Normal/0433.JPG",
+        "pcb4/Data/Images/Normal/0124.JPG",
+        "pcb4/Data/Images/Normal/0052.JPG",
+        "pcb4/Data/Images/Normal/0563.JPG",
+        "pcb4/Data/Images/Normal/0905.JPG",
+        "pcb4/Data/Images/Normal/0251.JPG",
+        "pcb4/Data/Images/Normal/0533.JPG",
+        "pcb4/Data/Images/Normal/0635.JPG",
+        "pcb4/Data/Images/Normal/0618.JPG",
+        "pcb4/Data/Images/Normal/0307.JPG",
+        "pcb4/Data/Images/Normal/0202.JPG",
+        "pcb4/Data/Images/Normal/0649.JPG",
+        "pcb4/Data/Images/Normal/0888.JPG",
+        "pcb4/Data/Images/Normal/0512.JPG",
+        "pcb4/Data/Images/Normal/0494.JPG",
+        "pcb4/Data/Images/Normal/0709.JPG",
+        "pcb4/Data/Images/Normal/0276.JPG",
+        "pcb4/Data/Images/Normal/0870.JPG",
+        "pcb4/Data/Images/Normal/0834.JPG",
+        "pcb4/Data/Images/Normal/0853.JPG",
+        "pcb4/Data/Images/Normal/0070.JPG",
+        "pcb4/Data/Images/Normal/0734.JPG",
+        "pcb4/Data/Images/Normal/0578.JPG",
+        "pcb4/Data/Images/Normal/0399.JPG",
+        "pcb4/Data/Images/Normal/0247.JPG",
+        "pcb4/Data/Images/Normal/0130.JPG",
+        "pcb4/Data/Images/Normal/0341.JPG",
+        "pcb4/Data/Images/Normal/0972.JPG",
+        "pcb4/Data/Images/Normal/0887.JPG",
+        "pcb4/Data/Images/Normal/0342.JPG",
+        "pcb4/Data/Images/Normal/0117.JPG",
+        "pcb4/Data/Images/Normal/0627.JPG",
+        "pcb4/Data/Images/Normal/0071.JPG",
+        "pcb4/Data/Images/Normal/0665.JPG",
+        "pcb4/Data/Images/Normal/0441.JPG",
+        "pcb4/Data/Images/Normal/0914.JPG",
+        "pcb4/Data/Images/Normal/0217.JPG",
+        "pcb4/Data/Images/Normal/0045.JPG",
+        "pcb4/Data/Images/Normal/0284.JPG",
+        "pcb4/Data/Images/Normal/0927.JPG",
+        "pcb4/Data/Images/Normal/0122.JPG",
+        "pcb4/Data/Images/Normal/0948.JPG",
+        "pcb4/Data/Images/Normal/0825.JPG",
+        "pcb4/Data/Images/Normal/0568.JPG",
+        "pcb4/Data/Images/Normal/0493.JPG",
+        "pcb4/Data/Images/Normal/0426.JPG",
+        "pcb4/Data/Images/Normal/0714.JPG",
+        "pcb4/Data/Images/Normal/0822.JPG",
+        "pcb4/Data/Images/Normal/0162.JPG",
+        "pcb4/Data/Images/Normal/0609.JPG",
+        "pcb4/Data/Images/Normal/0944.JPG",
+        "pcb4/Data/Images/Normal/0846.JPG",
+        "pcb4/Data/Images/Normal/0849.JPG",
+        "pcb4/Data/Images/Normal/0973.JPG",
+        "pcb4/Data/Images/Normal/0288.JPG",
+        "pcb4/Data/Images/Normal/0467.JPG",
+        "pcb4/Data/Images/Normal/0666.JPG",
+        "pcb4/Data/Images/Normal/0565.JPG",
+        "pcb4/Data/Images/Normal/0235.JPG",
+        "pcb4/Data/Images/Normal/0163.JPG",
+        "pcb4/Data/Images/Normal/0395.JPG",
+        "pcb4/Data/Images/Normal/0950.JPG",
+        "pcb4/Data/Images/Normal/0084.JPG",
+        "pcb4/Data/Images/Normal/0706.JPG",
+        "pcb4/Data/Images/Normal/0265.JPG",
+        "pcb4/Data/Images/Normal/0548.JPG",
+        "pcb4/Data/Images/Normal/0998.JPG",
+        "pcb4/Data/Images/Normal/0954.JPG",
+        "pcb4/Data/Images/Normal/0378.JPG",
+        "pcb4/Data/Images/Normal/0161.JPG",
+        "pcb4/Data/Images/Normal/0057.JPG",
+        "pcb4/Data/Images/Normal/0601.JPG",
+        "pcb4/Data/Images/Normal/0424.JPG",
+        "pcb4/Data/Images/Normal/0355.JPG",
+        "pcb4/Data/Images/Normal/0821.JPG",
+        "pcb4/Data/Images/Normal/0079.JPG",
+        "pcb4/Data/Images/Normal/0643.JPG",
+        "pcb4/Data/Images/Normal/0194.JPG",
+        "pcb4/Data/Images/Normal/0140.JPG"
+      ],
+      "calibration_registration_failures": 0,
+      "calibration_failure_reasons": {},
+      "calibration_variants": [
+        {
+          "variant": "mean_tolerance_diff",
+          "threshold": 0.05908895803025979,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.06593406593406594
+        },
+        {
+          "variant": "max_blob_fraction",
+          "threshold": 0.09825548962929155,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.054945054945054944
+        },
+        {
+          "variant": "mean_ssim_drop",
+          "threshold": 0.11379918456077576,
+          "constraint_feasible": true,
+          "calibration_frr": 0.04395604395604396,
+          "cross_validated_normal_frr": 0.054945054945054944
+        }
+      ],
+      "selected_variant": "max_blob_fraction",
+      "test_normal": 101,
+      "test_anomaly": 100,
+      "test_variants": {
+        "mean_tolerance_diff": {
+          "auroc": 0.86,
+          "f1_max_selected_on_test": 0.8421052631578947
+        },
+        "max_blob_fraction": {
+          "auroc": 0.8157425742574257,
+          "f1_max_selected_on_test": 0.8173913043478261
+        },
+        "mean_ssim_drop": {
+          "auroc": 0.9413861386138613,
+          "f1_max_selected_on_test": 0.9519230769230769
+        }
+      },
+      "test_image_auroc": 0.8157425742574257,
+      "test_f1_max_selected_on_test": 0.8173913043478261,
+      "test_registered_only": {
+        "auroc": 0.8157425742574257,
+        "f1_max_selected_on_test": 0.8173913043478261
+      },
+      "test_at_normal_calibration_threshold": {
+        "threshold": 0.09825548962929155,
+        "recall": 0.06,
+        "false_reject_rate": 0.0297029702970297,
+        "confusion": {
+          "tp": 6,
+          "fp": 3,
+          "fn": 94,
+          "tn": 98
+        },
+        "defect_score_recall_excluding_registration_failures": 0.06
+      },
+      "test_fail_safe_operating_point": {
+        "threshold": 0.09825548962929155,
+        "recall": 0.06,
+        "false_reject_rate": 0.0297029702970297,
+        "confusion": {
+          "tp": 6,
+          "fp": 3,
+          "fn": 94,
+          "tn": 98
+        },
+        "defect_score_recall_excluding_registration_failures": 0.06
+      },
+      "test_pixel": {
+        "full_image_auroc_registered_only": 0.9050676606880638,
+        "roi_auroc_registered_only": 0.8333244006298528,
+        "sampled": 1646592,
+        "positives": 11007,
+        "roi_sampled": 920389,
+        "roi_positives": 11007
+      },
+      "test_registration": {
+        "failure_rate": 0.0,
+        "failed_normal": 0,
+        "failed_anomaly": 0,
+        "failure_reasons": {},
+        "methods": {
+          "orb+ecc": 200,
+          "orb": 1
+        },
+        "rotated_180": 0
+      },
+      "test_latency_ms": {
+        "mean": 170.1721589799662,
+        "p50": 160.78160799952457,
+        "p95": 241.66739900101675,
+        "p99": 285.9088810000685,
+        "max": 357.9619219999586
+      },
+      "test_registered_only_latency_ms": {
+        "mean": 170.1721589799662,
+        "p50": 160.78160799952457,
+        "p95": 241.66739900101675,
+        "p99": 285.9088810000685,
+        "max": 357.9619219999586
+      },
+      "examples": {}
+    }
+  ],
+  "macro": {
+    "test_image_auroc": 0.8400008663366336,
+    "test_f1_max_selected_on_test": 0.8029349098192685
+  }
+}

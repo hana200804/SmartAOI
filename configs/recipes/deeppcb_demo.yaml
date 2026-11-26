@@ -1,0 +1,20 @@
+name: deeppcb_demo
+version: "1.0.0"
+description: "Demo PCB trần DeepPCB. Trình dựng demo sẽ tạo thư mục ảnh mẫu theo FOV."
+board_type: bare_pcb
+golden_library: datasets/raw/deeppcb/golden_library
+image_width: 640
+image_height: 640
+alignment: orb
+rois:
+  - {name: BOARD, x: 0, y: 0, w: 640, h: 640}
+inspectors:
+  golden: true
+  detector: false
+  detector_model: models/deeppcb_yolo.onnx  # Enable after training and exporting the model on Colab.
+rules:
+  critical_defect_types: [short, open, extra_material, missing_material]
+  ignore_below: 0.25  # Drop low-confidence noise.
+  fail_confidence: 0.60  # Findings below this threshold are sent for review.
+  max_defect_count: 0  # Do not accept confirmed defects in the demo.
+  on_system_error: REVIEW

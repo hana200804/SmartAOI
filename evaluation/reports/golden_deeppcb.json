@@ -1,0 +1,2101 @@
+{
+  "started_at_utc": "2026-11-25T17:23:19.630090+00:00",
+  "wall_seconds": 486.1225704799999,
+  "environment": {
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.12.15",
+    "opencv": "4.14.0",
+    "numpy": "2.2.6",
+    "logical_cpu_count": 12,
+    "opencv_threads": 1,
+    "opencv_opencl": false
+  },
+  "dataset": "/home/hau/Màn hình nền/Quanta/SmartAOI/datasets/raw/deeppcb/PCBData",
+  "split_sizes": {
+    "trainval": 1000,
+    "test": 500
+  },
+  "limit": null,
+  "seed": 1234,
+  "iou_strictly_above": 0.33,
+  "params": {
+    "diff_threshold": 95,
+    "edge_tolerance_px": 2,
+    "min_defect_area_px": 6,
+    "morph_kernel": 3,
+    "ssim_threshold": 0.8
+  },
+  "minimum_box_px": 40,
+  "tuning": {
+    "split": "trainval",
+    "alignment": "none",
+    "target": "convention-matched F1; ties prefer fewer FP then smaller minimum box",
+    "ground_truth_box_median_wh_px": [
+      35.0,
+      33.0
+    ],
+    "strict_grid": [
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 1065,
+        "fp": 73687,
+        "fn": 5808,
+        "precision": 0.014247110445205479,
+        "recall": 0.15495416848537757,
+        "f1": 0.026094946401225116
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 1015,
+        "fp": 52557,
+        "fn": 5858,
+        "precision": 0.018946464571044576,
+        "recall": 0.14767932489451477,
+        "f1": 0.0335842501447597
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 1065,
+        "fp": 51312,
+        "fn": 5808,
+        "precision": 0.02033335242568303,
+        "recall": 0.15495416848537757,
+        "f1": 0.035949367088607596
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 1015,
+        "fp": 39533,
+        "fn": 5858,
+        "precision": 0.02503206076748545,
+        "recall": 0.14767932489451477,
+        "f1": 0.04280803863267329
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 621,
+        "fp": 13747,
+        "fn": 6252,
+        "precision": 0.04322104677060134,
+        "recall": 0.09035355739851593,
+        "f1": 0.05847182336048209
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 622,
+        "fp": 13324,
+        "fn": 6251,
+        "precision": 0.04460060232324681,
+        "recall": 0.09049905427033318,
+        "f1": 0.05975311013977617
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 621,
+        "fp": 10982,
+        "fn": 6252,
+        "precision": 0.05352064121347927,
+        "recall": 0.09035355739851593,
+        "f1": 0.06722234249837628
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 622,
+        "fp": 10843,
+        "fn": 6251,
+        "precision": 0.05425207152202355,
+        "recall": 0.09049905427033318,
+        "f1": 0.06783727778383684
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 649,
+        "fp": 32234,
+        "fn": 6224,
+        "precision": 0.019736642033877688,
+        "recall": 0.0944274698093991,
+        "f1": 0.032649159875238955
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 495,
+        "fp": 24185,
+        "fn": 6378,
+        "precision": 0.020056726094003243,
+        "recall": 0.07202095154954169,
+        "f1": 0.031375780432922384
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 649,
+        "fp": 22893,
+        "fn": 6224,
+        "precision": 0.027567751253079604,
+        "recall": 0.0944274698093991,
+        "f1": 0.04267631103074141
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 495,
+        "fp": 16435,
+        "fn": 6378,
+        "precision": 0.02923803898405198,
+        "recall": 0.07202095154954169,
+        "f1": 0.041591396042515646
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 334,
+        "fp": 8543,
+        "fn": 6539,
+        "precision": 0.03762532387067703,
+        "recall": 0.04859595518696348,
+        "f1": 0.042412698412698416
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 322,
+        "fp": 7737,
+        "fn": 6551,
+        "precision": 0.039955329445340616,
+        "recall": 0.04684999272515641,
+        "f1": 0.043128850790249126
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "tp": 334,
+        "fp": 7300,
+        "fn": 6539,
+        "precision": 0.04375163741157977,
+        "recall": 0.04859595518696348,
+        "f1": 0.04604673605845454
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "tp": 322,
+        "fp": 6755,
+        "fn": 6551,
+        "precision": 0.04549950544015826,
+        "recall": 0.04684999272515641,
+        "f1": 0.046164874551971324
+      }
+    ],
+    "convention_matched_grid": [
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4820,
+        "fp": 69932,
+        "fn": 2053,
+        "precision": 0.0644798801369863,
+        "recall": 0.7012949221591736,
+        "f1": 0.1181010719754977
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6037,
+        "fp": 68715,
+        "fn": 836,
+        "precision": 0.08076038099315068,
+        "recall": 0.878364615160774,
+        "f1": 0.14792036753445637
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6147,
+        "fp": 68605,
+        "fn": 726,
+        "precision": 0.08223191352739725,
+        "recall": 0.8943692710606722,
+        "f1": 0.1506156202143951
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6185,
+        "fp": 68567,
+        "fn": 688,
+        "precision": 0.08274026113013698,
+        "recall": 0.8998981521897279,
+        "f1": 0.15154670750382848
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6196,
+        "fp": 68556,
+        "fn": 677,
+        "precision": 0.08288741438356165,
+        "recall": 0.9014986177797177,
+        "f1": 0.15181623277182235
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 5059,
+        "fp": 48513,
+        "fn": 1814,
+        "precision": 0.09443365937430001,
+        "recall": 0.7360686745234978,
+        "f1": 0.16739184382496483
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6367,
+        "fp": 47205,
+        "fn": 506,
+        "precision": 0.11884939893974464,
+        "recall": 0.9263785828604685,
+        "f1": 0.21067085780461578
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6468,
+        "fp": 47104,
+        "fn": 405,
+        "precision": 0.12073471216307026,
+        "recall": 0.9410737669140113,
+        "f1": 0.2140127388535032
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6486,
+        "fp": 47086,
+        "fn": 387,
+        "precision": 0.1210707085791085,
+        "recall": 0.943692710606722,
+        "f1": 0.21460832161469104
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6492,
+        "fp": 47080,
+        "fn": 381,
+        "precision": 0.12118270738445457,
+        "recall": 0.9445656918376255,
+        "f1": 0.21480684920175366
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4805,
+        "fp": 47572,
+        "fn": 2068,
+        "precision": 0.0917387402867671,
+        "recall": 0.6991124690819147,
+        "f1": 0.16219409282700423
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6006,
+        "fp": 46371,
+        "fn": 867,
+        "precision": 0.114668652271035,
+        "recall": 0.8738542121344391,
+        "f1": 0.20273417721518988
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6103,
+        "fp": 46274,
+        "fn": 770,
+        "precision": 0.11652061019149627,
+        "recall": 0.8879674087007129,
+        "f1": 0.2060084388185654
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6129,
+        "fp": 46248,
+        "fn": 744,
+        "precision": 0.11701701128357866,
+        "recall": 0.8917503273679616,
+        "f1": 0.2068860759493671
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6134,
+        "fp": 46243,
+        "fn": 739,
+        "precision": 0.11711247303205606,
+        "recall": 0.8924778117270479,
+        "f1": 0.2070548523206751
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 5043,
+        "fp": 35505,
+        "fn": 1830,
+        "precision": 0.12437111571470849,
+        "recall": 0.7337407245744216,
+        "f1": 0.21269058012273043
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6340,
+        "fp": 34208,
+        "fn": 533,
+        "precision": 0.15635789681365295,
+        "recall": 0.9224501673214026,
+        "f1": 0.26739208367600853
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6437,
+        "fp": 34111,
+        "fn": 436,
+        "precision": 0.15875012331064417,
+        "recall": 0.9365633638876765,
+        "f1": 0.2714830982054364
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6456,
+        "fp": 34092,
+        "fn": 417,
+        "precision": 0.15921870375850844,
+        "recall": 0.9393278044522043,
+        "f1": 0.27228443094831406
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6461,
+        "fp": 34087,
+        "fn": 412,
+        "precision": 0.15934201440268325,
+        "recall": 0.9400552888112905,
+        "f1": 0.2724953079859134
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4735,
+        "fp": 9633,
+        "fn": 2138,
+        "precision": 0.32955178173719374,
+        "recall": 0.6889276880547068,
+        "f1": 0.44583588343298336
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6477,
+        "fp": 7891,
+        "fn": 396,
+        "precision": 0.450793429844098,
+        "recall": 0.9423832387603667,
+        "f1": 0.6098582929240619
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6658,
+        "fp": 7710,
+        "fn": 215,
+        "precision": 0.46339086859688194,
+        "recall": 0.9687181725592899,
+        "f1": 0.6269008050468434
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6697,
+        "fp": 7671,
+        "fn": 176,
+        "precision": 0.4661052338530067,
+        "recall": 0.9743925505601629,
+        "f1": 0.6305729485429122
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6700,
+        "fp": 7668,
+        "fn": 173,
+        "precision": 0.4663140311804009,
+        "recall": 0.9748290411756148,
+        "f1": 0.630855421119533
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4724,
+        "fp": 9222,
+        "fn": 2149,
+        "precision": 0.33873512118170085,
+        "recall": 0.687327222464717,
+        "f1": 0.45381622556318746
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6466,
+        "fp": 7480,
+        "fn": 407,
+        "precision": 0.46364548974616376,
+        "recall": 0.9407827731703768,
+        "f1": 0.6211633603919496
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6644,
+        "fp": 7302,
+        "fn": 229,
+        "precision": 0.4764090061666428,
+        "recall": 0.9666812163538484,
+        "f1": 0.6382631250300207
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6683,
+        "fp": 7263,
+        "fn": 190,
+        "precision": 0.4792055069553994,
+        "recall": 0.9723555943547214,
+        "f1": 0.6420097026754407
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6685,
+        "fp": 7261,
+        "fn": 188,
+        "precision": 0.4793489172522587,
+        "recall": 0.9726465880983559,
+        "f1": 0.6422018348623854
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4598,
+        "fp": 7005,
+        "fn": 2275,
+        "precision": 0.3962768249590623,
+        "recall": 0.6689946166157428,
+        "f1": 0.4977267806884607
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6318,
+        "fp": 5285,
+        "fn": 555,
+        "precision": 0.544514349737137,
+        "recall": 0.919249236141423,
+        "f1": 0.6839142671573933
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6500,
+        "fp": 5103,
+        "fn": 373,
+        "precision": 0.5601999482892356,
+        "recall": 0.9457296668121635,
+        "f1": 0.7036155011907339
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6539,
+        "fp": 5064,
+        "fn": 334,
+        "precision": 0.5635611479789709,
+        "recall": 0.9514040448130365,
+        "f1": 0.7078371941978784
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6544,
+        "fp": 5059,
+        "fn": 329,
+        "precision": 0.5639920710161165,
+        "recall": 0.9521315291721228,
+        "f1": 0.7083784368911019
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4584,
+        "fp": 6881,
+        "fn": 2289,
+        "precision": 0.3998255560401221,
+        "recall": 0.6669576604103011,
+        "f1": 0.4999454684262188
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6305,
+        "fp": 5160,
+        "fn": 568,
+        "precision": 0.5499345835150458,
+        "recall": 0.9173577768077986,
+        "f1": 0.6876431453811757
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6485,
+        "fp": 4980,
+        "fn": 388,
+        "precision": 0.5656345399040559,
+        "recall": 0.9435472137349047,
+        "f1": 0.7072745119424146
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6524,
+        "fp": 4941,
+        "fn": 349,
+        "precision": 0.5690361971216746,
+        "recall": 0.9492215917357777,
+        "f1": 0.7115279746973497
+      },
+      {
+        "params": {
+          "diff_threshold": 40,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6528,
+        "fp": 4937,
+        "fn": 345,
+        "precision": 0.5693850850414305,
+        "recall": 0.9498035792230467,
+        "f1": 0.7119642272875996
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4429,
+        "fp": 28454,
+        "fn": 2444,
+        "precision": 0.13468965726971383,
+        "recall": 0.6444056452786265,
+        "f1": 0.22280913572794045
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6038,
+        "fp": 26845,
+        "fn": 835,
+        "precision": 0.18362071587142292,
+        "recall": 0.8785101120325913,
+        "f1": 0.30375289264513533
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6169,
+        "fp": 26714,
+        "fn": 704,
+        "precision": 0.18760453729890825,
+        "recall": 0.8975702022406519,
+        "f1": 0.31034309286648554
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6199,
+        "fp": 26684,
+        "fn": 674,
+        "precision": 0.18851686281665297,
+        "recall": 0.9019351083951695,
+        "f1": 0.3118522990240467
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6208,
+        "fp": 26675,
+        "fn": 665,
+        "precision": 0.1887905604719764,
+        "recall": 0.9032445802415248,
+        "f1": 0.31230506087131504
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4664,
+        "fp": 20016,
+        "fn": 2209,
+        "precision": 0.18897893030794166,
+        "recall": 0.6785974101556816,
+        "f1": 0.2956295756346465
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6521,
+        "fp": 18159,
+        "fn": 352,
+        "precision": 0.2642220421393841,
+        "recall": 0.9487851011203259,
+        "f1": 0.4133362913193674
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6654,
+        "fp": 18026,
+        "fn": 219,
+        "precision": 0.26961102106969204,
+        "recall": 0.9681361850720209,
+        "f1": 0.42176655151649606
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6684,
+        "fp": 17996,
+        "fn": 189,
+        "precision": 0.27082658022690437,
+        "recall": 0.9725010912265386,
+        "f1": 0.4236681139669762
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6685,
+        "fp": 17995,
+        "fn": 188,
+        "precision": 0.2708670988654781,
+        "recall": 0.9726465880983559,
+        "f1": 0.4237314993819922
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4372,
+        "fp": 19170,
+        "fn": 2501,
+        "precision": 0.1857106448050293,
+        "recall": 0.6361123235850429,
+        "f1": 0.287489725464409
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 5972,
+        "fp": 17570,
+        "fn": 901,
+        "precision": 0.253674284257922,
+        "recall": 0.8689073184926525,
+        "f1": 0.39270096991615977
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6097,
+        "fp": 17445,
+        "fn": 776,
+        "precision": 0.25898394359017923,
+        "recall": 0.8870944274698094,
+        "f1": 0.40092059838895283
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6124,
+        "fp": 17418,
+        "fn": 749,
+        "precision": 0.26013083000594683,
+        "recall": 0.8910228430088754,
+        "f1": 0.4026960381390761
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6132,
+        "fp": 17410,
+        "fn": 741,
+        "precision": 0.2604706482032113,
+        "recall": 0.8921868179834134,
+        "f1": 0.4032220943613349
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4604,
+        "fp": 12326,
+        "fn": 2269,
+        "precision": 0.2719432959243946,
+        "recall": 0.6698675978466463,
+        "f1": 0.3868419947065496
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6459,
+        "fp": 10471,
+        "fn": 414,
+        "precision": 0.3815121086828116,
+        "recall": 0.939764295067656,
+        "f1": 0.5427047010880981
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6588,
+        "fp": 10342,
+        "fn": 285,
+        "precision": 0.3891317188422918,
+        "recall": 0.9585333915320821,
+        "f1": 0.5535436709658447
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6618,
+        "fp": 10312,
+        "fn": 255,
+        "precision": 0.3909037212049616,
+        "recall": 0.9628982976865997,
+        "f1": 0.556064361635088
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 0,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6619,
+        "fp": 10311,
+        "fn": 254,
+        "precision": 0.3909627879503839,
+        "recall": 0.963043794558417,
+        "f1": 0.5561483846573961
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4180,
+        "fp": 4697,
+        "fn": 2693,
+        "precision": 0.4708798017348203,
+        "recall": 0.6081769241961298,
+        "f1": 0.5307936507936508
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6278,
+        "fp": 2599,
+        "fn": 595,
+        "precision": 0.7072209079644024,
+        "recall": 0.9134293612687328,
+        "f1": 0.7972063492063493
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6490,
+        "fp": 2387,
+        "fn": 383,
+        "precision": 0.7311028500619579,
+        "recall": 0.944274698093991,
+        "f1": 0.8241269841269842
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6545,
+        "fp": 2332,
+        "fn": 328,
+        "precision": 0.7372986369268897,
+        "recall": 0.95227702604394,
+        "f1": 0.8311111111111111
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6559,
+        "fp": 2318,
+        "fn": 314,
+        "precision": 0.7388757463106905,
+        "recall": 0.9543139822493817,
+        "f1": 0.8328888888888889
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 4081,
+        "fp": 3978,
+        "fn": 2792,
+        "precision": 0.5063903710137734,
+        "recall": 0.5937727338862214,
+        "f1": 0.5466113045807661
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 6198,
+        "fp": 1861,
+        "fn": 675,
+        "precision": 0.7690780493857798,
+        "recall": 0.9017896115233522,
+        "f1": 0.8301634074470935
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 6416,
+        "fp": 1643,
+        "fn": 457,
+        "precision": 0.7961285519295198,
+        "recall": 0.933507929579514,
+        "f1": 0.8593624430752745
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6469,
+        "fp": 1590,
+        "fn": 404,
+        "precision": 0.802705050254374,
+        "recall": 0.9412192637858287,
+        "f1": 0.8664612911867131
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 6,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6484,
+        "fp": 1575,
+        "fn": 389,
+        "precision": 0.8045663233651817,
+        "recall": 0.9434017168630875,
+        "f1": 0.8684703991427806
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 3730,
+        "fp": 3904,
+        "fn": 3143,
+        "precision": 0.48860361540476815,
+        "recall": 0.5427033318783646,
+        "f1": 0.514234507479148
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 5769,
+        "fp": 1865,
+        "fn": 1104,
+        "precision": 0.7556981922976159,
+        "recall": 0.8393714535137494,
+        "f1": 0.7953401806024678
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 5978,
+        "fp": 1656,
+        "fn": 895,
+        "precision": 0.7830757139114488,
+        "recall": 0.869780299723556,
+        "f1": 0.8241538567588061
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6031,
+        "fp": 1603,
+        "fn": 842,
+        "precision": 0.7900183390096934,
+        "recall": 0.8774916339298705,
+        "f1": 0.8314606741573034
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 1,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6051,
+        "fp": 1583,
+        "fn": 822,
+        "precision": 0.792638197537333,
+        "recall": 0.8804015713662157,
+        "f1": 0.8342179637416419
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 20,
+        "tp": 3668,
+        "fp": 3409,
+        "fn": 3205,
+        "precision": 0.5182987141444114,
+        "recall": 0.5336825258256948,
+        "f1": 0.5258781362007169
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 26,
+        "tp": 5737,
+        "fp": 1340,
+        "fn": 1136,
+        "precision": 0.8106542320192172,
+        "recall": 0.8347155536155972,
+        "f1": 0.8225089605734767
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 30,
+        "tp": 5953,
+        "fp": 1124,
+        "fn": 920,
+        "precision": 0.841175639395224,
+        "recall": 0.8661428779281245,
+        "f1": 0.8534767025089606
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 33,
+        "tp": 6006,
+        "fp": 1071,
+        "fn": 867,
+        "precision": 0.8486646884272997,
+        "recall": 0.8738542121344391,
+        "f1": 0.8610752688172043
+      },
+      {
+        "params": {
+          "diff_threshold": 95,
+          "edge_tolerance_px": 2,
+          "min_defect_area_px": 16,
+          "morph_kernel": 3,
+          "ssim_threshold": 0.8
+        },
+        "minimum_box_px": 40,
+        "tp": 6027,
+        "fp": 1050,
+        "fn": 846,
+        "precision": 0.8516320474777448,
+        "recall": 0.8769096464426015,
+        "f1": 0.8640860215053764
+      }
+    ],
+    "selected_metrics": {
+      "tp": 6484,
+      "fp": 1575,
+      "fn": 389,
+      "precision": 0.8045663233651817,
+      "recall": 0.9434017168630875,
+      "f1": 0.8684703991427806
+    }
+  },
+  "test": {
+    "none": {
+      "strict": {
+        "class_agnostic": {
+          "tp": 129,
+          "fp": 3596,
+          "fn": 3011,
+          "precision": 0.03463087248322148,
+          "recall": 0.0410828025477707,
+          "f1": 0.03758193736343773
+        },
+        "per_polarity": {
+          "missing_material": {
+            "tp": 0,
+            "fp": 1835,
+            "fn": 1715,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "extra_material": {
+            "tp": 0,
+            "fp": 1890,
+            "fn": 1425,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "per_original_class_localization_recall": {
+          "open": {
+            "matched": 27,
+            "total": 659,
+            "recall": 0.0409711684370258
+          },
+          "short": {
+            "matched": 13,
+            "total": 478,
+            "recall": 0.027196652719665274
+          },
+          "mousebite": {
+            "matched": 6,
+            "total": 586,
+            "recall": 0.010238907849829351
+          },
+          "spur": {
+            "matched": 1,
+            "total": 483,
+            "recall": 0.002070393374741201
+          },
+          "copper": {
+            "matched": 66,
+            "total": 464,
+            "recall": 0.14224137931034483
+          },
+          "pin-hole": {
+            "matched": 16,
+            "total": 470,
+            "recall": 0.03404255319148936
+          }
+        },
+        "localized_defect_boards": 101,
+        "localized_board_rate": 0.202
+      },
+      "convention_matched": {
+        "minimum_box_px": 40,
+        "class_agnostic": {
+          "tp": 2940,
+          "fp": 785,
+          "fn": 200,
+          "precision": 0.789261744966443,
+          "recall": 0.9363057324840764,
+          "f1": 0.8565185724690458
+        },
+        "per_polarity": {
+          "missing_material": {
+            "tp": 1,
+            "fp": 1834,
+            "fn": 1714,
+            "precision": 0.0005449591280653951,
+            "recall": 0.0005830903790087463,
+            "f1": 0.0005633802816901409
+          },
+          "extra_material": {
+            "tp": 4,
+            "fp": 1886,
+            "fn": 1421,
+            "precision": 0.0021164021164021165,
+            "recall": 0.002807017543859649,
+            "f1": 0.0024132730015082957
+          }
+        },
+        "per_original_class_localization_recall": {
+          "open": {
+            "matched": 556,
+            "total": 659,
+            "recall": 0.8437025796661608
+          },
+          "short": {
+            "matched": 429,
+            "total": 478,
+            "recall": 0.897489539748954
+          },
+          "mousebite": {
+            "matched": 553,
+            "total": 586,
+            "recall": 0.9436860068259386
+          },
+          "spur": {
+            "matched": 468,
+            "total": 483,
+            "recall": 0.968944099378882
+          },
+          "copper": {
+            "matched": 464,
+            "total": 464,
+            "recall": 1.0
+          },
+          "pin-hole": {
+            "matched": 470,
+            "total": 470,
+            "recall": 1.0
+          }
+        },
+        "localized_defect_boards": 500,
+        "localized_board_rate": 1.0
+      },
+      "localization_hit_rate": {
+        "gt_hit": 2950,
+        "predictions_hit": 3009,
+        "predictions": 3725,
+        "ground_truth": 3140,
+        "ground_truth_with_detection_center_rate": 0.9394904458598726,
+        "detection_centers_inside_ground_truth_rate": 0.8077852348993289
+      },
+      "defect_boards": 500,
+      "predicted_defect_boards": 500,
+      "board_detected_rate": 1.0,
+      "alignment_methods": {
+        "none": 500
+      },
+      "alignment_rejections": 0,
+      "alignment_rejection_reasons": {},
+      "inspector_latency_ms": {
+        "mean": 13.125994852034637,
+        "p50": 11.710312999639427,
+        "p95": 21.019340550083122,
+        "p99": 28.597434401199276,
+        "max": 37.05330200136814
+      },
+      "strict_failure_cases": {
+        "missed": {
+          "image": "group90100/90100/90100009_test.jpg",
+          "count": 13,
+          "example": {
+            "label": "open",
+            "box": {
+              "x": 365,
+              "y": 9,
+              "w": 38,
+              "h": 40
+            }
+          },
+          "best_iou": 0.02763157894736842
+        },
+        "false_positives": {
+          "image": "group12300/12300/12300244_test.jpg",
+          "count": 59,
+          "example": {
+            "defect_type": "extra_material",
+            "confidence": 0.8403,
+            "bbox": {
+              "x": 268,
+              "y": 245,
+              "w": 7,
+              "h": 4
+            },
+            "source": "golden",
+            "roi_name": null,
+            "area_px": 11,
+            "extra": {
+              "mean_abs_diff": 201.44444444444443,
+              "mean_signed_diff": 201.44444444444443,
+              "mean_tolerance_diff": 173.83333333333331,
+              "ssim": 0.0011074248185549448
+            }
+          },
+          "best_iou": 0.026923076923076925
+        },
+        "wrong_polarity": {
+          "image": "group44000/44000/44000020_test.jpg",
+          "count": 4,
+          "expected": {
+            "label": "pin-hole",
+            "polarity": "missing_material",
+            "box": {
+              "x": 269,
+              "y": 32,
+              "w": 26,
+              "h": 26
+            }
+          },
+          "prediction": {
+            "defect_type": "extra_material",
+            "confidence": 0.7692,
+            "bbox": {
+              "x": 268,
+              "y": 31,
+              "w": 29,
+              "h": 29
+            },
+            "source": "golden",
+            "roi_name": null,
+            "area_px": 780,
+            "extra": {
+              "mean_abs_diff": 137.44868035190615,
+              "mean_signed_diff": 137.44868035190615,
+              "mean_tolerance_diff": 137.31378299120234,
+              "ssim": 8.123784761499502e-05
+            }
+          },
+          "iou": 0.8038049940546967
+        }
+      }
+    },
+    "orb": {
+      "strict": {
+        "class_agnostic": {
+          "tp": 196,
+          "fp": 2981,
+          "fn": 2944,
+          "precision": 0.06169342146679257,
+          "recall": 0.062420382165605096,
+          "f1": 0.062054772835206586
+        },
+        "per_polarity": {
+          "missing_material": {
+            "tp": 0,
+            "fp": 1499,
+            "fn": 1715,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "extra_material": {
+            "tp": 0,
+            "fp": 1678,
+            "fn": 1425,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "per_original_class_localization_recall": {
+          "open": {
+            "matched": 32,
+            "total": 659,
+            "recall": 0.048558421851289835
+          },
+          "short": {
+            "matched": 17,
+            "total": 478,
+            "recall": 0.03556485355648536
+          },
+          "mousebite": {
+            "matched": 6,
+            "total": 586,
+            "recall": 0.010238907849829351
+          },
+          "spur": {
+            "matched": 1,
+            "total": 483,
+            "recall": 0.002070393374741201
+          },
+          "copper": {
+            "matched": 102,
+            "total": 464,
+            "recall": 0.21982758620689655
+          },
+          "pin-hole": {
+            "matched": 38,
+            "total": 470,
+            "recall": 0.08085106382978724
+          }
+        },
+        "localized_defect_boards": 152,
+        "localized_board_rate": 0.304
+      },
+      "convention_matched": {
+        "minimum_box_px": 40,
+        "class_agnostic": {
+          "tp": 2931,
+          "fp": 246,
+          "fn": 209,
+          "precision": 0.9225684608120869,
+          "recall": 0.9334394904458598,
+          "f1": 0.9279721386734209
+        },
+        "per_polarity": {
+          "missing_material": {
+            "tp": 2,
+            "fp": 1497,
+            "fn": 1713,
+            "precision": 0.00133422281521014,
+            "recall": 0.0011661807580174927,
+            "f1": 0.0012445550715619166
+          },
+          "extra_material": {
+            "tp": 2,
+            "fp": 1676,
+            "fn": 1423,
+            "precision": 0.0011918951132300357,
+            "recall": 0.0014035087719298245,
+            "f1": 0.0012890750886239124
+          }
+        },
+        "per_original_class_localization_recall": {
+          "open": {
+            "matched": 553,
+            "total": 659,
+            "recall": 0.8391502276176024
+          },
+          "short": {
+            "matched": 429,
+            "total": 478,
+            "recall": 0.897489539748954
+          },
+          "mousebite": {
+            "matched": 554,
+            "total": 586,
+            "recall": 0.9453924914675768
+          },
+          "spur": {
+            "matched": 472,
+            "total": 483,
+            "recall": 0.9772256728778468
+          },
+          "copper": {
+            "matched": 459,
+            "total": 464,
+            "recall": 0.9892241379310345
+          },
+          "pin-hole": {
+            "matched": 464,
+            "total": 470,
+            "recall": 0.9872340425531915
+          }
+        },
+        "localized_defect_boards": 494,
+        "localized_board_rate": 0.988
+      },
+      "localization_hit_rate": {
+        "gt_hit": 2936,
+        "predictions_hit": 2985,
+        "predictions": 3177,
+        "ground_truth": 3140,
+        "ground_truth_with_detection_center_rate": 0.935031847133758,
+        "detection_centers_inside_ground_truth_rate": 0.939565627950897
+      },
+      "defect_boards": 500,
+      "predicted_defect_boards": 494,
+      "board_detected_rate": 0.988,
+      "alignment_methods": {
+        "orb+ecc": 438,
+        "phase+ecc": 21,
+        "template": 33,
+        "orb": 2
+      },
+      "alignment_rejections": 6,
+      "alignment_rejection_reasons": {
+        "orb registration failed: No registration descriptors; template: Insufficient texture for template registration; phase/ECC: Registered image correlation is too low (0.869)": 1,
+        "orb registration failed: Too few registration inliers (5/14); template: Ambiguous template registration peak; phase/ECC: Homography has excessive perspective distortion": 1,
+        "orb registration failed: Too few registration inliers (9/17); template: Ambiguous template registration peak; phase/ECC: Homography flips or excessively distorts the board": 1,
+        "orb registration failed: No registration descriptors; template: Ambiguous template registration peak; phase/ECC: Insufficient spatial texture for phase/ECC registration": 1,
+        "orb registration failed: Only 3 distinct registration matches; template: Ambiguous template registration peak; phase/ECC: Insufficient spatial texture for phase/ECC registration": 1,
+        "orb registration failed: Only 6 distinct registration matches; template: Ambiguous template registration peak; phase/ECC: Homography has excessive perspective distortion": 1
+      },
+      "inspector_latency_ms": {
+        "mean": 208.7339126140214,
+        "p50": 184.4054644998323,
+        "p95": 339.90041285078354,
+        "p99": 653.1436439007841,
+        "max": 1352.0944009997038
+      },
+      "strict_failure_cases": {
+        "missed": {
+          "image": "group90100/90100/90100009_test.jpg",
+          "count": 13,
+          "example": {
+            "label": "open",
+            "box": {
+              "x": 365,
+              "y": 9,
+              "w": 38,
+              "h": 40
+            }
+          },
+          "best_iou": 0.039473684210526314
+        },
+        "false_positives": {
+          "image": "group44000/44000/44000020_test.jpg",
+          "count": 44,
+          "example": {
+            "defect_type": "extra_material",
+            "confidence": 0.7502,
+            "bbox": {
+              "x": 339,
+              "y": 597,
+              "w": 35,
+              "h": 6
+            },
+            "source": "golden",
+            "roi_name": null,
+            "area_px": 72,
+            "extra": {
+              "mean_abs_diff": 127.62037037037037,
+              "mean_signed_diff": 127.62037037037037,
+              "mean_tolerance_diff": 127.62037037037037,
+              "ssim": 1.8685729342164616e-05
+            }
+          },
+          "best_iou": 0.031725049570389956
+        },
+        "wrong_polarity": {
+          "image": "group13000/13000/13000208_test.jpg",
+          "count": 3,
+          "expected": {
+            "label": "copper",
+            "polarity": "extra_material",
+            "box": {
+              "x": 323,
+              "y": 211,
+              "w": 70,
+              "h": 43
+            }
+          },
+          "prediction": {
+            "defect_type": "missing_material",
+            "confidence": 0.9425,
+            "bbox": {
+              "x": 333,
+              "y": 220,
+              "w": 52,
+              "h": 26
+            },
+            "source": "golden",
+            "roi_name": null,
+            "area_px": 492,
+            "extra": {
+              "mean_abs_diff": 227.8168498168498,
+              "mean_signed_diff": -227.8168498168498,
+              "mean_tolerance_diff": 227.8168498168498,
+              "ssim": 0.008308041819043785
+            }
+          },
+          "iou": 0.4491694352159468
+        }
+      }
+    }
+  },
+  "alignment_robustness": {
+    "label": "synthetic perturbation",
+    "samples": 100,
+    "rotation_deg": 2.0,
+    "shift_px_per_axis": 15.0,
+    "scale_delta": 0.02,
+    "success_max_corner_error_px": 1.5,
+    "successes": 88,
+    "success_rate": 0.88,
+    "returned_transforms": 97,
+    "registration_rejections": 3,
+    "returned_above_corner_limit": 9,
+    "mean_corner_error_px": {
+      "mean": 0.39781448364584254,
+      "p50": 0.2685736417770386,
+      "p95": 1.1069652318954464,
+      "p99": 2.432668542861933,
+      "max": 3.110853433609009
+    },
+    "max_corner_error_px": {
+      "mean": 0.7630378614448625,
+      "p50": 0.4783259332180023,
+      "p95": 2.344570827484127,
+      "p99": 6.027308921813958,
+      "max": 6.873290061950684
+    },
+    "methods": {
+      "orb+ecc": 93,
+      "phase+ecc": 1,
+      "orb": 3
+    },
+    "successes_by_method": {
+      "orb+ecc": 85,
+      "phase+ecc": 0,
+      "orb": 3
+    },
+    "rejection_reasons": {
+      "orb registration failed: No registration descriptors; template: Ambiguous template registration peak; phase/ECC: Insufficient spatial texture for phase/ECC registration": 1,
+      "orb registration failed: Registration inliers are confined to a small part of the board; template: Ambiguous template registration peak; phase/ECC: Insufficient spatial texture for phase/ECC registration": 1,
+      "orb registration failed: No registration descriptors; template: Insufficient texture for template registration; phase/ECC: Weak or out-of-range phase estimate (0.023)": 1
+    }
+  },
+  "synthetic_good_false_rejects": {
+    "label": "synthetic perturbation of defect-free DeepPCB templates",
+    "samples": 100,
+    "rotation_deg": 1.0,
+    "shift_px_per_axis": 5.0,
+    "scale_delta": 0.01,
+    "contrast_delta": 0.1,
+    "brightness_offset_fraction_of_255": 0.1,
+    "noise_sigma_gray_levels": 3,
+    "edge_tolerance_px": 2,
+    "boards_with_false_findings": 1,
+    "system_errors": 2,
+    "system_error_codes": {
+      "30": 2
+    },
+    "false_rejects": 3,
+    "false_reject_rate": 0.03,
+    "ablation_no_edge_tolerance": {
+      "edge_tolerance_px": 0,
+      "boards_with_false_findings": 1,
+      "system_errors": 2,
+      "system_error_codes": {
+        "30": 2
+      },
+      "false_rejects": 3,
+      "false_reject_rate": 0.03
+    },
+    "false_finding_boards_cleared_by_tolerance": 0
+  }
+}
